@@ -775,6 +775,7 @@
     "contentMd5Before": "0be1fd368c349b0d79ccc04799c7f49c",
     "contentMd5After": "a9e513a6b70662bf077eafa52bcb81f4",
     "appliedAt": "2026-11-29T06:29:38.368Z",
-    "otherPostsUnchanged": 193
+    "otherPostsUnchanged": 193,
+    "liveCheck": "After the production deploy of ddeb76a on 29 November 2026, post 199 returns 200 with robots 'index, follow' and its article body contains exactly one link to /blog/ollama-does-not-support-tools (anchor 'Ollama does not support tools error'); the page's related-posts block links to the new post as well. The --live test of the new post passed 12 of 12 again."
   }
 }

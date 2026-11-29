@@ -762,5 +762,19 @@
     "releaseCommit": "5793e32",
     "deploymentStatus": "Vercel production deployment of 5793e32 succeeded on 29 November 2026. The page returned 200 from the database right after the insert, with robots 'index, follow'.",
     "liveVerification": "node scripts/test-ollama-tools-post.mjs --live passed 12 of 12 tests after the production deploy: H1, title, meta description, canonical, article:published_time, no noindex, og:image, FAQPage schema with the first five questions, BlogPosting author and date, all six tables, nine FAQ items, all five internal links and three body strings. https://www.byteverse.fyi/sitemap.xml lists the new URL (189 blog URLs), and the homepage latest list and the Tech Guides category page link to it."
+  },
+  "inboundLink": {
+    "approvedBy": "owner, 29 November 2026, through the ask_user form (add one link sentence to the 'How to run AI locally' post: yes)",
+    "fromPost": {
+      "id": 199,
+      "slug": "how-to-run-ai-locally-2026"
+    },
+    "change": "One paragraph added after the paragraph that starts 'The real answer: start with LM Studio to learn what models feel like;': 'If an agent or editor connected to Ollama replies that a model \"does not support tools\", the connection works and that model is not packaged for tool calling. The guide to the [Ollama does not support tools error](/blog/ollama-does-not-support-tools) shows which models pass the check and what to change.' Nothing else in the post changed.",
+    "script": "scripts/_update-run-ai-locally-internal-link.mjs (backup, read-only preflight, then one guarded UPDATE of the body)",
+    "backupFile": "docs/content-backups/how-to-run-ai-locally-2026-before-2026-11-29-internal-link.md",
+    "contentMd5Before": "0be1fd368c349b0d79ccc04799c7f49c",
+    "contentMd5After": "a9e513a6b70662bf077eafa52bcb81f4",
+    "appliedAt": "2026-11-29T06:29:38.368Z",
+    "otherPostsUnchanged": 193
   }
 }

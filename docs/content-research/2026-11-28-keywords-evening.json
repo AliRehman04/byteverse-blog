@@ -1,0 +1,867 @@
+{
+  "checkedAt": "2026-11-28T16:02:20.568Z",
+  "sources": [
+    "Google public autocomplete (hl=en, gl=us)",
+    "Bing public autocomplete (en-US)"
+  ],
+  "context": "Wording evidence only, not measured demand.",
+  "observations": [
+    {
+      "seed": "ollama does not support tools",
+      "google": [
+        "ollama does not support tools",
+        "ollama does not support tools status code 400",
+        "ollama does not support tools n8n",
+        "ollama does not support tools error",
+        "ollama does not support tools opencode",
+        "ollama model does not support tools",
+        "registry ollama does not support tools",
+        "openclaw ollama does not support tools",
+        "ollama deepseek does not support tools",
+        "ollama latest does not support tools"
+      ],
+      "bing": [
+        "ollama does not support tools",
+        "ollama model does not support tools",
+        "ollama this model does not support images",
+        "ollama models that support tools",
+        "does ollama support tool calling models",
+        "ollama not working on windows",
+        "ollama models that support tool calling",
+        "ollama pull not working",
+        "ollama serve not working",
+        "how to install and use ollama",
+        "ollama is open source or not",
+        "ollama with tool calling",
+        "ollama install for all users",
+        "how to use ollama",
+        "ollama does not support generate",
+        "openclaw ollama does not support tools",
+        "ollama could not connect to ollama app",
+        "ollama cli not working",
+        "ollama tool_call",
+        "unable to connect to ollama"
+      ]
+    },
+    {
+      "seed": "does not support tools ollama",
+      "google": [
+        "does not support tools ollama",
+        "ollama does not support tools status code 400",
+        "ollama does not support tools n8n",
+        "ollama does not support tools error",
+        "ollama does not support tools opencode",
+        "ollama model does not support tools",
+        "registry ollama does not support tools",
+        "openclaw ollama does not support tools",
+        "ollama deepseek does not support tools",
+        "ollama latest does not support tools"
+      ],
+      "bing": [
+        "does not support tools ollama",
+        "ollama model does not support tools",
+        "ollama models that support tools",
+        "does ollama support tool calling models",
+        "ollama this model does not support images",
+        "ollama models that support tool calling",
+        "ollama pull not working",
+        "ollama serve not working",
+        "ollama not working on windows",
+        "ollama with tool calling",
+        "how to install and use ollama",
+        "is ollama safe to install",
+        "how to stop ollama service",
+        "ollama install for all users",
+        "ollama does not support generate",
+        "openclaw ollama does not support tools",
+        "ollama could not connect to ollama app",
+        "ollama tool_call",
+        "ollama service could not be reached",
+        "unable to connect to ollama",
+        "ollama.service could not be found"
+      ]
+    },
+    {
+      "seed": "registry.ollama.ai does not support tools",
+      "google": [
+        "registry.ollama.ai does not support tools",
+        "registry ollama ai library does not support tools",
+        "400 registry.ollama.ai does not support tools",
+        "registry ollama ai library does not support tools opencode",
+        "registry ollama ai library llama3 8b does not support tools",
+        "registry ollama ai library llama2 latest does not support tools",
+        "registry ollama ai library qwen latest does not support tools",
+        "registry ollama ai library deepseek r1 does not support tools",
+        "open webui registry.ollama.ai/library/ does not support tools",
+        "registry ollama ai library llama3 latest does not support tools"
+      ],
+      "bing": [
+        "registry.ollama.ai does not support tools",
+        "ollama does not support tools",
+        "ollama model does not support tools",
+        "ollama open source ai",
+        "how to use ollama ai",
+        "ai toolkit for visual studio code ollama",
+        "ollama not working on windows",
+        "in ollama install arabic ai",
+        "rewording tool no ai",
+        "ai code writing for ollama",
+        "registry.ollama.ai",
+        "registry.ollama.ai/library",
+        "https://registry.ollama.ai",
+        "ollama does not support generate",
+        "https://registry.ollama.ai/v2/library",
+        "ollama.ai/download",
+        "ping registry.ollama.ai",
+        "ollama_registry",
+        "ollama error invalid file magic",
+        "ollama file does not exist",
+        "https://ollama.ai/download",
+        "https://ollama.ai/library",
+        "https://ollama.ai"
+      ]
+    },
+    {
+      "seed": "ollama does not support thinking",
+      "google": [
+        "ollama does not support thinking",
+        "ollama model does not support thinking",
+        "ollama error does not support thinking"
+      ],
+      "bing": [
+        "how to disable thinking in ollama",
+        "ollama turn off thinking",
+        "ollama does not support tools",
+        "ollama this model does not support images",
+        "ollama model does not support tools",
+        "ollama qwen disable thinking",
+        "ollama is not recognized",
+        "ollama serve not working",
+        "ollama is open source or not",
+        "the term ollama is not recognized",
+        "how good is ollama",
+        "how to manage ollama",
+        "ollama pros and cons",
+        "how to stop thinking in ollama",
+        "why ollama is not opening",
+        "how to work with ollama",
+        "ollama does not support generate",
+        "ollama no_think",
+        "ollama enable_thinking",
+        "ollama set no think",
+        "ollama no think in cli",
+        "ollama qwen no thinking",
+        "ollama run no think",
+        "unable to connect to ollama"
+      ]
+    },
+    {
+      "seed": "ollama does not support chat",
+      "google": [
+        "ollama does not support chat",
+        "ollama model does not support chat",
+        "why can't i message someone on whatsapp",
+        "how to enable secret chat in whatsapp",
+        "whatsapp voice chat not working"
+      ],
+      "bing": [
+        "ollama does not support tools",
+        "flux.2 klein 4b ollama does not support chat",
+        "how to chat with ollama",
+        "does ollama save chats",
+        "how to exit ollama chat",
+        "ollama generate vs chat",
+        "from ollama import chat",
+        "can ollama remember chat history",
+        "ollama chat with history",
+        "does ollama use the internet",
+        "how to use ollama in chatbot",
+        "how to get ollama chat interface",
+        "how to chat with ollama model",
+        "ollama chat in .net",
+        "ollama does not support generate",
+        "ollama could not connect to ollama app",
+        "ollama + chatbox",
+        "ollama chat/completions",
+        "ollama send a message / for help",
+        "unable to connect to ollama"
+      ]
+    },
+    {
+      "seed": "ollama does not support embeddings",
+      "google": [
+        "ollama this model does not support embeddings",
+        "ollama this server does not support embeddings",
+        "ollama embedding gemma this model does not support embeddings",
+        "ollama this server does not support embeddings start it with embeddings",
+        "ollama failed to embed this model does not support embeddings"
+      ],
+      "bing": [
+        "using ollama for embedding",
+        "embedding model for ollama",
+        "best ollama model for embedding",
+        "ollama end point for embedding",
+        "ollama text embedding model",
+        "ollama embedding models list",
+        "ollama blog embedding model",
+        "ollama fail to embed",
+        "ollama failed to embed",
+        "ollama does not support generate",
+        "ollama text-embedding",
+        "ollama text-embedding-3-small",
+        "ollama_embed",
+        "ollama text-embedding-v4",
+        "ollama /api/embeddings"
+      ]
+    },
+    {
+      "seed": "ollama does not support generate",
+      "google": [
+        "ollama does not support generate",
+        "ollama error does not support generate",
+        "ollama model does not support generate",
+        "ollama run does not support generate",
+        "ollama error 400 bad request does not support generate"
+      ],
+      "bing": [
+        "ollama does not support generate",
+        "ollama does not support tools",
+        "ollama model does not support tools",
+        "ollama this model does not support images",
+        "ollama is open source or not",
+        "ollama serve not working",
+        "ollama not working on windows",
+        "ollama is not recognized",
+        "ollama pull not working",
+        "ollama unable to load model",
+        "how to install and use ollama",
+        "how to use ollama create",
+        "how to configure ollama",
+        "why ollama is not opening",
+        "how to work with ollama",
+        "ollama could not connect to ollama app",
+        "unable to connect to ollama",
+        "could not connect to a running ollama",
+        "failed to connect to ollama",
+        "ollama service could not be reached",
+        "ollama cli not working",
+        "ollama server not responding",
+        "ollama an existing connection",
+        "requires a newer version of ollama",
+        "ollama.generate"
+      ]
+    },
+    {
+      "seed": "n8n ollama does not support tools",
+      "google": [
+        "n8n ollama does not support tools",
+        "n8n ollama model does not support tools"
+      ],
+      "bing": [
+        "ollama does not support tools",
+        "ollama model does not support tools",
+        "how to use ollama with n8n",
+        "how to configure ollama with n8n",
+        "how to connect ollama to n8n",
+        "how to use local ollama in n8n",
+        "n8n how to connect ollama local",
+        "ollama this model does not support images",
+        "n8n ollama connection refused",
+        "local n8n with ollama",
+        "ollama pull not working",
+        "run ollama in n8n locally",
+        "ollama credentials for n8n",
+        "ollama api key for n8n",
+        "n8n can't connect to ollama",
+        "n8n + ollama",
+        "ollama does not support generate",
+        "como usar o ollama n8n"
+      ]
+    },
+    {
+      "seed": "ollama tool calling",
+      "google": [
+        "ollama tool calling",
+        "ollama tool calling models",
+        "ollama tool calling not working",
+        "ollama tool calling python",
+        "ollama tool calling langchain",
+        "ollama tool calling api",
+        "ollama tool calling mcp",
+        "ollama tool calling agent",
+        "ollama tool calling support",
+        "ollama tool calling opencode"
+      ],
+      "bing": [
+        "ollama tool calling",
+        "ollama tool calling models",
+        "ollama tool calling not working",
+        "ollama tool calling models local",
+        "ollama tool calling langchain",
+        "ollama tool calling example"
+      ]
+    },
+    {
+      "seed": "ollama models that support tools",
+      "google": [
+        "ollama models that support tools",
+        "ollama models that support tool calling",
+        "ollama local models that support tools",
+        "small ollama models that support tools",
+        "ollama models that support mcp tools",
+        "best ollama models that support tools",
+        "smallest ollama model that supports tools",
+        "which ollama models support tools in n8n",
+        "ollama model does not support tools",
+        "tools used in modelling"
+      ],
+      "bing": [
+        "ollama models that support tools",
+        "ollama models that support tool calling",
+        "which ollama models support tools",
+        "ollama models support tools",
+        "ollama models that support images",
+        "ollama model does not support tools",
+        "what models does ollama support",
+        "does ollama support tool calling models",
+        "ollama does not support tools",
+        "ollama which model to use",
+        "ollama models tool calling",
+        "ollama models for download",
+        "best model to use with ollama",
+        "models supported by ollama"
+      ]
+    },
+    {
+      "seed": "ollama address already in use",
+      "google": [
+        "ollama address already in use",
+        "ollama serve address already in use",
+        "ollama bind address already in use",
+        "ollama error address already in use",
+        "ollama server address already in use",
+        "ollama server bind address already in use",
+        "ollama serve error address already in use",
+        "ollama listen tcp address already in use",
+        "ollama error bind address already in use",
+        "ollama 11434 bind address already in use"
+      ],
+      "bing": [
+        "ollama address already in use",
+        "ollama serve address already in use",
+        "ollama serve bind address already in use",
+        "ollama bind address already in use",
+        "how to setup and use ollama locally",
+        "how to install and use ollama",
+        "how to use ollama locally",
+        "ollama install for all users",
+        "ollama serve ip address",
+        "how to use ollama with open code",
+        "using ollama with local documents",
+        "how to install ollama locally",
+        "ollama allow external connections",
+        "how to connect to ollama",
+        "how to access ollama on local network",
+        "how to setup ollama",
+        "ollama setup in local",
+        "open code and ollama",
+        "ollama an existing connection",
+        "ollama not found for url",
+        "ollama send a message / for help"
+      ]
+    },
+    {
+      "seed": "ollama bind address already in use",
+      "google": [
+        "ollama bind address already in use",
+        "ollama server bind address already in use",
+        "ollama error bind address already in use",
+        "ollama 11434 bind address already in use",
+        "ollama serve error bind address already in use",
+        "ollama error listen tcp bind address already in use",
+        "ollama bind already in use",
+        "ollama serve error listen tcp bind address already in use"
+      ],
+      "bing": [
+        "ollama bind address already in use",
+        "ollama serve bind address already in use",
+        "ollama address already in use",
+        "ollama serve address already in use",
+        "ollama bind to 0.0.0.0",
+        "how to setup and use ollama locally",
+        "how to use ollama with open code",
+        "using ollama for embedding",
+        "ollama allow external connections",
+        "how to connect to ollama",
+        "ollama base url anythingllm",
+        "using ollama with local documents",
+        "open code using local ollama",
+        "ollama setup in local",
+        "open code and ollama",
+        "base url for ollama",
+        "ollama_embedding_base_url",
+        "ollama an existing connection",
+        "ollama not found for url",
+        "ollama base_url",
+        "ollama /api/embeddings",
+        "ollama_embed"
+      ]
+    },
+    {
+      "seed": "ollama 11434 already in use",
+      "google": [
+        "ollama 11434 already in use",
+        "ollama port 11434 already in use",
+        "ollama 11434 bind address already in use"
+      ],
+      "bing": [
+        "ollama address already in use",
+        "ollama serve address already in use",
+        "how to install and use ollama",
+        "ollama install for all users",
+        "ollama does not support tools",
+        "is ollama safe to install",
+        "host environment ollama allow 11434 0.0.0.0",
+        "ollama 11434/v1",
+        "ollama 11434 0.0.0.0",
+        "ollama 127 0 0 1 11434",
+        "ollama:11434",
+        "ollama port 11434 connection refused",
+        "ollama 0.0.0.0:11434",
+        "ollama localhost:11434/v1",
+        "ollama 0.0.0.0:11434 windows",
+        "ollama localhost:11434",
+        "ollama 0.11.4",
+        "requires a newer version of ollama",
+        "ollama ready to install",
+        "ollama 0.11",
+        "ollama host:11434"
+      ]
+    },
+    {
+      "seed": "ollama port",
+      "google": [
+        "ollama port",
+        "ollama portable",
+        "ollama port number",
+        "ollama port 11434",
+        "ollama portable windows",
+        "ollama portable download",
+        "ollama portable zip",
+        "ollama portable github",
+        "ollama port 11434 connection refused"
+      ],
+      "bing": [
+        "ollama port",
+        "ollama portable",
+        "ollama port 11434",
+        "ollama port number",
+        "ollama portable zip",
+        "ollama portable windows",
+        "ollama portainer",
+        "ollama port change",
+        "ollama port windows",
+        "ollama portable download",
+        "ollama port config",
+        "ollama port default"
+      ]
+    },
+    {
+      "seed": "ollama change port",
+      "google": [
+        "ollama change port",
+        "ollama change port windows",
+        "ollama change port linux",
+        "ollama change port number",
+        "ollama change port 11434",
+        "ollama configure port",
+        "ollama serve change port",
+        "ollama change default port",
+        "ollama server change port",
+        "ollama docker change port"
+      ],
+      "bing": [
+        "ollama change port",
+        "change ollama port windows",
+        "ollama docker change port command",
+        "ollama change default port",
+        "ollama serve change port"
+      ]
+    },
+    {
+      "seed": "ollama 403 forbidden",
+      "google": [
+        "ollama 403 forbidden",
+        "ollama 403 forbidden this model requires a subscription",
+        "ollama 403 error",
+        "ollama 403 forbidden error",
+        "ollama api 403 forbidden",
+        "ollama 403 client error forbidden for url",
+        "403 forbidden example",
+        "what to do when 403 forbidden",
+        "what does it mean when forbidden 403",
+        "what is 403 forbidden"
+      ],
+      "bing": []
+    },
+    {
+      "seed": "ollama cors",
+      "google": [
+        "ollama cors",
+        "ollama cors error",
+        "ollama cors windows",
+        "ollama cors issue",
+        "ollama cors origin",
+        "ollama cors policy",
+        "ollama cors mac",
+        "ollama cors settings",
+        "ollama cors docker",
+        "ollama cors headers"
+      ],
+      "bing": [
+        "ollama cors",
+        "ollama cors error",
+        "ollama course",
+        "ollama cursor",
+        "ollama core ultra",
+        "ollama coral tpu",
+        "ollama cost",
+        "ollama corporate license",
+        "ollama cursor ai",
+        "correr claude desde terminal con ollama"
+      ]
+    },
+    {
+      "seed": "ollama origins",
+      "google": [
+        "ollama origins",
+        "ollama_origins windows",
+        "ollama_origins environment variable",
+        "ollama_origins docker",
+        "ollama_origins =* system environment variable",
+        "ollama_origins allow all",
+        "ollama origins all",
+        "ollama_origins example",
+        "ollama_origins mac",
+        "ollama_origins linux"
+      ],
+      "bing": [
+        "ollama origins",
+        "ollama origins variable",
+        "ollama host and origins ollama service file"
+      ]
+    },
+    {
+      "seed": "ollama context length",
+      "google": [
+        "ollama context length",
+        "ollama context length settings",
+        "ollama context length environment variable",
+        "ollama context length memory usage",
+        "ollama context length 128k",
+        "ollama context length recommended",
+        "ollama context length for 16gb vram",
+        "ollama context length change",
+        "ollama context length 256k",
+        "ollama context length default"
+      ],
+      "bing": [
+        "ollama context length",
+        "ollama context length setting",
+        "ollama context length memory usage",
+        "ollama context length 128k",
+        "ollama context length recommended",
+        "ollama context length environment variable",
+        "ollama context length 256k",
+        "ollama context length embedding length",
+        "ollama set context length",
+        "ollama default context length"
+      ]
+    },
+    {
+      "seed": "ollama num_ctx",
+      "google": [
+        "ollama num_ctx",
+        "ollama num_ctx default",
+        "ollama num_ctx environment variables",
+        "ollama num_ctx max",
+        "ollama num_ctx parameter",
+        "ollama num_ctx=32768",
+        "ollama num_ctx example",
+        "ollama num_ctx=8192",
+        "ollama num_ctx api",
+        "ollama num_ctx meaning"
+      ],
+      "bing": [
+        "ollama num_ctx",
+        "ollama num_ctx docker",
+        "ollama num_ctx meaning",
+        "ollama num_ctx num_gpu",
+        "ollama num ctx",
+        "ollama default num_ctx",
+        "ollama set num_ctx",
+        "r ollama num_ctx",
+        "ollama set parameter num_ctx"
+      ]
+    },
+    {
+      "seed": "ollama increase context",
+      "google": [
+        "ollama increase context size",
+        "ollama increase context window",
+        "ollama increase context window size",
+        "ollama increase context limit",
+        "ollama increase context size of model",
+        "ollama increase context size cli",
+        "ollama increase context size docker",
+        "ollama increase context size python",
+        "increase ollama context window hermes",
+        "ollama expand context window"
+      ],
+      "bing": [
+        "ollama increase context size",
+        "ollama increase context window",
+        "ollama increase context length"
+      ]
+    },
+    {
+      "seed": "ollama context window",
+      "google": [
+        "ollama context window",
+        "ollama context window setting",
+        "ollama context window length",
+        "ollama context window limit",
+        "ollama context window environment variable",
+        "ollama context window change",
+        "ollama context window too small",
+        "ollama context window default",
+        "ollama config context window",
+        "ollama context window parameter"
+      ],
+      "bing": [
+        "ollama context window",
+        "ollama context window size",
+        "ollama context window envar",
+        "ollama context window setting",
+        "ollama set context window",
+        "ollama increase context window",
+        "ollama default context window size",
+        "ollama change context window",
+        "ollama large context window"
+      ]
+    },
+    {
+      "seed": "ollama stuck in stopping",
+      "google": [
+        "ollama stuck in stopping",
+        "ollama model stuck in stopping",
+        "how to get out of stuck situation",
+        "how to remove stuck softspikes"
+      ],
+      "bing": [
+        "ollama stuck in loading",
+        "how to stop ollama",
+        "how to stop ollama service",
+        "ollama stop a model",
+        "how to shut down ollama",
+        "ollama pull not working",
+        "how to restart ollama",
+        "how to stop ollama in windows",
+        "how to remove ollama",
+        "command to stop ollama",
+        "stop ollama service in windows",
+        "how to exit ollama",
+        "how to stop ollama from running",
+        "how to restart ollama service",
+        "how to stop ollama pull",
+        "why ollama is not opening",
+        "ollama stop running model",
+        "how to stop thinking in ollama",
+        "ollama ps until stopping"
+      ]
+    },
+    {
+      "seed": "ollama keep alive",
+      "google": [
+        "ollama keep alive",
+        "ollama keep alive environment variable",
+        "ollama keep alive forever",
+        "ollama keep alive parameter",
+        "ollama keep alive not working",
+        "ollama_keep_alive =- 1",
+        "ollama_keep_alive windows",
+        "ollama_keep_alive 0",
+        "ollama keep alive model",
+        "ollama_keep_alive 24h"
+      ],
+      "bing": [
+        "ollama keep alive",
+        "ollama keep alive forever",
+        "ollama keep alive environment variable",
+        "ollama keep alive -1",
+        "ollama keep alive windows"
+      ]
+    },
+    {
+      "seed": "ollama unload model",
+      "google": [
+        "ollama unload model",
+        "ollama unload model command",
+        "ollama unload model timeout",
+        "ollama unload model from gpu",
+        "ollama unload model api",
+        "ollama unload model time",
+        "ollama unload model cli",
+        "ollama python unload model",
+        "ollama unload model from vram",
+        "ollama unload model from ram"
+      ],
+      "bing": [
+        "ollama unload model",
+        "ollama unload model from memory",
+        "ollama command to unload a model",
+        "ollama model unload time"
+      ]
+    },
+    {
+      "seed": "ollama remote access",
+      "google": [
+        "ollama remote access",
+        "ollama remote access windows",
+        "ollama remote access linux",
+        "ollama remote access ubuntu",
+        "ollama remote access api",
+        "ollama remote access mac",
+        "ollama remote access port",
+        "ollama remote control",
+        "ollama remote connections",
+        "ollama enable remote access"
+      ],
+      "bing": [
+        "ollama remote access",
+        "ollama windows remote access",
+        "ollama how to enable remote access",
+        "how to allow remote access to ollama server"
+      ]
+    },
+    {
+      "seed": "ollama host 0.0.0.0",
+      "google": [
+        "ollama host 0.0.0.0",
+        "ollama host 0.0 0.0 windows",
+        "ollama host 0.0 0.0 linux",
+        "ollama host 0.0 0.0 mac",
+        "ollama host 0.0 0.0 macos",
+        "ollama host 0.0 0.0 ubuntu",
+        "ollama host=0.0.0.0 not working",
+        "environment ollama_host 0.0 0.0",
+        "ollama_host 0.0 0.0 ollama serve",
+        "export ollama_host 0.0 0.0"
+      ],
+      "bing": [
+        "ollama host 0.0.0.0",
+        "ollama host 0.0.0.0 windows",
+        "ollama host 0.0.0.0 mac",
+        "ollama host 0.0.0.0:11434",
+        "host environment ollama allow 11434 0.0.0.0"
+      ]
+    },
+    {
+      "seed": "ollama embedding model",
+      "google": [
+        "ollama embedding models",
+        "ollama embedding models list",
+        "ollama embedding model with 1536 dimensions",
+        "ollama embedding models langchain",
+        "ollama embedding models api",
+        "ollama embedding models cloud",
+        "ollama embedding model 1536",
+        "ollama embedding model example",
+        "ollama embedding models dimensions",
+        "ollama embedding models comparison"
+      ],
+      "bing": [
+        "ollama embedding model",
+        "ollama embedding models list",
+        "ollama embedding model with 1536 dimensions",
+        "ollama embedding model for pdf files",
+        "ollama embedding model nomic-embed-text",
+        "ollama text embedding model",
+        "best ollama embedding model",
+        "ollama best embedding models"
+      ]
+    },
+    {
+      "seed": "ollama invalid model name",
+      "google": [
+        "ollama invalid model name",
+        "ollama create invalid model name",
+        "ollama error invalid model name",
+        "ollama run invalid model name",
+        "ollama pull invalid model name",
+        "ollama modelfile invalid model name",
+        "ollama create error invalid model name",
+        "ollama 400 bad request invalid model name",
+        "ollama error 400 bad request invalid model name",
+        "ollama create 400 bad request invalid model name"
+      ],
+      "bing": [
+        "ollama invalid model name",
+        "ollama create invalid model name",
+        "no model in ollama",
+        "ollama remove a model",
+        "ollama this model does not support images",
+        "what is the latest ollama model",
+        "how to stop a model in ollama",
+        "ollama delete a model",
+        "ollama models and details",
+        "ollama model not found",
+        "ollama invalid model path",
+        "fail to access model ollama",
+        "failed to discover ollama models",
+        "ollama pull model_name"
+      ]
+    },
+    {
+      "seed": "ollama no such host",
+      "google": [
+        "ollama no such host",
+        "ollama pull no such host",
+        "registry ollama ai no such host",
+        "lookup registry ollama ai no such host",
+        "ollama error pull model manifest no such host",
+        "dial tcp lookup ollama com no such host"
+      ],
+      "bing": [
+        "ollama no such host",
+        "ollama host 0.0.0.0 windows",
+        "how to set ollama host",
+        "ollama as a server",
+        "ollama ollama_host",
+        "ollama_host",
+        "ollama_host 0.0.0.0 ollama serve",
+        "ollama serve host 0.0.0.0",
+        "ollama serve ollama_host",
+        "ollama_host 0.0.0.0:11434 ollama serve",
+        "ollama host 0.0.0.0",
+        "ollama_host windows",
+        "set ollama_host 0.0.0.0:11434 ollama serve",
+        "set ollama_host 0.0.0.0 ollama serve",
+        "ollama_host 0.0.0.0:11435",
+        "ollama host:11434",
+        "ollama_host 0.0.0.0:11434",
+        "ollama_host 0.0.0.0:8080",
+        "ollama_host 127.0.0.1:11434",
+        "ollama localhost:11434/v1",
+        "set ollama_host 0.0.0.0:11434",
+        "export ollama_host"
+      ]
+    }
+  ],
+  "metrics": {
+    "monthlyVolume": null,
+    "keywordDifficulty": null,
+    "rankingProbability": null,
+    "trafficForecast": null
+  }
+}

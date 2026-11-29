@@ -1,0 +1,410 @@
+{
+  "checkedAt": "2026-11-28",
+  "query": "ollama does not support tools",
+  "note": "Pages read as saved text on 28 November 2026. Coverage is a keyword test on that text, used to find gaps; no traffic or ranking figures.",
+  "competitors": [
+    {
+      "page": "1-betterclaw-decoder",
+      "words": 1305,
+      "url": "https://www.betterclaw.io/tools/agent-error-decoder/ollama-does-not-support-tools",
+      "strengths": "Per-model yes/no table and a short fix per app.",
+      "gaps": "No version history, no HTTP details, says only a Go template with .Tools enables tools, lists no deepseek-r1 row."
+    },
+    {
+      "page": "2-betterclaw-models",
+      "words": 2593,
+      "url": "https://www.betterclaw.io/blog/ollama-models-tool-calling-support",
+      "strengths": "Large model table, explains the registry name, covers Hugging Face imports.",
+      "gaps": "Lists the deepseek-r1 distilled tags as not supporting tools and says pulling deepseek-r1:8b still fails, which no longer matches Ollama 0.30.0 and later; no sibling messages; no template source row."
+    },
+    {
+      "page": "3-thinkfacility",
+      "words": 755,
+      "url": "https://www.thinkfacility.com/errors/ollama-does-not-support-tools/",
+      "strengths": "Accurate summary of the four capability sources from the 0.34.4 source, error shapes, older wording.",
+      "gaps": "Short; says updating Ollama will not help; no model table, no per-app steps, no context-length follow-up."
+    },
+    {
+      "page": "4-binmage",
+      "words": 893,
+      "url": "https://www.binmage.com/ollama-does-not-support-tools/",
+      "strengths": "Hands-on reproduction on 0.40.15 with a tiny model; honest limits.",
+      "gaps": "One imported test model only; nothing on library models, the GGUF template rule, apps or related messages."
+    },
+    {
+      "page": "5-automater",
+      "words": 4416,
+      "url": "https://automater.ai/intel/ollama-does-not-support-tools-error/",
+      "strengths": "Long walkthrough for coding agents, mentions template_source and the 64k context.",
+      "gaps": "States that every output block is illustrative; shows the error without the registry prefix and says the status code is not documented; no model data, no 0.30.0 change."
+    },
+    {
+      "page": "6-biegao",
+      "words": 310,
+      "url": "https://www.biegao.ai/ollama-does-not-support-tools-error-fix/",
+      "strengths": "Short Chinese checklist.",
+      "gaps": "No technical detail."
+    },
+    {
+      "page": "7-n8nlab",
+      "words": 3380,
+      "url": "https://n8nlab.io/blog/n8n-ollama-integration",
+      "strengths": "n8n and Ollama setup guide.",
+      "gaps": "Does not cover this error."
+    },
+    {
+      "page": "8-lune",
+      "words": 497,
+      "url": "https://www.lune.dev/questions/7148/does-nns-tools-agent-officially-support-ollama-integrations",
+      "strengths": "Community answer about the n8n Tools Agent.",
+      "gaps": "No diagnosis steps."
+    }
+  ],
+  "coverage": [
+    {
+      "concept": "apiTags",
+      "pages": 0,
+      "of": 8,
+      "who": []
+    },
+    {
+      "concept": "version030Change",
+      "pages": 0,
+      "of": 8,
+      "who": []
+    },
+    {
+      "concept": "templateSelectionLog",
+      "pages": 0,
+      "of": 8,
+      "who": []
+    },
+    {
+      "concept": "goTemplateEnv",
+      "pages": 0,
+      "of": 8,
+      "who": []
+    },
+    {
+      "concept": "deepseekNowSupported",
+      "pages": 0,
+      "of": 8,
+      "who": []
+    },
+    {
+      "concept": "zed",
+      "pages": 0,
+      "of": 8,
+      "who": []
+    },
+    {
+      "concept": "thinkingSibling",
+      "pages": 0,
+      "of": 8,
+      "who": []
+    },
+    {
+      "concept": "chatSibling",
+      "pages": 0,
+      "of": 8,
+      "who": []
+    },
+    {
+      "concept": "generateSibling",
+      "pages": 0,
+      "of": 8,
+      "who": []
+    },
+    {
+      "concept": "insertSibling",
+      "pages": 0,
+      "of": 8,
+      "who": []
+    },
+    {
+      "concept": "templateSourceField",
+      "pages": 1,
+      "of": 8,
+      "who": [
+        "automater"
+      ]
+    },
+    {
+      "concept": "rendererParser",
+      "pages": 1,
+      "of": 8,
+      "who": [
+        "thinkfacility"
+      ]
+    },
+    {
+      "concept": "capabilityInstruction",
+      "pages": 1,
+      "of": 8,
+      "who": [
+        "automater"
+      ]
+    },
+    {
+      "concept": "deepseekSaidNo",
+      "pages": 1,
+      "of": 8,
+      "who": [
+        "betterclaw-models"
+      ]
+    },
+    {
+      "concept": "opencode",
+      "pages": 1,
+      "of": 8,
+      "who": [
+        "automater"
+      ]
+    },
+    {
+      "concept": "claudeCode",
+      "pages": 1,
+      "of": 8,
+      "who": [
+        "automater"
+      ]
+    },
+    {
+      "concept": "pythonResponseError",
+      "pages": 1,
+      "of": 8,
+      "who": [
+        "thinkfacility"
+      ]
+    },
+    {
+      "concept": "oldShortName",
+      "pages": 1,
+      "of": 8,
+      "who": [
+        "thinkfacility"
+      ]
+    },
+    {
+      "concept": "sixtyFourK",
+      "pages": 1,
+      "of": 8,
+      "who": [
+        "automater"
+      ]
+    },
+    {
+      "concept": "toolCallsAsText",
+      "pages": 1,
+      "of": 8,
+      "who": [
+        "automater"
+      ]
+    },
+    {
+      "concept": "phi4",
+      "pages": 2,
+      "of": 8,
+      "who": [
+        "betterclaw-decoder",
+        "betterclaw-models"
+      ]
+    },
+    {
+      "concept": "openWebUi",
+      "pages": 2,
+      "of": 8,
+      "who": [
+        "betterclaw-decoder",
+        "automater"
+      ]
+    },
+    {
+      "concept": "openclaw",
+      "pages": 2,
+      "of": 8,
+      "who": [
+        "betterclaw-decoder",
+        "betterclaw-models"
+      ]
+    },
+    {
+      "concept": "openAiErrorShape",
+      "pages": 2,
+      "of": 8,
+      "who": [
+        "thinkfacility",
+        "binmage"
+      ]
+    },
+    {
+      "concept": "anthropicEndpoint",
+      "pages": 2,
+      "of": 8,
+      "who": [
+        "automater",
+        "n8nlab"
+      ]
+    },
+    {
+      "concept": "checkedBeforeLoad",
+      "pages": 2,
+      "of": 8,
+      "who": [
+        "betterclaw-models",
+        "thinkfacility"
+      ]
+    },
+    {
+      "concept": "apiShow",
+      "pages": 3,
+      "of": 8,
+      "who": [
+        "betterclaw-models",
+        "binmage",
+        "automater"
+      ]
+    },
+    {
+      "concept": "http400",
+      "pages": 3,
+      "of": 8,
+      "who": [
+        "thinkfacility",
+        "binmage",
+        "automater"
+      ]
+    },
+    {
+      "concept": "ggufChatTemplate",
+      "pages": 3,
+      "of": 8,
+      "who": [
+        "betterclaw-models",
+        "thinkfacility",
+        "automater"
+      ]
+    },
+    {
+      "concept": "gemma3",
+      "pages": 3,
+      "of": 8,
+      "who": [
+        "betterclaw-decoder",
+        "betterclaw-models",
+        "automater"
+      ]
+    },
+    {
+      "concept": "huggingFaceGguf",
+      "pages": 3,
+      "of": 8,
+      "who": [
+        "betterclaw-models",
+        "thinkfacility",
+        "binmage"
+      ]
+    },
+    {
+      "concept": "n8n",
+      "pages": 3,
+      "of": 8,
+      "who": [
+        "betterclaw-decoder",
+        "n8nlab",
+        "lune"
+      ]
+    },
+    {
+      "concept": "openWebUiLegacyMode",
+      "pages": 3,
+      "of": 8,
+      "who": [
+        "betterclaw-decoder",
+        "automater",
+        "n8nlab"
+      ]
+    },
+    {
+      "concept": "repull",
+      "pages": 4,
+      "of": 8,
+      "who": [
+        "betterclaw-decoder",
+        "betterclaw-models",
+        "thinkfacility",
+        "automater"
+      ]
+    },
+    {
+      "concept": "contextLength",
+      "pages": 4,
+      "of": 8,
+      "who": [
+        "betterclaw-decoder",
+        "binmage",
+        "automater",
+        "n8nlab"
+      ]
+    },
+    {
+      "concept": "showCapabilities",
+      "pages": 5,
+      "of": 8,
+      "who": [
+        "betterclaw-decoder",
+        "betterclaw-models",
+        "thinkfacility",
+        "binmage",
+        "automater"
+      ]
+    },
+    {
+      "concept": "goTemplateTools",
+      "pages": 5,
+      "of": 8,
+      "who": [
+        "betterclaw-decoder",
+        "betterclaw-models",
+        "thinkfacility",
+        "binmage",
+        "automater"
+      ]
+    },
+    {
+      "concept": "llama3",
+      "pages": 5,
+      "of": 8,
+      "who": [
+        "betterclaw-decoder",
+        "betterclaw-models",
+        "thinkfacility",
+        "biegao",
+        "n8nlab"
+      ]
+    },
+    {
+      "concept": "customModelfile",
+      "pages": 5,
+      "of": 8,
+      "who": [
+        "betterclaw-decoder",
+        "betterclaw-models",
+        "thinkfacility",
+        "binmage",
+        "automater"
+      ]
+    }
+  ],
+  "contentGap": [
+    "Since Ollama 0.30.0 the chat template inside a GGUF file can grant the tools capability; no competitor page mentions the change (0 of 8).",
+    "The deepseek-r1 distilled tags pass the check on current versions (source rules, registry files, ollama.com badges and the user output in issue 16969 agree); one competitor still lists them as unsupported.",
+    "A dated packaging check of 44 popular tags read from the public registry, instead of a copied list.",
+    "The template source row of ollama show (0.40.7) and the template selection log line as a way to see which template is active (1 of 8 mentions the field, 0 the log line).",
+    "OLLAMA_GO_TEMPLATE, which can remove the capability again (0 of 8).",
+    "/api/tags versus /api/show, the reason some apps hide tools for a model (0 of 8).",
+    "The related messages from the same check: thinking, chat, generate and insert (0 of 8).",
+    "What to change per app, from each app's own documentation: n8n AI Agent, Open WebUI Builtin Tools and Legacy mode, OpenCode, OpenClaw compat.supportsTools and Zed supports_tools.",
+    "The step after the fix: context length and weak tool models, with the collaborators' own words."
+  ]
+}

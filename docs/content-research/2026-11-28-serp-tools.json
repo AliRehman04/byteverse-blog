@@ -1,0 +1,181 @@
+[
+  {
+    "engine": "DuckDuckGo HTML",
+    "checkedAt": "2026-11-28T16:14:25.261Z",
+    "query": "ollama does not support tools",
+    "status": 200,
+    "blocked": false,
+    "results": [
+      {
+        "title": "registry.ollama.ai does not support tools: Ollama Fix (2026)",
+        "url": "https://www.betterclaw.io/tools/agent-error-decoder/ollama-does-not-support-tools"
+      },
+      {
+        "title": "ollama 0.2.7 function call error \"llama3 does not support tools\"",
+        "url": "https://github.com/ollama/ollama/issues/5793"
+      },
+      {
+        "title": "Tool support - Ollama Blog",
+        "url": "https://ollama.com/blog/tool-support"
+      },
+      {
+        "title": "Which Ollama Models Support Tool Calling? Full List + Fix",
+        "url": "https://www.betterclaw.io/blog/ollama-models-tool-calling-support"
+      },
+      {
+        "title": "\"llama3.1:70b does not support tools\" · Issue #5967 · ollama/ollama",
+        "url": "https://github.com/ollama/ollama/issues/5967"
+      },
+      {
+        "title": "\"registry.ollama.ai/library/… does not support tools\" in Ollama: the ...",
+        "url": "https://www.thinkfacility.com/errors/ollama-does-not-support-tools/"
+      },
+      {
+        "title": "Ollama \"does not support tools\": Fix It (Tested) - binmage.com",
+        "url": "https://www.binmage.com/ollama-does-not-support-tools/"
+      },
+      {
+        "title": "Tools models · Ollama",
+        "url": "https://ollama.com/search?c=tools"
+      },
+      {
+        "title": "Tool calling - Ollama",
+        "url": "https://docs.ollama.com/capabilities/tool-calling"
+      },
+      {
+        "title": "Ollama Does Not Support Tools: Diagnose and Fix It | Automater Intel",
+        "url": "https://automater.ai/intel/ollama-does-not-support-tools-error/"
+      }
+    ]
+  },
+  {
+    "engine": "DuckDuckGo HTML",
+    "checkedAt": "2026-11-28T16:14:27.552Z",
+    "query": "registry.ollama.ai does not support tools",
+    "status": 200,
+    "blocked": false,
+    "results": [
+      {
+        "title": "registry.ollama.ai does not support tools: Ollama Fix (2026)",
+        "url": "https://www.betterclaw.io/tools/agent-error-decoder/ollama-does-not-support-tools"
+      },
+      {
+        "title": "ollama 0.2.7 function call error \"llama3 does not support tools\"",
+        "url": "https://github.com/ollama/ollama/issues/5793"
+      },
+      {
+        "title": "registry.ollama.ai/library/llama3:8b does not support tools",
+        "url": "https://github.com/open-webui/open-webui/discussions/26466"
+      },
+      {
+        "title": "\"registry.ollama.ai/library/… does not support tools\" in Ollama: the ...",
+        "url": "https://www.thinkfacility.com/errors/ollama-does-not-support-tools/"
+      },
+      {
+        "title": "Which Ollama Models Support Tool Calling? Full List + Fix",
+        "url": "https://www.betterclaw.io/blog/ollama-models-tool-calling-support"
+      },
+      {
+        "title": "HTTP 400: registry.ollama.ai/library/******* does not support tools",
+        "url": "https://blog.csdn.net/alex1013999/article/details/158482843"
+      },
+      {
+        "title": "Ollama调用toolcalling失败, \"error\": \"registry.ollama.ai/library/",
+        "url": "https://blog.csdn.net/bleuesprit/article/details/148583303"
+      },
+      {
+        "title": "Ollama does not support tools 报错 怎么解决？模型、请求与版本排查",
+        "url": "https://www.biegao.ai/ollama-does-not-support-tools-error-fix/"
+      },
+      {
+        "title": "Tool support - Ollama Blog",
+        "url": "https://ollama.com/blog/tool-support"
+      },
+      {
+        "title": "registry.ollama.ai … does not support tools (Fix in 40s) #aiagents",
+        "url": "https://www.youtube.com/watch?v=LNmXu2plbEo"
+      }
+    ]
+  },
+  {
+    "engine": "DuckDuckGo HTML",
+    "checkedAt": "2026-11-28T16:14:29.715Z",
+    "query": "ollama does not support tools n8n",
+    "status": 200,
+    "blocked": false,
+    "results": [
+      {
+        "title": "Ollama and ToolAgent - Questions - n8n Community",
+        "url": "https://community.n8n.io/t/ollama-and-toolagent/61232"
+      },
+      {
+        "title": "\"does not support tools\" · Issue #10729 · n8n-io/n8n - GitHub",
+        "url": "https://github.com/n8n-io/n8n/issues/10729"
+      },
+      {
+        "title": "Tools with local Ollama - Questions - n8n Community",
+        "url": "https://community.n8n.io/t/tools-with-local-ollama/81409"
+      },
+      {
+        "title": "n8n - Ollama",
+        "url": "https://docs.ollama.com/integrations/n8n"
+      },
+      {
+        "title": "Ollama Model | Nodes | n8n Docs",
+        "url": "https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmollama"
+      },
+      {
+        "title": "registry.ollama.ai does not support tools: Ollama Fix (2026)",
+        "url": "https://www.betterclaw.io/tools/agent-error-decoder/ollama-does-not-support-tools"
+      },
+      {
+        "title": "ollama 0.2.7 function call error \"llama3 does not support tools\"",
+        "url": "https://github.com/ollama/ollama/issues/5793"
+      },
+      {
+        "title": "Common issues | Nodes | n8n Docs",
+        "url": "https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmollama/common-issues"
+      },
+      {
+        "title": "Does n8n's Tools Agent officially support Ollama integrations?",
+        "url": "https://www.lune.dev/questions/7148/does-nns-tools-agent-officially-support-ollama-integrations"
+      },
+      {
+        "title": "n8n + Ollama Integration Guide 2026: AI Agents That Run on Your ...",
+        "url": "https://n8nlab.io/blog/n8n-ollama-integration"
+      }
+    ]
+  },
+  {
+    "engine": "DuckDuckGo HTML",
+    "checkedAt": "2026-11-28T16:14:31.781Z",
+    "query": "ollama does not support tools status code 400",
+    "status": 202,
+    "blocked": true,
+    "results": []
+  },
+  {
+    "engine": "DuckDuckGo HTML",
+    "checkedAt": "2026-11-28T16:14:33.553Z",
+    "query": "which ollama models support tools",
+    "status": 202,
+    "blocked": true,
+    "results": []
+  },
+  {
+    "engine": "DuckDuckGo HTML",
+    "checkedAt": "2026-11-28T16:14:35.778Z",
+    "query": "ollama does not support thinking",
+    "status": 202,
+    "blocked": true,
+    "results": []
+  },
+  {
+    "engine": "DuckDuckGo HTML",
+    "checkedAt": "2026-11-28T16:14:37.629Z",
+    "query": "ollama tool calling not working",
+    "status": 202,
+    "blocked": true,
+    "results": []
+  }
+]

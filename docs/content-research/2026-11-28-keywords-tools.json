@@ -1,0 +1,757 @@
+{
+  "checkedAt": "2026-11-28T16:03:30.201Z",
+  "sources": [
+    "Google public autocomplete (hl=en, gl=us)",
+    "Bing public autocomplete (en-US)"
+  ],
+  "context": "Wording evidence only, not measured demand.",
+  "observations": [
+    {
+      "seed": "does not support tools",
+      "google": [
+        "does not support tools",
+        "does not support tools open webui",
+        "does not support tools ollama",
+        "does not support tools status code 400",
+        "does not support tools opencode",
+        "does not support tools openclaw",
+        "gemma3 does not support tools",
+        "deepseek does not support tools",
+        "latest does not support tools",
+        "model does not support tools"
+      ],
+      "bing": [
+        "does not support tools",
+        "does not support tools ollama",
+        "llama3:latest does not support tools",
+        "registry.ollama.ai does not support tools",
+        "gemma3:4b does not support tools",
+        "deepseek-r1:latest does not support tools",
+        "ollama model does not support tools",
+        "net support tools",
+        "llama3 does not support tools"
+      ]
+    },
+    {
+      "seed": "does not support tools status code 400",
+      "google": [
+        "does not support tools status code 400",
+        "ollama does not support tools status code 400",
+        "deepseek r1 latest does not support tools status code 400",
+        "whats status code 400",
+        "what is status code 400",
+        "failed with status code 400",
+        "what does request failed with status code 400 mean"
+      ],
+      "bing": [
+        "error status code 400",
+        "failed with status code 400",
+        "what is status code 400 error",
+        "request failed with status code 400 meaning",
+        "request failed with status code 400 means",
+        "request status code 400",
+        "request failed with status code 400",
+        "what is a 400 status error",
+        "unlock tool error code 400",
+        "status_code 400",
+        "status code 400 series",
+        "http status code 400 series",
+        "erro status code 400"
+      ]
+    },
+    {
+      "seed": "model does not support tools",
+      "google": [
+        "model does not support tools",
+        "ollama model does not support tools",
+        "opencode model does not support tools",
+        "openwebui model does not support tools",
+        "openclaw model does not support tools",
+        "n8n model does not support tools",
+        "hermes model does not support tools",
+        "zed this model does not support tools",
+        "opencode ollama model does not support tools",
+        "n8n ollama model does not support tools"
+      ],
+      "bing": [
+        "ollama model does not support tools",
+        "does not support tools",
+        "it support model template",
+        "unlock tools support model",
+        "what is a support model",
+        "android windows tool support model",
+        "mrt tool support model",
+        "model based product support",
+        "unlock tool model support",
+        "android win tool support model",
+        "unlock tool supported models",
+        "the magic tool supported models",
+        "key tool support model",
+        "the model does not support this application",
+        "model does not support images",
+        "latest does not support tools",
+        "model_no_tools_used",
+        "the current model does not support images",
+        "model do not support image input",
+        "this device model is not supported",
+        "download of the model is not done"
+      ]
+    },
+    {
+      "seed": "ollama does not support tools opencode",
+      "google": [
+        "ollama does not support tools opencode",
+        "registry ollama ai library does not support tools opencode",
+        "opencode registry ollama does not support tools",
+        "opencode ollama model does not support tools",
+        "how to set star nut without tool",
+        "how to open platform tools"
+      ],
+      "bing": [
+        "ollama does not support tools",
+        "ollama model does not support tools",
+        "how to use ollama with opencode",
+        "connect ollama to opencode",
+        "opencode with ollama local",
+        "connect opencode to local ollama",
+        "ollama is open source or not",
+        "opencode ollama local model",
+        "open code using local ollama",
+        "ollama not working on windows",
+        "open code and ollama",
+        "how to use ollama for coding",
+        "opencode ollama not working",
+        "ollama does not support generate",
+        "ollama could not connect to ollama app",
+        "ollama tool_call"
+      ]
+    },
+    {
+      "seed": "ollama does not support tools openclaw",
+      "google": [
+        "openclaw ollama does not support tools",
+        "openclaw ollama model does not support tools",
+        "openclaw ollama api error 400 does not support tools"
+      ],
+      "bing": [
+        "use ollama with openclaw",
+        "how to setup ollama on openclaw",
+        "config openclaw to use ollama",
+        "openclaw ollama no output",
+        "install openclaw with ollama",
+        "configuring openclaw with ollama",
+        "install ollama and openclaw",
+        "how to run openclaw with ollama",
+        "openclaw with ollama on server",
+        "openclaw connect to ollama",
+        "add ollama to openclaw",
+        "configure openclaw to use ollama",
+        "openclaw manually configure use local ollama"
+      ]
+    },
+    {
+      "seed": "open webui does not support tools",
+      "google": [
+        "open webui does not support tools",
+        "open webui model does not support tools",
+        "open webui ollama does not support tools",
+        "open webui registry does not support tools",
+        "open webui registry.ollama.ai/library/ does not support tools",
+        "how to open virtual environment in vscode"
+      ],
+      "bing": [
+        "open webui does not support tools",
+        "open webui community tools",
+        "tools for open webui",
+        "how to use open webui",
+        "open webui external tools",
+        "open webui web search not working",
+        "how to install open webui",
+        "how to download open webui",
+        "how to run open webui",
+        "open webui for windows",
+        "is open webui safe",
+        "open webui tool calling",
+        "how to install open webui on windows",
+        "open webui download windows",
+        "open webui plugin library",
+        "how to update open webui",
+        "openwebui tool inputs not being filled",
+        "open webui on windows 11",
+        "open-webui tools",
+        "open webui open source",
+        "open webui getting started",
+        "open webui network problem"
+      ]
+    },
+    {
+      "seed": "langchain ollama does not support tools",
+      "google": [],
+      "bing": [
+        "ollama does not support tools",
+        "tool calling ollama langchain",
+        "using langchain with ollama",
+        "how to use ollama in langchain",
+        "how to combine ollama and langchain",
+        "does langchain support ollama",
+        "langchain toolkit for ollama model",
+        "use ollama model with langchain",
+        "how to import ollama from langchain",
+        "langchain and ollama integration",
+        "langchain_ollama module not found",
+        "with structured output langchain using ollama",
+        "difference between langchain and ollama",
+        "langchain_ollama github"
+      ]
+    },
+    {
+      "seed": "deepseek-r1 does not support tools",
+      "google": [
+        "deepseek r1 does not support tools",
+        "deepseek r1 8b does not support tools",
+        "deepseek r1 latest does not support tools",
+        "deepseek r1 14b does not support tools",
+        "ollama deepseek r1 does not support tools",
+        "deepseek r1 32b does not support tools",
+        "deepseek r1 70b does not support tools",
+        "opencode deepseek r1 does not support tools",
+        "deepseek r1 1.5 b does not support tools",
+        "registry ollama ai library deepseek r1 does not support tools"
+      ],
+      "bing": [
+        "deepseek-r1 does not support tools",
+        "how to access deepseek r1",
+        "how to download deepseek r1",
+        "how to use deepseek r1 locally",
+        "how to download deepseek r1 locally",
+        "does deepseek r1 support tool calling",
+        "deepseek-r1-safe",
+        "install deepseek r1 locally",
+        "deepseek r1 source code",
+        "deepseek-r1:7b tools",
+        "deepseek-r1 tool calling",
+        "deepseek r1.0.0",
+        "deepseek r1 system prompt",
+        "deepseek-r1-tool-calling:14b"
+      ]
+    },
+    {
+      "seed": "gemma3 does not support tools",
+      "google": [
+        "gemma3 does not support tools",
+        "gemma3 4b does not support tools",
+        "gemma3 1b does not support tools",
+        "gemma3 latest does not support tools",
+        "gemma3 27b does not support tools",
+        "ollama gemma 3 does not support tools",
+        "ollama gemma3 4b does not support tools",
+        "gemma3 12b it qat does not support tools",
+        "ollama gemma3 12b does not support tools",
+        "gemma3 270m does not support tools"
+      ],
+      "bing": [
+        "gemma3 not following system prompt",
+        "gemma 3 tool use",
+        "does gemma 3 support function calling",
+        "how to use gemma 3",
+        "install gemma 3 locally",
+        "how to use gemma 3 locally",
+        "is gemma 3 open source",
+        "gemma 3 4b tool use",
+        "gemma 3 system prompt",
+        "gemma 3 tool calling",
+        "gemma 3 source code",
+        "how to install gemma 4",
+        "how to use gemma 4",
+        "how to download gemma 4",
+        "gemma 3 12b download",
+        "gemma 3 1b download",
+        "gemma 3 4b download",
+        "how to install gemma",
+        "gemma 3 free api",
+        "gemma2:2b does not support tools",
+        "gemma 3.0",
+        "gemma3-instruct"
+      ]
+    },
+    {
+      "seed": "llama3 does not support tools",
+      "google": [
+        "llama3 does not support tools",
+        "llama3 latest does not support tools",
+        "llama3 8b does not support tools",
+        "registry ollama ai library llama3 8b does not support tools",
+        "registry ollama ai library llama3 latest does not support tools",
+        "how to use android platform tools"
+      ],
+      "bing": [
+        "llama3 does not support tools",
+        "how to use llama 3",
+        "how to download llama 3",
+        "llama 3 tool calling",
+        "how to install llama 3",
+        "is llama3 good for code translation",
+        "llama 3 system prompts",
+        "llama 3 open source",
+        "how to install llama 3 on windows",
+        "how to download and run llama 3",
+        "download llama 3 on windows",
+        "llama 3.2 3b instruct download",
+        "is llama 3.2 open source",
+        "how to use llama 3 locally",
+        "llama 3.2 tool calling",
+        "how to access llama 3.1",
+        "llama 3.1 tool calling",
+        "using llama 3 in python",
+        "llama 3.3 tool calling",
+        "llama is not installed",
+        "llama 3.0"
+      ]
+    },
+    {
+      "seed": "qwen does not support tools",
+      "google": [
+        "qwen does not support tools",
+        "qwen latest does not support tools",
+        "registry ollama ai library qwen latest does not support tools",
+        "supports or support"
+      ],
+      "bing": [
+        "does qwen3.5 support tool calling",
+        "does not support tools",
+        "qwen 3.5 tool calling",
+        "qwen ai not working",
+        "is qwen open source",
+        "is qwen good for coding",
+        "using qwen 3.5 for coding",
+        "tool call parser for qwen3",
+        "qwen2.5 tool call",
+        "qwen vl prompt helper",
+        "qwen no_think",
+        "qwen3 no_think",
+        "cant use this tool",
+        "qwen:7b does not support tools",
+        "qwen tool_call",
+        "latest does not support tools",
+        "qwen command not found",
+        "qwen3.5 9b tool",
+        "qwen3.5 tool",
+        "qwen_technical_report",
+        "qwen3.5 tool call",
+        "qwen-agent tools",
+        "qwen3.5-9b toolhub",
+        "qwen3.5 no_think"
+      ]
+    },
+    {
+      "seed": "phi4 does not support tools",
+      "google": [],
+      "bing": [
+        "does phi 4 support tool calling",
+        "phi 4 tool calling",
+        "do not include phi",
+        "phi 4 technical report",
+        "phi use and disclosure",
+        "microsoft phi 4 model",
+        "microsoft phi-4",
+        "phi4-reasoning",
+        "phi-4-reasoning",
+        "phi 4 mini download",
+        "microsoft phi 4 reasoning",
+        "phi4:latest",
+        "phi-4 api",
+        "phi-4 14b",
+        "phi 0.5"
+      ]
+    },
+    {
+      "seed": "mistral does not support tools",
+      "google": [
+        "mistral does not support tools",
+        "mistral customer service",
+        "mistral contact number",
+        "is mistral a good brand"
+      ],
+      "bing": [
+        "can mistral use tools",
+        "latest version of mistral",
+        "what does mistral do",
+        "is mistral open source",
+        "what is mistral good at",
+        "how to use mistral ai",
+        "how to put mistral on deluxe",
+        "mistral clothing uk reviews",
+        "mistral 7b instruct download",
+        "mistral open source models",
+        "how good is mistral ai",
+        "how good is mistral",
+        "are mistral models still open source",
+        "how to run mistral",
+        "mistral 7b tool calling",
+        "is mistral a good brand",
+        "mistral 3 open source",
+        "mistral 3 technical report",
+        "mistral:latest",
+        "mistral large open source"
+      ]
+    },
+    {
+      "seed": "ollama tool calling not working",
+      "google": [
+        "ollama tool calling not working",
+        "opencode ollama tool calling not working",
+        "call waiting activate but not working",
+        "why is calling not working"
+      ],
+      "bing": [
+        "ollama tool calling not working",
+        "ollama with tool calling",
+        "does ollama support tool calling models",
+        "ollama models that support tool calling",
+        "ollama does not support tools",
+        "ollama tool calling models",
+        "best ollama model for tool calling",
+        "ollama not working on windows",
+        "ollama model does not support tools",
+        "ollama pull not working",
+        "ollama api tool calling example",
+        "ollama serve not working",
+        "tool calling ollama langchain",
+        "how to install and use ollama",
+        "how to use ollama for coding",
+        "ollama tool_call",
+        "ollama could not connect to ollama app",
+        "ollama cli not working",
+        "ollama does not support generate",
+        "ollama server not responding",
+        "could not connect to ollama app",
+        "unable to connect to ollama"
+      ]
+    },
+    {
+      "seed": "ollama check if model supports tools",
+      "google": [
+        "ollama check if model supports tools",
+        "how to identify tools"
+      ],
+      "bing": [
+        "ollama model does not support tools",
+        "ollama does not support tools",
+        "how to check installed ollama models",
+        "best ollama model for tools",
+        "how to check ollama models",
+        "ollama this model does not support images",
+        "does ollama support tool calling models",
+        "convert a ollama model to use tools",
+        "ollama models that support tool calling",
+        "how to update an ollama model",
+        "ollama how to install models",
+        "how to check available models in ollama",
+        "ollama model not found",
+        "how to use ollama models"
+      ]
+    },
+    {
+      "seed": "ollama show capabilities",
+      "google": [
+        "ollama show capabilities",
+        "ollama show model capabilities"
+      ],
+      "bing": []
+    },
+    {
+      "seed": "ollama function calling",
+      "google": [
+        "ollama function calling",
+        "ollama function calling models",
+        "ollama function calling example",
+        "ollama function calling c#",
+        "ollama function calling python",
+        "ollama function calling api",
+        "ollama gemma function calling",
+        "litellm ollama function calling",
+        "ollama native function calling",
+        "ollama mistral function calling"
+      ],
+      "bing": [
+        "ollama function calling",
+        "ollama function calling api",
+        "ollama function calling models",
+        "ollama function calling vs mpc"
+      ]
+    },
+    {
+      "seed": "ollama tools template",
+      "google": [
+        "ollama template tools",
+        "ollama tools example",
+        "ollama tool calling template"
+      ],
+      "bing": []
+    },
+    {
+      "seed": "ollama modelfile tools",
+      "google": [
+        "ollama modelfile tools",
+        "ollama modelfile tool calling",
+        "ollama modelfile enable tools"
+      ],
+      "bing": [
+        "ollama modelfile tools"
+      ]
+    },
+    {
+      "seed": "responseerror does not support tools",
+      "google": [],
+      "bing": [
+        "pro tools not responding",
+        "pro tools application not responding",
+        "does not support tools",
+        "error code for not responding",
+        "microsoft support not responding",
+        "this program is not responding",
+        "how to fix not responding issue",
+        "microsoft outlook repair tool not responding",
+        "how to fix a not responding program",
+        "not responding how to fix",
+        "tool_response",
+        "could not get response",
+        "could not respond to message",
+        "could not send response to the client"
+      ]
+    },
+    {
+      "seed": "crewai ollama does not support tools",
+      "google": [],
+      "bing": [
+        "crewai ollama sample code",
+        "ollama does not support tools",
+        "ollama model does not support tools",
+        "ollama pull not working",
+        "ollama serve not working",
+        "how to deploy ollama",
+        "ollama warning client version",
+        "how to upgrade ollama",
+        "how to install and use ollama",
+        "cannot import name ollama from crewai.llms",
+        "how to install crewai tools",
+        "openclaw ollama does not support tools",
+        "ollama does not support generate",
+        "ollama service could not be reached",
+        "ollama.service could not be found",
+        "crewai_tools"
+      ]
+    },
+    {
+      "seed": "continue ollama does not support tools",
+      "google": [],
+      "bing": [
+        "ollama model does not support tools",
+        "ollama this model does not support images",
+        "ollama not working on windows",
+        "ollama pull not working",
+        "setup continue with ollama",
+        "does ollama support tool calling models",
+        "ollama serve not working",
+        "does ollama work offline",
+        "how to stop ollama service",
+        "ollama not opening on windows",
+        "how to install and use ollama",
+        "ollama how to update",
+        "how to run ollama after installation",
+        "ollama install for all users",
+        "how to stop ollama",
+        "ollama does not support generate",
+        "openclaw ollama does not support tools",
+        "ollama could not connect to ollama app",
+        "ollama cli not working",
+        "unable to connect to ollama"
+      ]
+    },
+    {
+      "seed": "copilot ollama does not support tools",
+      "google": [],
+      "bing": [
+        "add ollama to copilot",
+        "github copilot with ollama",
+        "vs code ollama copilot",
+        "vscode copilot with ollama",
+        "copilot not working at all",
+        "copilot does not open",
+        "copilot does not work",
+        "copilot not working properly",
+        "can not open copilot",
+        "how to fix copilot not working",
+        "copilot not working today",
+        "copilot not working anymore",
+        "copilot summary not working",
+        "how to troubleshoot copilot",
+        "how to use copilot for automation",
+        "how to fix a problem on copilot",
+        "github copilot add ollama models",
+        "copilot no power automate"
+      ]
+    },
+    {
+      "seed": "claude code ollama does not support tools",
+      "google": [
+        "ollama claude code does not support tools"
+      ],
+      "bing": [
+        "using claude code with ollama",
+        "how to install claude code on ollama",
+        "how to run claude code using ollama",
+        "ollama download claude code",
+        "claude code and ollama install",
+        "offline claude code using ollama"
+      ]
+    },
+    {
+      "seed": "ollama this model does not support images",
+      "google": [
+        "ollama this model does not support images",
+        "ollama gemma4 this model does not support images",
+        "ollama qwen3 vl this model does not support images",
+        "ollama this model doesn't support images",
+        "ollama does not support images",
+        "ollama gemma3 this model does not support images",
+        "how to view unsupported images"
+      ],
+      "bing": [
+        "ollama this model does not support images",
+        "ollama model does not support tools",
+        "ollama models that support images",
+        "ollama does not support tools",
+        "ollama unable to load model",
+        "which ollama model can generate images",
+        "does ollama able to generate images",
+        "no model in ollama",
+        "what is the latest ollama model",
+        "how to download an ollama model",
+        "how to update an ollama model",
+        "how to download models with ollama",
+        "ollama model not found",
+        "models supported by ollama",
+        "ollama does not support generate",
+        "ollama model failed to load",
+        "ollama error unable to load model"
+      ]
+    },
+    {
+      "seed": "ollama does not support vision",
+      "google": [],
+      "bing": [
+        "ollama this model does not support images",
+        "ollama does not support tools",
+        "ollama is not recognized",
+        "does ollama able to generate images",
+        "vision models on ollama",
+        "the term ollama is not recognized",
+        "ollama not working on windows",
+        "ollama best vision models",
+        "how good is ollama",
+        "ollama serve not working",
+        "does ollama work on windows",
+        "is ollama any good",
+        "ollama uncensored vision model",
+        "ollama pros and cons",
+        "ollama/ollama:latest",
+        "why ollama is not opening",
+        "how to work with ollama",
+        "ollama does not support generate",
+        "ollama 3.2 vision",
+        "ollama could not connect to ollama app",
+        "unable to connect to ollama",
+        "ollama vision language model",
+        "failed to connect to ollama",
+        "ollama:latest"
+      ]
+    },
+    {
+      "seed": "ollama does not support insert",
+      "google": [
+        "ollama does not support insert"
+      ],
+      "bing": [
+        "ollama does not support tools",
+        "ollama model does not support tools",
+        "ollama this model does not support images",
+        "ollama serve not working",
+        "how to install and use ollama",
+        "ollama not working on windows",
+        "ollama pull not working",
+        "ollama is not recognized",
+        "ollama address already in use",
+        "how to connect to ollama",
+        "ollama install for all users",
+        "setup continue with ollama",
+        "ollama how to install",
+        "how to configure ollama",
+        "how to use ollama",
+        "why ollama is not opening",
+        "how to work with ollama",
+        "ollama does not support generate",
+        "ollama could not connect to ollama app",
+        "unable to connect to ollama",
+        "could not connect to a running ollama",
+        "ollama fail to embed"
+      ]
+    },
+    {
+      "seed": "ollama deepseek tools",
+      "google": [
+        "ollama deepseek tools",
+        "ollama deepseek tool calling",
+        "ollama deepseek r1 tools",
+        "ollama deepseek does not support tools"
+      ],
+      "bing": [
+        "ollama deepseek setup"
+      ]
+    },
+    {
+      "seed": "ollama gemma tools",
+      "google": [
+        "ollama gemma tools",
+        "ollama gemma tool calling",
+        "ollama gemma 4 tools",
+        "gemma3 tools ollama",
+        "ollama gemma does not support tools"
+      ],
+      "bing": [
+        "ollama gemma tools"
+      ]
+    },
+    {
+      "seed": "which ollama models support tools",
+      "google": [
+        "which ollama models support tools",
+        "which ollama models support tools in n8n",
+        "which ollama models support tools calling"
+      ],
+      "bing": [
+        "which ollama models support tools",
+        "ollama models that support tools",
+        "ollama models support tools",
+        "ollama models that support tool calling",
+        "ollama models with tools",
+        "ollama model does not support tools",
+        "what models does ollama support",
+        "does ollama support tool calling models",
+        "ollama models that support images",
+        "which ollama model to use",
+        "ollama does not support tools",
+        "ollama models tool calling",
+        "ollama models for download",
+        "best model to use with ollama",
+        "models supported by ollama"
+      ]
+    }
+  ],
+  "metrics": {
+    "monthlyVolume": null,
+    "keywordDifficulty": null,
+    "rankingProbability": null,
+    "trafficForecast": null
+  }
+}

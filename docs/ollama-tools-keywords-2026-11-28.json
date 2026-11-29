@@ -1,0 +1,763 @@
+{
+  "slug": "ollama-does-not-support-tools",
+  "date": "2026-11-28",
+  "website": "https://www.byteverse.fyi",
+  "brief": "Owner-supplied Senior SEO Strategist brief (Pasted text #1, sent again on the evening of 28 November 2026): analyse the site, do deep keyword and competitor research without invented metrics, find the content gap, write an original people-first article, verify it and publish one post.",
+  "targeting": {
+    "title": "Ollama does not support tools: Causes and Fixes by App",
+    "metaTitle": "Ollama does not support tools: Causes and Fixes",
+    "metaDescription": "Ollama returns 400 does not support tools? Check the model with ollama show, see which popular models pass, and fix it in n8n, Open WebUI or OpenCode.",
+    "excerpt": "Why Ollama answers HTTP 400 with \"does not support tools\", traced in the Ollama 0.40.19 source on 28 November 2026: how to check a model with ollama show, which of 44 popular tags pass, why deepseek-r1 now does, and what to change in n8n, Open WebUI, OpenCode, OpenClaw and Zed.",
+    "keywords": "ollama does not support tools, registry.ollama.ai does not support tools, does not support tools ollama, ollama model does not support tools, ollama does not support tools status code 400, ollama does not support tools n8n, open webui does not support tools, gemma3 does not support tools, deepseek-r1 does not support tools, llama3 does not support tools, ollama models that support tools, ollama tool calling not working",
+    "summary": "The error is an HTTP 400 from a check that runs before the model loads: the request carried tools and the model does not list the tools capability | Run ollama show: since Ollama 0.30.0 the chat template inside the GGUF file can grant tools, so deepseek-r1 now passes while gemma3, llama3 and phi4 still do not | Update Ollama, switch to a model that lists tools, repair your Modelfile, or stop the app from sending tools",
+    "readingTime": "16 min read",
+    "categoryId": 2,
+    "categorySlug": "tech-guides",
+    "author": "Ali Rehman",
+    "authorSlug": "ali-rehman"
+  },
+  "inventory": {
+    "checkedAt": "2026-11-28T15:59:00Z",
+    "total": 193,
+    "published": 188,
+    "hash": "3ef760055cefdb58caa60ead00bf6f0e",
+    "protectedDrafts": [
+      "pdf-to-podcast-notebooklm-2026",
+      "audacity-noise-reduction-voice-2026"
+    ]
+  },
+  "siteAnalysis": {
+    "source": "docs/content-research/2026-11-28-inventory-evening.json (read-only database query). The owner's private Search Console export from 23 November was used for direction only; none of its figures are stored here.",
+    "inventory": {
+      "total": 193,
+      "published": 188,
+      "hash": "3ef760055cefdb58caa60ead00bf6f0e",
+      "storedViews": 4153
+    },
+    "finding": "Stored views did not change between the morning and evening inventories of 28 November. The earlier comparison (25 to 28 November) showed the Ollama error guides gaining the most views, and the private export shows problem-fix posts earning a higher click rate than list posts, so the site continues its Ollama error cluster (posts 235, 242, 256, 257, 258, 261).",
+    "cannibalizationCheck": "Read-only search of all published posts on 28 November 2026: no post contains 'does not support tools' or 'function calling'; 'tool calling' appears only in a general Python agent tutorial (post 4). The candidate 'address already in use' was dropped because post 256 already covers it.",
+    "searchConsole": {
+      "available": "export only",
+      "note": "No Search Console API access in this workspace; no clicks, impressions or positions are quoted."
+    }
+  },
+  "research": {
+    "candidateFiles": [
+      "docs/content-research/2026-11-28-keywords-evening.json",
+      "docs/content-research/2026-11-28-keywords-tools.json"
+    ],
+    "serpFiles": [
+      "docs/content-research/2026-11-28-serp-tools.json"
+    ],
+    "competitorFile": "docs/content-research/2026-11-28-competitors-ollama-tools.json",
+    "sources": [
+      "Google public autocomplete (hl=en, gl=us)",
+      "Bing public autocomplete (en-US)",
+      "DuckDuckGo HTML result pages",
+      "GitHub issue search",
+      "Saved competitor pages"
+    ],
+    "notUsed": "Google Trends, paid keyword tools and the Search Console API were not available. No search volume, keyword difficulty, ranking probability or traffic forecast is stated anywhere.",
+    "keywordMap": {
+      "primary": "ollama does not support tools",
+      "secondary": [
+        "registry.ollama.ai does not support tools",
+        "does not support tools ollama",
+        "ollama model does not support tools",
+        "ollama does not support tools status code 400",
+        "ollama does not support tools n8n",
+        "open webui does not support tools"
+      ],
+      "supporting": [
+        "gemma3 does not support tools",
+        "deepseek-r1 does not support tools",
+        "llama3 does not support tools",
+        "registry ollama ai library llama3 8b does not support tools",
+        "ollama does not support tools opencode",
+        "openclaw ollama does not support tools",
+        "ollama models that support tools",
+        "which ollama models support tools in n8n",
+        "ollama tool calling not working",
+        "ollama does not support thinking",
+        "ollama does not support generate",
+        "ollama does not support chat",
+        "ollama show capabilities",
+        "ollama modelfile tools"
+      ],
+      "intent": "Problem-fix (informational): a user saw the 400 error in an agent, a chat app or their own code and wants to know why this model is refused and what to change.",
+      "notCovered": [
+        "'this model does not support images' and 'this model does not support embeddings': suggested by autocomplete, but not produced by the server check read for this guide, so they are left for separate articles."
+      ]
+    },
+    "observations": [
+      "Google completes 'ollama does not support tools' with status code 400, n8n, error, opencode, openclaw, deepseek and latest.",
+      "'registry.ollama.ai does not support tools' completes with exact model names: llama3 8b, llama3 latest, llama2 latest, qwen latest and deepseek r1, plus Open WebUI.",
+      "'deepseek-r1 does not support tools' completes with seven sizes (1.5b, 7b, 8b, 14b, 32b, 70b, latest) and 'gemma3 does not support tools' with six tags.",
+      "'model does not support tools' completes with opencode, openwebui, openclaw, n8n, hermes and zed.",
+      "Related wordings from the same check have their own suggestions: does not support thinking, does not support generate, does not support chat.",
+      "Bing shows fewer variants but adds 'ollama models that support tools' and 'does ollama support tool calling models'.",
+      "These are wording observations only. They show how people phrase the problem, not how many people search for it."
+    ],
+    "issueCounts": {
+      "method": "GitHub search of issues and pull requests in ollama/ollama on 28 November 2026 for each exact phrase; totals are search counts, not unique causes.",
+      "doesNotSupportTools": 58,
+      "doesNotSupportThinking": 29,
+      "doesNotSupportChat": 24,
+      "doesNotSupportGenerate": 31,
+      "doesNotSupportInsert": 5
+    },
+    "rejectedCandidates": [
+      {
+        "topic": "Ollama bind: address already in use (port 11434)",
+        "reason": "Rich suggestions, but post 256 already explains it; a new post would compete with it."
+      },
+      {
+        "topic": "Ollama context length and num_ctx",
+        "reason": "Many suggestions, but the official context-length page answers the core question directly; kept as a supporting article."
+      },
+      {
+        "topic": "Ollama 403 Forbidden, CORS and OLLAMA_ORIGINS",
+        "reason": "No existing coverage and a clear intent, but fewer and less specific suggestions than the tools error; kept as a future article."
+      },
+      {
+        "topic": "Ollama model not found, try pulling it first",
+        "reason": "Already weighed on the morning of 28 November: overlaps the pull manifest guide (post 258)."
+      },
+      {
+        "topic": "Ollama keep alive, unload model, stuck in stopping",
+        "reason": "Overlaps the ollama ps guide (post 257); 'stuck in stopping' has only two suggestion variants."
+      },
+      {
+        "topic": "Cursor, Copilot in Word or Teams, Gemini in Google Meet",
+        "reason": "Evaluated in the morning research (docs/content-research/2026-11-28-keywords-candidates.json) and not chosen; not repeated."
+      }
+    ],
+    "serpSample": {
+      "engine": "DuckDuckGo HTML",
+      "checkedAt": "2026-11-28",
+      "queries": [
+        "ollama does not support tools",
+        "registry.ollama.ai does not support tools",
+        "ollama does not support tools n8n"
+      ],
+      "blockedQueries": [
+        "ollama does not support tools status code 400",
+        "which ollama models support tools",
+        "ollama does not support thinking",
+        "ollama tool calling not working"
+      ],
+      "pattern": "GitHub issues, the Ollama blog and documentation, n8n community threads and a handful of small sites (betterclaw, thinkfacility, binmage, automater) fill the first results. Four queries returned HTTP 202 with no results and are recorded as blocked.",
+      "limit": "One unauthenticated session on one engine; not rank tracking and not Google."
+    },
+    "competitors": [
+      {
+        "page": "1-betterclaw-decoder",
+        "words": 1305,
+        "url": "https://www.betterclaw.io/tools/agent-error-decoder/ollama-does-not-support-tools",
+        "strengths": "Per-model yes/no table and a short fix per app.",
+        "gaps": "No version history, no HTTP details, says only a Go template with .Tools enables tools, lists no deepseek-r1 row."
+      },
+      {
+        "page": "2-betterclaw-models",
+        "words": 2593,
+        "url": "https://www.betterclaw.io/blog/ollama-models-tool-calling-support",
+        "strengths": "Large model table, explains the registry name, covers Hugging Face imports.",
+        "gaps": "Lists the deepseek-r1 distilled tags as not supporting tools and says pulling deepseek-r1:8b still fails, which no longer matches Ollama 0.30.0 and later; no sibling messages; no template source row."
+      },
+      {
+        "page": "3-thinkfacility",
+        "words": 755,
+        "url": "https://www.thinkfacility.com/errors/ollama-does-not-support-tools/",
+        "strengths": "Accurate summary of the four capability sources from the 0.34.4 source, error shapes, older wording.",
+        "gaps": "Short; says updating Ollama will not help; no model table, no per-app steps, no context-length follow-up."
+      },
+      {
+        "page": "4-binmage",
+        "words": 893,
+        "url": "https://www.binmage.com/ollama-does-not-support-tools/",
+        "strengths": "Hands-on reproduction on 0.40.15 with a tiny model; honest limits.",
+        "gaps": "One imported test model only; nothing on library models, the GGUF template rule, apps or related messages."
+      },
+      {
+        "page": "5-automater",
+        "words": 4416,
+        "url": "https://automater.ai/intel/ollama-does-not-support-tools-error/",
+        "strengths": "Long walkthrough for coding agents, mentions template_source and the 64k context.",
+        "gaps": "States that every output block is illustrative; shows the error without the registry prefix and says the status code is not documented; no model data, no 0.30.0 change."
+      },
+      {
+        "page": "6-biegao",
+        "words": 310,
+        "url": "https://www.biegao.ai/ollama-does-not-support-tools-error-fix/",
+        "strengths": "Short Chinese checklist.",
+        "gaps": "No technical detail."
+      },
+      {
+        "page": "7-n8nlab",
+        "words": 3380,
+        "url": "https://n8nlab.io/blog/n8n-ollama-integration",
+        "strengths": "n8n and Ollama setup guide.",
+        "gaps": "Does not cover this error."
+      },
+      {
+        "page": "8-lune",
+        "words": 497,
+        "url": "https://www.lune.dev/questions/7148/does-nns-tools-agent-officially-support-ollama-integrations",
+        "strengths": "Community answer about the n8n Tools Agent.",
+        "gaps": "No diagnosis steps."
+      }
+    ],
+    "contentGap": [
+      "Since Ollama 0.30.0 the chat template inside a GGUF file can grant the tools capability; no competitor page mentions the change (0 of 8).",
+      "The deepseek-r1 distilled tags pass the check on current versions (source rules, registry files, ollama.com badges and the user output in issue 16969 agree); one competitor still lists them as unsupported.",
+      "A dated packaging check of 44 popular tags read from the public registry, instead of a copied list.",
+      "The template source row of ollama show (0.40.7) and the template selection log line as a way to see which template is active (1 of 8 mentions the field, 0 the log line).",
+      "OLLAMA_GO_TEMPLATE, which can remove the capability again (0 of 8).",
+      "/api/tags versus /api/show, the reason some apps hide tools for a model (0 of 8).",
+      "The related messages from the same check: thinking, chat, generate and insert (0 of 8).",
+      "What to change per app, from each app's own documentation: n8n AI Agent, Open WebUI Builtin Tools and Legacy mode, OpenCode, OpenClaw compat.supportsTools and Zed supports_tools.",
+      "The step after the fix: context length and weak tool models, with the collaborators' own words."
+    ]
+  },
+  "metrics": {
+    "monthlyVolume": null,
+    "keywordDifficulty": null,
+    "rankingProbability": null,
+    "trafficForecast": null
+  },
+  "registryCheck": {
+    "checkedAt": "2026-11-28",
+    "tags": 44,
+    "method": "For each tag: manifest, config blob and Go TEMPLATE layer from registry.ollama.ai, plus the GGUF metadata header through HTTP range requests (no weights downloaded). The template-selection and capability rules of Ollama 0.40.19 were then applied in a script and compared with the capability badges on ollama.com.",
+    "agreesWithOllamaComBadges": 44,
+    "toolsYes": [
+      "deepseek-r1:1.5b",
+      "deepseek-r1:14b",
+      "deepseek-r1:32b",
+      "deepseek-r1:671b",
+      "deepseek-r1:70b",
+      "deepseek-r1:7b",
+      "deepseek-r1:8b",
+      "deepseek-r1:latest",
+      "functiongemma:latest",
+      "gemma4:latest",
+      "gpt-oss:20b",
+      "hermes3:8b",
+      "llama3.1:8b",
+      "llama3.2:3b",
+      "mistral-nemo:latest",
+      "mistral:latest",
+      "phi4-mini:latest",
+      "qwen2.5-coder:7b",
+      "qwen2.5:7b",
+      "qwen3-coder:latest",
+      "qwen3:8b",
+      "qwen3:latest",
+      "qwen3.5:latest"
+    ],
+    "toolsNo": [
+      "codellama:latest",
+      "deepseek-coder:6.7b",
+      "dolphin3:latest",
+      "gemma2:9b",
+      "gemma3:12b",
+      "gemma3:12b-it-qat",
+      "gemma3:1b",
+      "gemma3:270m",
+      "gemma3:27b",
+      "gemma3:4b",
+      "gemma3:latest",
+      "gemma3n:e4b",
+      "llama2:latest",
+      "llama3:8b",
+      "llama3:latest",
+      "llava:latest",
+      "nomic-embed-text:latest",
+      "phi3:mini",
+      "phi4:latest",
+      "qwen:latest",
+      "tinyllama:latest"
+    ],
+    "onlyThroughGgufTemplate": [
+      "deepseek-r1:1.5b",
+      "deepseek-r1:14b",
+      "deepseek-r1:32b",
+      "deepseek-r1:70b",
+      "deepseek-r1:7b",
+      "deepseek-r1:8b",
+      "deepseek-r1:latest"
+    ],
+    "limit": "A reading of the source applied to registry files, not output from a running Ollama server. The one live confirmation is the user's ollama show output for deepseek-r1:32b on 0.30.11 in issue 16969.",
+    "scripts": [
+      "../.byteverse-ollama-tools-check/registry-inspect.mjs",
+      "../.byteverse-ollama-tools-check/library-badges.mjs",
+      "../.byteverse-ollama-tools-check/derive.mjs"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Tool calling",
+      "publisher": "Ollama",
+      "url": "https://docs.ollama.com/capabilities/tool-calling"
+    },
+    {
+      "title": "Template",
+      "publisher": "Ollama",
+      "url": "https://docs.ollama.com/template"
+    },
+    {
+      "title": "Modelfile reference",
+      "publisher": "Ollama",
+      "url": "https://docs.ollama.com/modelfile"
+    },
+    {
+      "title": "Context length",
+      "publisher": "Ollama",
+      "url": "https://docs.ollama.com/context-length"
+    },
+    {
+      "title": "API errors",
+      "publisher": "Ollama",
+      "url": "https://docs.ollama.com/api/errors"
+    },
+    {
+      "title": "OpenAI compatibility",
+      "publisher": "Ollama",
+      "url": "https://docs.ollama.com/api/openai-compatibility"
+    },
+    {
+      "title": "OpenCode integration",
+      "publisher": "Ollama",
+      "url": "https://docs.ollama.com/integrations/opencode"
+    },
+    {
+      "title": "Tools model search",
+      "publisher": "Ollama",
+      "url": "https://ollama.com/search?c=tools"
+    },
+    {
+      "title": "Capability rules",
+      "publisher": "GitHub (ollama/ollama)",
+      "url": "https://github.com/ollama/ollama/blob/v0.40.19/server/images.go"
+    },
+    {
+      "title": "Chat handler and error status",
+      "publisher": "GitHub (ollama/ollama)",
+      "url": "https://github.com/ollama/ollama/blob/v0.40.19/server/routes.go"
+    },
+    {
+      "title": "Built-in parsers",
+      "publisher": "GitHub (ollama/ollama)",
+      "url": "https://github.com/ollama/ollama/blob/v0.40.19/model/parsers/parsers.go"
+    },
+    {
+      "title": "OpenAI error format",
+      "publisher": "GitHub (ollama/ollama)",
+      "url": "https://github.com/ollama/ollama/blob/v0.40.19/openai/openai.go"
+    },
+    {
+      "title": "Anthropic error format",
+      "publisher": "GitHub (ollama/ollama)",
+      "url": "https://github.com/ollama/ollama/blob/v0.40.19/anthropic/anthropic.go"
+    },
+    {
+      "title": "Show command",
+      "publisher": "GitHub (ollama/ollama)",
+      "url": "https://github.com/ollama/ollama/blob/v0.40.19/cmd/cmd.go"
+    },
+    {
+      "title": "Environment settings",
+      "publisher": "GitHub (ollama/ollama)",
+      "url": "https://github.com/ollama/ollama/blob/v0.40.19/envconfig/config.go"
+    },
+    {
+      "title": "0.3.0 with tool support",
+      "publisher": "GitHub (ollama/ollama)",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.3.0"
+    },
+    {
+      "title": "0.6.4",
+      "publisher": "GitHub (ollama/ollama)",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.6.4"
+    },
+    {
+      "title": "0.30.0",
+      "publisher": "GitHub (ollama/ollama)",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.30.0"
+    },
+    {
+      "title": "0.40.7",
+      "publisher": "GitHub (ollama/ollama)",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.7"
+    },
+    {
+      "title": "Tool support announcement",
+      "publisher": "Ollama",
+      "url": "https://ollama.com/blog/tool-support"
+    },
+    {
+      "title": "Python ResponseError",
+      "publisher": "GitHub (ollama/ollama-python)",
+      "url": "https://github.com/ollama/ollama-python/blob/main/ollama/_types.py"
+    },
+    {
+      "title": "JavaScript ResponseError",
+      "publisher": "GitHub (ollama/ollama-js)",
+      "url": "https://github.com/ollama/ollama-js/blob/main/src/utils.ts"
+    },
+    {
+      "title": "n8n AI Agent node",
+      "publisher": "n8n",
+      "url": "https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/"
+    },
+    {
+      "title": "n8n Basic LLM Chain",
+      "publisher": "n8n",
+      "url": "https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.chainllm/"
+    },
+    {
+      "title": "Open WebUI tools",
+      "publisher": "Open WebUI",
+      "url": "https://docs.openwebui.com/features/extensibility/plugin/tools/"
+    },
+    {
+      "title": "OpenCode models",
+      "publisher": "OpenCode",
+      "url": "https://opencode.ai/docs/models/"
+    },
+    {
+      "title": "OpenClaw model discovery",
+      "publisher": "OpenClaw",
+      "url": "https://docs.openclaw.ai/providers/ollama/model-discovery"
+    },
+    {
+      "title": "OpenClaw troubleshooting",
+      "publisher": "OpenClaw",
+      "url": "https://docs.openclaw.ai/providers/ollama/troubleshooting"
+    },
+    {
+      "title": "Zed local models",
+      "publisher": "GitHub (zed-industries/zed)",
+      "url": "https://github.com/zed-industries/zed/blob/main/docs/src/ai/use-a-local-model.md"
+    },
+    {
+      "title": "Issue #16969",
+      "publisher": "GitHub (ollama/ollama)",
+      "url": "https://github.com/ollama/ollama/issues/16969"
+    },
+    {
+      "title": "Issue #13768",
+      "publisher": "GitHub (ollama/ollama)",
+      "url": "https://github.com/ollama/ollama/issues/13768"
+    },
+    {
+      "title": "Issue #8517",
+      "publisher": "GitHub (ollama/ollama)",
+      "url": "https://github.com/ollama/ollama/issues/8517"
+    },
+    {
+      "title": "Issue #5967",
+      "publisher": "GitHub (ollama/ollama)",
+      "url": "https://github.com/ollama/ollama/issues/5967"
+    },
+    {
+      "title": "Issue #12344",
+      "publisher": "GitHub (ollama/ollama)",
+      "url": "https://github.com/ollama/ollama/issues/12344"
+    },
+    {
+      "title": "Issue #15810",
+      "publisher": "GitHub (ollama/ollama)",
+      "url": "https://github.com/ollama/ollama/issues/15810"
+    },
+    {
+      "title": "Issue #15857",
+      "publisher": "GitHub (ollama/ollama)",
+      "url": "https://github.com/ollama/ollama/issues/15857"
+    },
+    {
+      "title": "Issue #19779",
+      "publisher": "GitHub (ollama/ollama)",
+      "url": "https://github.com/ollama/ollama/issues/19779"
+    },
+    {
+      "title": "Issue #10729",
+      "publisher": "GitHub (n8n-io/n8n)",
+      "url": "https://github.com/n8n-io/n8n/issues/10729"
+    }
+  ],
+  "internalLinks": [
+    "/blog/ollama-llama-runner-process-has-terminated",
+    "/blog/n8n-ai-agent-memory-guide",
+    "/blog/ollama-ps-explained",
+    "/blog/ollama-pull-model-manifest-error",
+    "/blog/could-not-connect-to-ollama-app-is-it-running"
+  ],
+  "futureSupportingArticles": [
+    "Ollama context length: num_ctx, OLLAMA_CONTEXT_LENGTH and the 64k rule for agents",
+    "Ollama 403 Forbidden and OLLAMA_ORIGINS: let a browser app or extension connect",
+    "Ollama 'this model does not support images': vision models in the app and the API",
+    "n8n AI Agent with a local Ollama model: setup and model choice",
+    "Ollama thinking output: turn reasoning on or off per model"
+  ],
+  "faq": [
+    "What does the Ollama does not support tools error mean?",
+    "Why does the error start with registry.ollama.ai?",
+    "Which Ollama models support tools?",
+    "Does gemma3 support tools in Ollama?",
+    "Does DeepSeek R1 support tools in Ollama?",
+    "Why does n8n say the Ollama model does not support tools?",
+    "Can I add tool support to a model myself?",
+    "Does updating Ollama fix this error?",
+    "Why do tools still fail after the error is gone?"
+  ],
+  "images": {
+    "cover": "https://www.byteverse.fyi/blog/ollama-tools/ollama-does-not-support-tools-cover.png",
+    "coverFile": "public/blog/ollama-tools/ollama-does-not-support-tools-cover.png",
+    "inline": "https://www.byteverse.fyi/blog/ollama-tools/ollama-tools-capability-sources.png",
+    "inlineFile": "public/blog/ollama-tools/ollama-tools-capability-sources.png",
+    "buildScript": "scripts/build-ollama-tools-images.mjs",
+    "assetCommit": "04f6864",
+    "origin": "Original SVG drawn in code and rendered to PNG with sharp. No screenshots, logos, stock photos or AI-generated images. The cover shows the documented request and error shape with gemma3:4b as the example model."
+  },
+  "validation": {
+    "proseWords": 3489,
+    "readingTime": "16 min read",
+    "contentSha256": "d548b3b7ac520c0ccb74aeb8b55b6ba277967b4d24f11c5a5147e36c811b38cb",
+    "codeBlocks": 6,
+    "tables": 6,
+    "wordCountNote": "Words before the sources list, with link targets removed; reading time at 220 words per minute.",
+    "sourceDirectory": "../.byteverse-ollama-tools-check (kept outside the repository)",
+    "notTested": [
+      "Ollama is not installed on the author's PC: no model was run, no command in the article was executed and there are no screenshots.",
+      "The per-model results are derived from registry files and source rules, not from ollama show on a running server.",
+      "App behaviour (n8n, Open WebUI, OpenCode, OpenClaw, Zed) is taken from each project's documentation, not from running the apps."
+    ],
+    "faqSchemaLimit": 5,
+    "faqSchemaNote": "The site's FAQPage schema carries the first five visible questions.",
+    "sourceSha256": {
+      "ollama-0.40.19/server__images.go": "31b4dbf86b9bfdd7786b0dcd9f6b01930470960ca1d289be90adf518a5a3356f",
+      "ollama-0.40.19/server__routes.go": "e2caec2f6b041342f33dda8b3fed43f5936408a066dcc626b45bedd13e8b42ae",
+      "ollama-0.40.19/server__sched.go": "2f36365ced6a811e601509909887080f296b88166f8506d538c9dc6ae026e550",
+      "ollama-0.40.19/server__create.go": "7e9060cefafebdeb8206596ddf7d54c8088a6948c68dbc310ce6ddd2053b8919",
+      "ollama-0.40.19/server__model_list.go": "3228de78ecde79183701e9a60c1c933f99576bb341df341339882852b0d0164a",
+      "ollama-0.40.19/types__model__capability.go": "1e2a4aa2bd38e35707ce7e0354662391123a80046a10bbc1fac9a148927d19a6",
+      "ollama-0.40.19/model__parsers__parsers.go": "f7ea295cbf282b6452d21b8d86e0ad56ab66a5d3dca5bd168e48df57c51408cb",
+      "ollama-0.40.19/openai__openai.go": "09156ca7867181c1997862eccaa6d353e1703ded39c764ba6a045d0a80f58de7",
+      "ollama-0.40.19/middleware__openai.go": "0ed9b45187eae0b3149610160da5085eea7de098909950798d082a43f721aa19",
+      "ollama-0.40.19/anthropic__anthropic.go": "4954f893ee5fa5827773a3bad4944e7a8b399c1d1455c129e9565d76f9255661",
+      "ollama-0.40.19/middleware__anthropic.go": "e9ae505820a3ce2f6fe24afb4c7a46aab6a5c3b9e803280015045d0eb1036b6a",
+      "ollama-0.40.19/cmd__cmd.go": "da57511b66026eb42e80a3b5c343be52d13e05dda8ddafdc019e921c1de30b2c",
+      "ollama-0.40.19/envconfig__config.go": "7c774cb0c97f6d14073aac7052b91898515be2ea02cee5ac13f3a2bdde022a5d",
+      "ollama-0.40.19/api__types.go": "e1924ee5e34d215484f99df1660e3bdf4c53ea0f76260bd99a7587e36409e46b",
+      "ollama-0.40.19/parser__parser.go": "cd990c6a26463c9eb04662f981d8f607f9fd3c678770403db4d699d9a8e15e4b",
+      "ollama-0.40.19/thinking__template.go": "2fc7af6bf1838307b77938a7d810f0ec5d69b41b94a983a2ce71ed7abf4c1193",
+      "ollama-0.40.19/template__template.go": "2d4c711badec3832e2d92095c25dd4e1f893af26614c4cd604ae8319c83db1bc",
+      "ollama-0.40.19/docs__modelfile.mdx": "ffc9a0e50ceb51054e721bdabba3fa063cd86f851060d5c5bcfb344911962128",
+      "ollama-0.40.19/docs__template.mdx": "73248e87245f4e257a6ffde44dd5fff3696725f96169e9c1f10bc6311c6c30dc",
+      "ollama-0.40.19/docs__context-length.mdx": "8414ca2ad9c67fbd9bd1497bf352fb60993b2b5b69531118f456f9b31af87aa7",
+      "ollama-0.40.19/docs__capabilities__tool-calling.mdx": "2ff05e726c310ac53f324aa544fb0861d5cca236405d6d04d7929c6b4ee96e9e",
+      "ollama-0.40.19/docs__api__errors.mdx": "908e7544cbbb33a98321cae6ce33f439bd1b8ddd3c08faed5c64cb8be2b5c49a",
+      "ollama-0.40.19/docs__integrations__opencode.mdx": "33e18eee216f78f37a5ab8627d2b23e91e4c94f5b245a3f3517abc2660bf651d",
+      "ollama-0.40.19/docs__faq.mdx": "943b2b378b7bb593cf784fe3534ccbfc6cb6eae2de75ce83119f0f98c0c4b1a4",
+      "ollama-0.40.19/docs__api.md": "96db03080e385dbabf5d70e75f298d41b75983bc30975cae56f7119f848dd0f5",
+      "docs/d04-n8n-ai-agent.txt": "be4d48fbac14380d83fd6f807668bc3b5c9c2428f7bbe153a4abd634ecd4084a",
+      "docs/d07-opencode-models.txt": "e9e28cbd3ae2d44ba36d1f02a49ecedbdbb22e5876cf8f95fc9cc4f29259df4f",
+      "docs/d10-ollama-blog-tool-support.txt": "969743df95ac948677eb1e62002ed567485aeff5900744c7c37cc6ae016e8b07",
+      "docs/d13-openwebui-tools-a.txt": "cbc65080a74f20669a7ea95db0fdeb8f74b2b6795ddac1ecd603899230800fd9",
+      "docs/d16-openclaw-ollama-troubleshooting.txt": "9446a2749893914aeb455ce5d475cd26bbcc9b8d47dc27dcfc44f5fd6e501821",
+      "docs/d17-openclaw-ollama-discovery.txt": "a1dfd005dc34b60b039a9ab6d1c6d1a68e19e2931adc58e74477c427643ebd8c",
+      "docs/d18-zed-use-a-local-model-raw.md": "27ba0bb2a15f371aa580ee989ac3ae214992c624b9affba7293002c4ebac8360",
+      "docs/d21-n8n-basic-llm-chain.txt": "cddfed157d0fee81fed8ff0f51553e1d5aaf12087fed84d4a4fcfca716978b9b",
+      "docs/ollama-python-_types.py.txt": "e8131fdf464cee28c113f36d8157e4ff7c26ba6a954a99ef4b64363338785b88",
+      "docs/ollama-js-utils.ts.txt": "789a3327ae7af5d2567e34fc6d31be37ee13632d1a1d33624f05ec370f316fa9",
+      "docs/release-v0.3.0.txt": "ae7cde74192ae0d04c2fdf4b0a77bdf6f2675a555451b846c42b9b277708fd48",
+      "docs/release-v0.5.2.txt": "9991ba3a69df6c086bcf03e09c31ce257fc5bac34b5353b88f0c419e2f6aaf97",
+      "docs/release-v0.6.4.txt": "28acee3bc4ab9c55fe4fb8564734b78cbcf65c95da003a5b49df5b0c350d1631",
+      "docs/release-v0.12.0.txt": "2ba18923865261ee9853ca87a819ecf45ec7ad593f9ceb44ec90921ca9aa83ab",
+      "docs/release-v0.30.0.txt": "8ef90feddac085019a218e5846a3e27e883120c3bb8cd4ab37e0e8aa983ca88f",
+      "docs/release-v0.40.7.txt": "fa2dc5b09415c01d53d2531c77aba11ca543fd16d9310f651539152c2d2a7414",
+      "issues/ollama__ollama-16969.txt": "b70d6b351a25325b3b0ed20b1746c246c6a6aeebd9cb5c7e9e8080e388502e09",
+      "issues/ollama__ollama-13768.txt": "e4577209e36cff266ee5b5aef5145bdf8ae4df8728b3927ec241f2aeb879c603",
+      "issues/ollama__ollama-8517.txt": "e4386230ef5115b297f03df6a7c35e62994ce39b12126dbe3cedb798afe88a15",
+      "issues/ollama__ollama-5967.txt": "d0b7eed1ecf7ff0f4fe670fb32ecb1fcb3728d2b99cfb42f5e6cec2332c7c654",
+      "issues/ollama__ollama-12344.txt": "4f212568b9e0b7a22b4340151e6b1c3aaf0403071a5ba1f7cb000142a6c03ee6",
+      "issues/ollama__ollama-15810.txt": "3008efb45489dcf01e9b51b2bf0729adc241511b35e2e2f1fbcb72c2822db0e0",
+      "issues/ollama__ollama-15857.txt": "20fcea577ec9e8b6d9bb96cbe02f2f644a4c7ed56f815aa3d3267985c6afb693",
+      "issues/ollama__ollama-19779.txt": "4e9b484156951177f59c8f1e4ea803d90a28c0066a437b1318ac7ebf0d62fbb8",
+      "issues/n8n-io__n8n-10729.txt": "8e9bedc718d2e0da6de94c5a1b05cc48aaae8fd1f351fcab39e5f596bf7a08d3",
+      "issues/v0.30.0-dates.json": "6d40b22d8c30d28eda0b18e93059d76b61e7911e0074b1500b7e8681cbeee801",
+      "registry/derived-capabilities.json": "5114d63d41a2aac20811e9cc15965a58b5e3e0a3b7261f7385d4d99de7dd69d6",
+      "registry/inspect-1795883527718.json": "563c3263c3563e6aff0dac4771ad8704a74bd56ca5c82ffefa181a64443e532e",
+      "registry/inspect-1795885903511.json": "6eb992e7cd6aa375a91f5f7cccf332f084d363e701f03977356c239c6c673544",
+      "registry/inspect-1795886018829.json": "ceb17b7509793347e4aa0d4203b2e5fd1881c819afc4ee5698f1f4f454ce5bd3",
+      "registry/library-badges-1795885940640.json": "2fe1e7533d75df09935c35a031ab599a274506a20fe3067b2e1e39a43f301ed1",
+      "coverage.json": "2a4e5f9d8ac8ab7da4338cfa9939756e0c9f08fbed71024cd828253f368de73e",
+      "features-by-tag-1795882894773.json": "84399ce3d9711f63f22abb00ad8a01a9b63500ec71088b6671f5bedea9e5f8b5",
+      "features-by-tag-1795882971320.json": "767cc2a2f16eda88a53763ae7a668ec2bca4dfbf686c4e0b695cd42c25d63905",
+      "gh-search-issues-1795884125091.json": "fade0f973e894fd71e3a27f9c7f2c1729d8083737b5a88b8881e6a9faaf3bdca",
+      "version-pins.json": "9faacbbf796d88d16116eb9d23589efff4969a051b8ced2164a161629d1f4c1a",
+      "competitors/1-betterclaw-decoder.txt": "4ea1eeb0e103930336dcb135442410abe285b55b637b5f358d0a8e29b26e48f7",
+      "competitors/2-betterclaw-models.txt": "37a1d6495b72dc6afcfec65f087918068a619e351a9930d4e9527bc3a123000c",
+      "competitors/3-thinkfacility.txt": "00ffae577be344d8407a052c15d23db02cb018bf24e90b258f3514c1d291f15d",
+      "competitors/4-binmage.txt": "f68b130e687e628ac060209ea20d9bc5c96f78c6cdeb05854645e59a62f06e0f",
+      "competitors/5-automater.txt": "7dcff27cf8f24e990c177bd621c7408106a37ecc92f5c64ea6631220669547be",
+      "competitors/6-biegao.txt": "6eaaacf4dcf8bb20cb59722611ee3fced102e788c8261999dbcd42a603aa6f90",
+      "competitors/7-n8nlab.txt": "35020cc14ddda3a17caed35c1aa6c56a17b5d0425606c69ccdba0ffe85654fdd",
+      "competitors/8-lune.txt": "5d4fd936278c941616559740361736555893f87595002cae91d292924da3c34e"
+    }
+  },
+  "originalityAudit": {
+    "checkedAt": "2026-11-28",
+    "method": "Case-normalised five-word phrase overlap on the article body; tables, code blocks, links and the sources list excluded. Compared with all 193 stored posts (read-only query), the saved documentation pages, the saved GitHub issues with comments and the 8 saved competitor pages. Script: ../.byteverse-ollama-tools-check/originality.mjs.",
+    "draftPhrases": 2801,
+    "competitors": [
+      {
+        "name": "3-thinkfacility",
+        "percent": 0.82,
+        "longestRunWords": 13,
+        "runsOf8PlusWords": [
+          "tool calling is a function of the model template not the ollama binary"
+        ]
+      },
+      {
+        "name": "5-automater",
+        "percent": 0.64,
+        "longestRunWords": 15,
+        "runsOf8PlusWords": [
+          "support can be added to a model by adding a tools node to the template"
+        ]
+      },
+      {
+        "name": "2-betterclaw-models",
+        "percent": 0.29,
+        "longestRunWords": 7,
+        "runsOf8PlusWords": []
+      },
+      {
+        "name": "4-binmage",
+        "percent": 0.25,
+        "longestRunWords": 6,
+        "runsOf8PlusWords": []
+      },
+      {
+        "name": "1-betterclaw-decoder",
+        "percent": 0.18,
+        "longestRunWords": 6,
+        "runsOf8PlusWords": []
+      },
+      {
+        "name": "7-n8nlab",
+        "percent": 0.07,
+        "longestRunWords": 5,
+        "runsOf8PlusWords": []
+      },
+      {
+        "name": "6-biegao",
+        "percent": 0.04,
+        "longestRunWords": 5,
+        "runsOf8PlusWords": []
+      },
+      {
+        "name": "8-lune",
+        "percent": 0.04,
+        "longestRunWords": 5,
+        "runsOf8PlusWords": []
+      }
+    ],
+    "officialDocs": [
+      {
+        "name": "d26-ollama-docs-template",
+        "percent": 0.39,
+        "longestRunWords": 15,
+        "runsOf8PlusWords": [
+          "support can be added to a model by adding a tools node to the template"
+        ]
+      },
+      {
+        "name": "docs__template.mdx",
+        "percent": 0.39,
+        "longestRunWords": 15,
+        "runsOf8PlusWords": [
+          "support can be added to a model by adding a tools node to the template"
+        ]
+      },
+      {
+        "name": "d24-ollama-docs-context-length",
+        "percent": 0.32,
+        "longestRunWords": 12,
+        "runsOf8PlusWords": [
+          "agents and coding tools should be set to at least 64000 tokens"
+        ]
+      }
+    ],
+    "ownPosts": {
+      "compared": 193,
+      "highest": [
+        {
+          "slug": "ollama-llama-runner-process-has-terminated",
+          "percent": 0.54,
+          "longestRunWords": 6
+        },
+        {
+          "slug": "ollama-ps-explained",
+          "percent": 0.32,
+          "longestRunWords": 8
+        },
+        {
+          "slug": "ollama-not-using-gpu-windows-2026",
+          "percent": 0.21,
+          "longestRunWords": 6
+        }
+      ]
+    },
+    "githubIssues": [
+      {
+        "name": "n8n-io__n8n-10729",
+        "percent": 0.57,
+        "longestRunWords": 20
+      },
+      {
+        "name": "ollama__ollama-19779",
+        "percent": 0.54,
+        "longestRunWords": 18
+      },
+      {
+        "name": "ollama__ollama-15857",
+        "percent": 0.46,
+        "longestRunWords": 17
+      },
+      {
+        "name": "ollama__ollama-8517",
+        "percent": 0.36,
+        "longestRunWords": 13
+      }
+    ],
+    "reviewNote": "Every match of eight or more words is an attributed quotation: the collaborator's sentence from issue 8517, the n8n team's reply from issue 10729, the replies in issues 15857 and 19779, and three sentences quoted from Ollama's documentation. One eight-word match with the site's own ollama ps guide is the anchor phrase of an internal link.",
+    "style": {
+      "flaggedFillerWords": 0,
+      "filler": [],
+      "emDashes": 0,
+      "sentences": 163,
+      "meanSentenceWords": 16.3,
+      "stdevSentenceWords": 7.8,
+      "contractions": 17
+    },
+    "limits": "This is a phrase-overlap check against saved pages, not a commercial plagiarism or AI-detection service. No AI-detector score is claimed."
+  },
+  "publication": {
+    "status": "published",
+    "postId": 262,
+    "publishedAt": "2026-11-29T06:22:50.261Z",
+    "liveUrl": "https://www.byteverse.fyi/blog/ollama-does-not-support-tools",
+    "databaseWrites": "One guarded INSERT by scripts/_publish-ollama-tools-post.mjs --apply; no other row was updated.",
+    "otherPostsUnchanged": 193,
+    "otherPostsHash": "3ef760055cefdb58caa60ead00bf6f0e",
+    "assetCommits": [
+      "04f6864"
+    ],
+    "preview": "Headless Microsoft Edge at 320, 375 (light and dark), 768 and 1440 px: no horizontal overflow, both images decoded, all six tables inside scroll containers, FAQ opens by keyboard, no page errors. Screenshots in ../.byteverse-ollama-tools-preview.",
+    "approvedBy": "Owner request on 28 November 2026: 'new blog add kro according to this prompt ... deep working honi chhaye'.",
+    "note": "Research, source reading and registry checks were done on 28 November 2026 (UTC); the insert ran on 29 November 2026 at 06:22 UTC."
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "slug": "jsonwebtokenerror-jwt-malformed-invalid-signature",
+  "date": "2026-12-04",
+  "website": "https://www.byteverse.fyi",
+  "brief": "Owner-supplied ByteVerse Article Package (Pasted text #1, 4 December 2026). The article body was added as supplied. The page H1 and byline were left out because the blog template renders the title and the author. Images follow Part C of the package.",
+  "targeting": {
+    "title": "JsonWebTokenError in Node.js: Fix jwt malformed, invalid signature and jwt expired",
+    "metaTitle": "JsonWebTokenError: Fix jwt malformed, invalid signature, jwt expired",
+    "metaDescription": "What each jsonwebtoken error message means, why jwt.verify() throws it, and how to fix it. Includes a 26-case test, a working Express middleware and v9 notes.",
+    "excerpt": "What each jsonwebtoken error message means, why jwt.verify() throws it, and how to fix it. Includes a 26-case test, a working Express middleware and v9 notes.",
+    "keywords": "JsonWebTokenError, jwt malformed, jwt invalid signature, jwt expired, TokenExpiredError, jwt must be provided, invalid algorithm, jwt audience invalid",
+    "summary": "jwt malformed and invalid token mean your extraction code is passing the wrong string | invalid signature and invalid algorithm mean the key or algorithm doesn't match | jwt expired and the claim errors mean the token itself is genuine",
+    "readingTime": "15 min read",
+    "categoryId": 4,
+    "categorySlug": "coding",
+    "author": "Ali Rehman",
+    "authorSlug": "ali-rehman"
+  },
+  "inventory": {
+    "checkedAt": "2026-12-04T06:21:39.574Z",
+    "total": 194,
+    "published": 189,
+    "hash": "9ff25f3d8cb88a05bb1561641ce16439",
+    "protectedDrafts": [
+      "audacity-noise-reduction-voice-2026",
+      "best-vscode-extensions-2026",
+      "docker-for-beginners-complete-guide",
+      "how-to-build-portfolio-website-2026",
+      "pdf-to-podcast-notebooklm-2026"
+    ]
+  },
+  "images": {
+    "cover": "https://www.byteverse.fyi/blog/jsonwebtokenerror-jwt-malformed-invalid-signature/photo-cover.jpg",
+    "coverFile": "public/blog/jsonwebtokenerror-jwt-malformed-invalid-signature/photo-cover.jpg",
+    "inline": "https://www.byteverse.fyi/blog/jsonwebtokenerror-jwt-malformed-invalid-signature/jsonwebtokenerror-jwt-verification-hero.webp",
+    "inlineFiles": [
+      "public/blog/jsonwebtokenerror-jwt-malformed-invalid-signature/jsonwebtokenerror-jwt-verification-hero.webp",
+      "public/blog/jsonwebtokenerror-jwt-malformed-invalid-signature/jsonwebtoken-verify-check-order-flowchart.webp",
+      "public/blog/jsonwebtokenerror-jwt-malformed-invalid-signature/jwt-exp-nbf-clocktolerance-timeline.webp",
+      "public/blog/jsonwebtokenerror-jwt-malformed-invalid-signature/jsonwebtokenerror-diagnosis-decision-tree.webp"
+    ],
+    "buildScript": "scripts/build-jsonwebtokenerror-images.mjs",
+    "origin": "Cover: Pexels photo 6424590 by Nemuel Sereti (Pexels License), a laptop screen showing source code. Inline: four original diagrams drawn in code as SVG and rendered to WebP with sharp. No screenshots, logos or AI-generated images."
+  },
+  "internalLinks": [
+    "/tools/jwt-decoder",
+    "/tools/timestamp-converter",
+    "/blog/unexpected-token-html-not-valid-json",
+    "/category/coding"
+  ],
+  "sources": [
+    { "title": "node-jsonwebtoken verify.js", "publisher": "Auth0 (GitHub)", "url": "https://github.com/auth0/node-jsonwebtoken/blob/master/verify.js" },
+    { "title": "node-jsonwebtoken README, Errors & Codes", "publisher": "Auth0 (GitHub)", "url": "https://github.com/auth0/node-jsonwebtoken#errors--codes" },
+    { "title": "node-jsonwebtoken CHANGELOG", "publisher": "Auth0 (GitHub)", "url": "https://github.com/auth0/node-jsonwebtoken/blob/master/CHANGELOG.md" },
+    { "title": "Migration Notes: v8 to v9", "publisher": "Auth0 (GitHub)", "url": "https://github.com/auth0/node-jsonwebtoken/wiki/Migration-Notes:-v8-to-v9" },
+    { "title": "RFC 7519, JSON Web Token", "publisher": "IETF", "url": "https://www.rfc-editor.org/rfc/rfc7519" },
+    { "title": "RFC 7516, JSON Web Encryption", "publisher": "IETF", "url": "https://www.rfc-editor.org/rfc/rfc7516" },
+    { "title": "RFC 7518, JSON Web Algorithms, section 3.2", "publisher": "IETF", "url": "https://www.rfc-editor.org/rfc/rfc7518#section-3.2" },
+    { "title": "RFC 8725, JWT Best Current Practices", "publisher": "IETF", "url": "https://www.rfc-editor.org/rfc/rfc8725" },
+    { "title": "RFC 6750, Bearer Token Usage", "publisher": "IETF", "url": "https://www.rfc-editor.org/rfc/rfc6750" },
+    { "title": "JSON Web Token Cheat Sheet", "publisher": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html" },
+    { "title": "jose errors.ts", "publisher": "panva (GitHub)", "url": "https://github.com/panva/jose/blob/main/src/util/errors.ts" },
+    { "title": "Time synchronization for Ubuntu on WSL", "publisher": "Canonical", "url": "https://documentation.ubuntu.com/wsl/stable/explanation/time-sync/" },
+    { "title": "Why I'm getting: JsonWebTokenError: jwt malformed", "publisher": "Auth0 Community", "url": "https://community.auth0.com/t/why-im-getting-jsonwebtokenerror-jwt-malformed/106115" }
+  ],
+  "validation": {
+    "proseWords": 3818,
+    "codeBlocks": 8,
+    "tables": 4,
+    "readingTime": "15 min read",
+    "contentSha256": "d7676e691336143fa77fb9450c8d23c7f70279f4cec1d89a93b2b1ff881c881e"
+  },
+  "pendingManual": [
+    "Part D reverse links on existing posts (/blog/unexpected-token-html-not-valid-json and /tools/jwt-decoder) were not changed, because they edit live pages and need the owner's approval.",
+    "Search Console (URL Inspection, Request indexing) and the Rich Results Test must be run from the owner's account after publishing."
+  ]
+}

@@ -70,6 +70,12 @@
     "readingTime": "15 min read",
     "contentSha256": "d7676e691336143fa77fb9450c8d23c7f70279f4cec1d89a93b2b1ff881c881e"
   },
+  "publication": {
+    "postId": 263,
+    "insertNote": "Inserted by node scripts/_publish-jsonwebtokenerror-post.mjs --apply on 4 December 2026 at 06:24 UTC. Other posts were unchanged: 194 total, 189 published.",
+    "releaseNote": "The first release (0b56d0e) was deployed before the insert, so /blog and /sitemap.xml, which are ISR pages cached for 21600 seconds, did not list the post yet. This commit was pushed after the insert so the next build includes the post in both.",
+    "liveVerification": "After the insert, https://www.byteverse.fyi/blog/jsonwebtokenerror-jwt-malformed-invalid-signature returned 200 with the correct H1, a self-referencing canonical, no noindex, BlogPosting schema, the hero and decision tree images and the /tools/jwt-decoder link. The cover and all four inline WebP images returned 200 with image/* content types."
+  },
   "pendingManual": [
     "Part D reverse links on existing posts (/blog/unexpected-token-html-not-valid-json and /tools/jwt-decoder) were not changed, because they edit live pages and need the owner's approval.",
     "Search Console (URL Inspection, Request indexing) and the Rich Results Test must be run from the owner's account after publishing."

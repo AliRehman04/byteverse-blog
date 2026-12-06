@@ -1,0 +1,70 @@
+{
+  "slug": "cron-job-not-running",
+  "date": "2026-12-06",
+  "website": "https://www.byteverse.fyi",
+  "brief": "Owner-supplied ByteVerse Article Package (Pasted text #1, 6 December 2026). The article body was published word-for-word as supplied; metadata header, image placement instructions and the internal testing disclosure note were excluded from the post body. Images follow Part C of the package.",
+  "targeting": {
+    "title": "Cron Job Not Running? How to Find the Real Cause and Fix It",
+    "metaTitle": "Cron Job Not Running? Diagnose and Fix It (Linux, WSL, Docker, macOS)",
+    "metaDescription": "Cron job not running? Find out whether cron never fired or the script failed, then fix PATH, % signs, logs, WSL, Docker and macOS issues step by step.",
+    "excerpt": "Cron job not running? Find out whether cron never fired or the script failed, then fix PATH, % signs, logs, WSL, Docker and macOS issues step by step.",
+    "keywords": "cron job not running, crontab not working, cron job works manually but not in cron, cron logs ubuntu, check if cron is running, cron not working WSL, cron docker not running, crontab percent sign, /etc/cron.d not running",
+    "summary": "Check journalctl -u cron or /var/log/syslog for a CMD line first to see whether cron never fired or the job failed | If no CMD line exists, check the daemon, which crontab holds the job, schedule/timezone rules and trailing newlines | If cron fired it, fix minimal PATH, unescaped % signs, relative paths, permissions/CRLF and redirect output with 2>&1",
+    "readingTime": "14 min read",
+    "categoryId": 4,
+    "categorySlug": "coding",
+    "author": "Ali Rehman",
+    "authorSlug": "ali-rehman"
+  },
+  "inventory": {
+    "checkedAt": "2026-12-06T05:13:03.786Z",
+    "total": 195,
+    "published": 190,
+    "hash": "f0d3f5d9decbb3e0a96e77b50438fcea",
+    "protectedDrafts": [
+      "audacity-noise-reduction-voice-2026",
+      "best-vscode-extensions-2026",
+      "docker-for-beginners-complete-guide",
+      "how-to-build-portfolio-website-2026",
+      "pdf-to-podcast-notebooklm-2026"
+    ]
+  },
+  "images": {
+    "cover": "https://www.byteverse.fyi/blog/cron-job-not-running/photo-cover.jpg",
+    "coverFile": "public/blog/cron-job-not-running/photo-cover.jpg",
+    "inline": "https://www.byteverse.fyi/blog/cron-job-not-running/cron-job-not-running-hero.webp",
+    "inlineUrls": [
+      "https://www.byteverse.fyi/blog/cron-job-not-running/cron-job-not-running-hero.webp",
+      "https://www.byteverse.fyi/blog/cron-job-not-running/cron-troubleshooting-decision-flow.webp",
+      "https://www.byteverse.fyi/blog/cron-job-not-running/cron-vs-shell-environment-path.webp",
+      "https://www.byteverse.fyi/blog/cron-job-not-running/cron-vs-systemd-timer-comparison.webp"
+    ],
+    "inlineFiles": [
+      "public/blog/cron-job-not-running/cron-job-not-running-hero.webp",
+      "public/blog/cron-job-not-running/cron-troubleshooting-decision-flow.webp",
+      "public/blog/cron-job-not-running/cron-vs-shell-environment-path.webp",
+      "public/blog/cron-job-not-running/cron-vs-systemd-timer-comparison.webp"
+    ],
+    "buildScript": "scripts/build-cron-job-not-running-images.mjs",
+    "origin": "Cover: Pexels photo 17489153 by panumas nikhomkhai (Pexels License), Linux data center server racks with glowing lights. Inline: four original diagrams drawn in code as SVG and rendered to WebP with sharp."
+  },
+  "internalLinks": [
+    "/tools/cron-expression-generator",
+    "/tools/diff-checker",
+    "/blog/linux-wsl-setup-guide-2026-windows-developers",
+    "/blog/docker-for-beginners-2026-guide",
+    "/blog/n8n-schedule-trigger-guide"
+  ],
+  "sources": [],
+  "validation": {
+    "proseWords": 3904,
+    "codeBlocks": 11,
+    "tables": 3,
+    "readingTime": "14 min read",
+    "contentSha256": "8df782496efd4bdbdef1b8457ae4372bb4cad6fa0e8b540cc8fe278b080a5b9e"
+  },
+  "pendingManual": [
+    "Part D reverse links on /tools/cron-expression-generator and /blog/linux-wsl-setup-guide-2026-windows-developers were not modified yet.",
+    "Search Console (URL Inspection, Request indexing) and Rich Results Test must be run from the owner's account after publishing."
+  ]
+}

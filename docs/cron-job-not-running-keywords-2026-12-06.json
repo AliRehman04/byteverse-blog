@@ -63,6 +63,12 @@
     "readingTime": "14 min read",
     "contentSha256": "8df782496efd4bdbdef1b8457ae4372bb4cad6fa0e8b540cc8fe278b080a5b9e"
   },
+  "publication": {
+    "postId": 264,
+    "insertNote": "Inserted by node scripts/_publish-cron-job-not-running-post.mjs --apply on 6 December 2026 at 05:21 UTC. Other posts were unchanged: 195 total, 190 published.",
+    "releaseNote": "The first release (525e5cc) was deployed before the database insert so the cover and inline images were live first. This commit triggers a fresh build so /blog and /sitemap.xml include the new post immediately.",
+    "liveVerification": "Verified cover photo and all four inline WebP diagrams return HTTP 200 image/* and all five internal links return HTTP 200 before insert."
+  },
   "pendingManual": [
     "Part D reverse links on /tools/cron-expression-generator and /blog/linux-wsl-setup-guide-2026-windows-developers were not modified yet.",
     "Search Console (URL Inspection, Request indexing) and Rich Results Test must be run from the owner's account after publishing."

@@ -79,7 +79,14 @@
     "contentSha256": "8f656546550a83fce0c6d771f9fd5b878d98d94a530a23786050ecdbbf0f1c4e",
     "codeVerification": "All four runnable javascript blocks and the helper results (normalizer cases, fatal TextDecoder, 2 MB round trip, JWT payload, atob(null), btoa(\"café\")) were executed in Node.js 24.12.0 and Chromium 156 on 9 December 2026. The native toBase64 block fails on Node 24 only, as the article states."
   },
+  "publication": {
+    "postId": 265,
+    "insertNote": "Inserted by node scripts/_publish-btoa-atob-errors-post.mjs --apply on 9 December 2026 at 08:23 UTC. Other posts were unchanged: 196 total, 191 published.",
+    "releaseNote": "www.byteverse.fyi is served by Vercel (DNS points to Vercel); a push to cloudflare-migration only creates a Vercel preview and a workers.dev build. The owner ran npx vercel deploy --prod from the byteverse folder (account with team rehman-s-projects3) before the insert so the cover and inline images were live first.",
+    "liveVerification": "Before insert: cover photo and all four inline WebP diagrams returned HTTP 200 image/* and all seven internal links returned HTTP 200. After insert: the article URL returned HTTP 200 with the expected title, meta description, self-referencing canonical, BlogPosting, BreadcrumbList and FAQPage schema. /blog and /sitemap.xml revalidate every 6 hours (revalidate = 21600) and did not list the post yet at 08:24 UTC."
+  },
   "pendingManual": [
+    "/blog and /sitemap.xml will include the post on their next 6-hour revalidation, or immediately after another npx vercel deploy --prod.",
     "Part H reverse links on /tools/base64-encoder-decoder, /tools/jwt-decoder, /blog/jsonwebtokenerror-jwt-malformed-invalid-signature and /blog/unexpected-token-html-not-valid-json were not added yet.",
     "Search Console (URL Inspection, Request indexing) and Rich Results Test must be run from the owner's account after publishing."
   ]

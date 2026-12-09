@@ -1,0 +1,86 @@
+{
+  "slug": "btoa-atob-errors-javascript",
+  "date": "2026-12-09",
+  "website": "https://www.byteverse.fyi",
+  "brief": "Owner-supplied ByteVerse research and article package (pasted 9 December 2026), topic: btoa() and atob() errors in JavaScript. Part E was published as supplied with these edits: the H1/byline line was dropped (the page renders them), Key Takeaways became a section, outputs in runnable code blocks are printed with console.log, and blocks that depend on earlier helpers or contain output-only lines are fenced as text so the site's Run button never throws a ReferenceError. Every code block and quoted output was re-run in Node.js 24.12.0 and Chromium 156 on 9 December 2026 before publication. Images follow Part G, with a real Pexels photo as the cover.",
+  "targeting": {
+    "title": "btoa and atob Errors in JavaScript: Fix \"Latin1 Range\" and \"Not Correctly Encoded\"",
+    "metaTitle": "Fix btoa \"Latin1 Range\" and atob \"Not Correctly Encoded\"",
+    "metaDescription": "Fix btoa \"characters outside of the Latin1 range\" and atob \"not correctly encoded\" errors with tested UTF-8, Base64URL and Uint8Array.toBase64 code.",
+    "excerpt": "Why btoa and atob throw in JavaScript, how to find your exact cause, and tested helpers for UTF-8, JWT Base64URL and the new native Base64 API.",
+    "keywords": "btoa characters outside of the latin1 range, atob not correctly encoded, failed to execute atob on window, javascript base64 encode unicode, base64url decode javascript, Uint8Array toBase64, invalidcharactererror btoa, decode jwt payload javascript, base64 vs base64url",
+    "summary": "btoa() throws on any character above U+00FF: encode the text to UTF-8 bytes with TextEncoder, then Base64-encode the bytes | atob() throws on Base64URL (- and _), data: prefixes, bad padding, truncation or undefined; atob(null) silently returns \"ée\" | Uint8Array.toBase64()/fromBase64() are Baseline 2025 and in Node.js 25+; feature-detect them and keep a btoa fallback for Node 24 LTS and older Safari",
+    "readingTime": "15 min read",
+    "categoryId": 4,
+    "categorySlug": "coding",
+    "author": "Ali Rehman",
+    "authorSlug": "ali-rehman"
+  },
+  "inventory": {
+    "checkedAt": "2026-12-09T07:32:30.833Z",
+    "total": 196,
+    "published": 191,
+    "hash": "c54713dd8f4f822e62cecce4935c8aaa",
+    "protectedDrafts": [
+      "audacity-noise-reduction-voice-2026",
+      "best-vscode-extensions-2026",
+      "docker-for-beginners-complete-guide",
+      "how-to-build-portfolio-website-2026",
+      "pdf-to-podcast-notebooklm-2026"
+    ]
+  },
+  "images": {
+    "cover": "https://www.byteverse.fyi/blog/btoa-atob-errors-javascript/photo-cover.jpg",
+    "coverFile": "public/blog/btoa-atob-errors-javascript/photo-cover.jpg",
+    "inline": "https://www.byteverse.fyi/blog/btoa-atob-errors-javascript/btoa-utf8-base64-encoding-flow.webp",
+    "inlineUrls": [
+      "https://www.byteverse.fyi/blog/btoa-atob-errors-javascript/btoa-utf8-base64-encoding-flow.webp",
+      "https://www.byteverse.fyi/blog/btoa-atob-errors-javascript/atob-error-diagnosis-flowchart.webp",
+      "https://www.byteverse.fyi/blog/btoa-atob-errors-javascript/base64-vs-base64url-alphabet.webp",
+      "https://www.byteverse.fyi/blog/btoa-atob-errors-javascript/uint8array-tobase64-support-2026.webp"
+    ],
+    "inlineFiles": [
+      "public/blog/btoa-atob-errors-javascript/btoa-utf8-base64-encoding-flow.webp",
+      "public/blog/btoa-atob-errors-javascript/atob-error-diagnosis-flowchart.webp",
+      "public/blog/btoa-atob-errors-javascript/base64-vs-base64url-alphabet.webp",
+      "public/blog/btoa-atob-errors-javascript/uint8array-tobase64-support-2026.webp"
+    ],
+    "buildScript": "scripts/build-btoa-atob-errors-images.mjs",
+    "origin": "Cover: Pexels photo 31343288 by Rashed Paykary (https://www.pexels.com/photo/colorful-javascript-code-on-screen-display-31343288/, Pexels License), real close-up of JavaScript code reading catch (error) and getElementById, cropped to 1200x800. Inline: four original diagrams drawn in code as SVG and rendered to WebP with sharp; every value in them was reproduced in Node.js 24.12.0 and Chromium 156. No AI-generated images."
+  },
+  "internalLinks": [
+    "/tools/base64-encoder-decoder",
+    "/tools/jwt-decoder",
+    "/tools/url-encoder-decoder",
+    "/tools/json-formatter",
+    "/blog/jsonwebtokenerror-jwt-malformed-invalid-signature",
+    "/blog/how-to-create-strong-passwords-2026",
+    "/category/coding"
+  ],
+  "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/Window/btoa",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Window/atob",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array/toBase64",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array/fromBase64",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/isWellFormed",
+    "https://caniuse.com/mdn-javascript_builtins_uint8array_tobase64",
+    "https://nodejs.org/blog/release/v25.0.0",
+    "https://nodejs.org/api/buffer.html",
+    "https://datatracker.ietf.org/doc/html/rfc4648",
+    "https://datatracker.ietf.org/doc/html/rfc7515#section-2",
+    "https://web.dev/articles/base64-encoding",
+    "https://bugzilla.mozilla.org/show_bug.cgi?id=1627511"
+  ],
+  "validation": {
+    "proseWords": 3452,
+    "codeBlocks": 14,
+    "tables": 6,
+    "readingTime": "15 min read",
+    "contentSha256": "8f656546550a83fce0c6d771f9fd5b878d98d94a530a23786050ecdbbf0f1c4e",
+    "codeVerification": "All four runnable javascript blocks and the helper results (normalizer cases, fatal TextDecoder, 2 MB round trip, JWT payload, atob(null), btoa(\"café\")) were executed in Node.js 24.12.0 and Chromium 156 on 9 December 2026. The native toBase64 block fails on Node 24 only, as the article states."
+  },
+  "pendingManual": [
+    "Part H reverse links on /tools/base64-encoder-decoder, /tools/jwt-decoder, /blog/jsonwebtokenerror-jwt-malformed-invalid-signature and /blog/unexpected-token-html-not-valid-json were not added yet.",
+    "Search Console (URL Inspection, Request indexing) and Rich Results Test must be run from the owner's account after publishing."
+  ]
+}

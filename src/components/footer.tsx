@@ -16,6 +16,8 @@ const toolLinks = [
 const siteLinks = [
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
+  { label: "Write for Us", href: "/write-for-us" },
+  { label: "Advertise With Us", href: "/advertise-with-us" },
   { label: "All topics", href: "/categories" },
   { label: "HTML sitemap", href: "/site-map" },
   { label: "RSS feed", href: "/feed.xml" },

@@ -1,0 +1,57 @@
+{
+  "slug": "require-is-not-defined-in-es-module-scope",
+  "date": "2026-12-14",
+  "website": "https://www.byteverse.fyi",
+  "brief": "Owner-supplied article from commit f3ac5c0 (docs/content-research/esm-require-error-article.md and esm-require-error-post-data.json). Published word-for-word with only the top H1 stripped (rendered by the page template) and real Pexels photos plus two clean technical diagrams added.",
+  "targeting": {
+    "title": "require is not defined in ES module scope — Every Cause and Fix (Node.js)",
+    "metaTitle": "require is not defined in ES module scope — Fix Guide",
+    "metaDescription": "Fix the Node.js ReferenceError: require is not defined in ES module scope. Covers every cause, five proven fixes, related __dirname and ERR_REQUIRE_ESM errors, and Node.js 22+ changes.",
+    "excerpt": "Fix the Node.js ReferenceError: require is not defined in ES module scope. This guide covers every cause, five proven fixes, related __dirname and ERR_REQUIRE_ESM errors, framework-specific solutions for Next.js, Express and TypeScript, and the Node.js 22+ require(esm) support.",
+    "keywords": "require is not defined in ES module scope, __dirname is not defined in ES module scope, cannot use import statement outside a module, ERR_REQUIRE_ESM, Node.js ESM vs CommonJS, module is not defined in ES module scope, exports is not defined in ES module scope, createRequire, import.meta.dirname, package.json type module, Node.js module error fix",
+    "summary": "Complete troubleshooting guide for the Node.js ReferenceError: require is not defined in ES module scope. Explains why Node.js treats files as ES modules, provides five fixes (import conversion, removing type:module, .cjs rename, createRequire, Node 22+ upgrade), covers all related ESM/CJS errors with specific solutions, and includes framework-specific guidance for Next.js, Express, TypeScript, and Vite.",
+    "readingTime": "14 min read",
+    "categoryId": 4,
+    "categorySlug": "coding",
+    "author": "Ali Rehman",
+    "authorSlug": "ali-rehman"
+  },
+  "inventory": {
+    "checkedAt": "2026-12-14T07:36:48.160Z",
+    "total": 197,
+    "published": 192,
+    "hash": "d45c08875a397139d8a0165a1f959a36",
+    "protectedDrafts": [
+      "audacity-noise-reduction-voice-2026",
+      "best-vscode-extensions-2026",
+      "docker-for-beginners-complete-guide",
+      "how-to-build-portfolio-website-2026",
+      "pdf-to-podcast-notebooklm-2026"
+    ]
+  },
+  "images": {
+    "cover": "https://www.byteverse.fyi/blog/require-is-not-defined-in-es-module-scope/photo-cover.jpg",
+    "coverFile": "public/blog/require-is-not-defined-in-es-module-scope/photo-cover.jpg",
+    "inlineUrls": [
+      "https://www.byteverse.fyi/blog/require-is-not-defined-in-es-module-scope/esm-cjs-decision-flowchart.webp",
+      "https://www.byteverse.fyi/blog/require-is-not-defined-in-es-module-scope/photo-debugging.jpg",
+      "https://www.byteverse.fyi/blog/require-is-not-defined-in-es-module-scope/commonjs-vs-esm-comparison.webp"
+    ],
+    "inlineFiles": [
+      "public/blog/require-is-not-defined-in-es-module-scope/esm-cjs-decision-flowchart.webp",
+      "public/blog/require-is-not-defined-in-es-module-scope/photo-debugging.jpg",
+      "public/blog/require-is-not-defined-in-es-module-scope/commonjs-vs-esm-comparison.webp"
+    ],
+    "buildScript": "scripts/build-esm-require-images.mjs",
+    "origin": "Cover: Pexels photo 41390017 by Dan Davison (Pexels License), close-up of JavaScript code on a dark screen. Inline photo: Pexels photo 16129703 by Lisa Fotios (Pexels License), developer debugging code on dual monitors. Diagrams: two original ByteVerse SVG diagrams rendered to WebP with sharp."
+  },
+  "internalLinks": [],
+  "sources": [],
+  "validation": {
+    "proseWords": 2094,
+    "codeBlocks": 37,
+    "tables": 3,
+    "readingTime": "14 min read",
+    "contentSha256": "fddda8d7f6bed1c1a2d9ef953e4d95540dd678e13805703d4edd4ece803b197d"
+  }
+}

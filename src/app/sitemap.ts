@@ -18,6 +18,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/blog`, lastModified: LAST_MODIFIED, changeFrequency: "daily", priority: 0.9 },
     { url: `${baseUrl}/categories`, lastModified: LAST_MODIFIED, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/about`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${baseUrl}/write-for-us`, lastModified: new Date("2026-12-14T00:00:00.000Z"), changeFrequency: "monthly", priority: 0.6 },
+    { url: `${baseUrl}/advertise-with-us`, lastModified: new Date("2026-12-14T00:00:00.000Z"), changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/privacy`, lastModified: LAST_MODIFIED, changeFrequency: "yearly", priority: 0.3 },
     { url: `${baseUrl}/terms`, lastModified: LAST_MODIFIED, changeFrequency: "yearly", priority: 0.3 },
     { url: `${baseUrl}/disclaimer`, lastModified: LAST_MODIFIED, changeFrequency: "yearly", priority: 0.3 },

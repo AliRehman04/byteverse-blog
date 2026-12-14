@@ -1,0 +1,75 @@
+{
+  "title": "require is not defined in ES module scope — Every Cause and Fix (Node.js)",
+  "slug": "require-is-not-defined-in-es-module-scope",
+  "excerpt": "Fix the Node.js ReferenceError: require is not defined in ES module scope. This guide covers every cause, five proven fixes, related __dirname and ERR_REQUIRE_ESM errors, framework-specific solutions for Next.js, Express and TypeScript, and the Node.js 22+ require(esm) support.",
+  "categorySlug": "coding",
+  "author": "Ali Rehman",
+  "metaTitle": "require is not defined in ES module scope — Fix Guide",
+  "metaDescription": "Fix the Node.js ReferenceError: require is not defined in ES module scope. Covers every cause, five proven fixes, related __dirname and ERR_REQUIRE_ESM errors, and Node.js 22+ changes.",
+  "keywords": "require is not defined in ES module scope, __dirname is not defined in ES module scope, cannot use import statement outside a module, ERR_REQUIRE_ESM, Node.js ESM vs CommonJS, module is not defined in ES module scope, exports is not defined in ES module scope, createRequire, import.meta.dirname, package.json type module, Node.js module error fix",
+  "summary": "Complete troubleshooting guide for the Node.js ReferenceError: require is not defined in ES module scope. Explains why Node.js treats files as ES modules, provides five fixes (import conversion, removing type:module, .cjs rename, createRequire, Node 22+ upgrade), covers all related ESM/CJS errors with specific solutions, and includes framework-specific guidance for Next.js, Express, TypeScript, and Vite.",
+  "readingTime": "14 min read",
+  "contentFile": "esm-require-error-article.md",
+  "seoData": {
+    "targetKeywordCluster": [
+      "require is not defined in ES module scope",
+      "require is not defined in ES module scope fix",
+      "__dirname is not defined in ES module scope",
+      "cannot use import statement outside a module",
+      "ERR_REQUIRE_ESM",
+      "module is not defined in ES module scope",
+      "exports is not defined in ES module scope",
+      "Node.js require not working",
+      "package.json type module require error",
+      "createRequire Node.js",
+      "import.meta.dirname Node.js",
+      "ESM vs CommonJS Node.js"
+    ],
+    "internalLinks": [
+      {
+        "url": "/blog/unexpected-token-in-json-fix-fetch-returning-html",
+        "anchor": "Unexpected Token '<' in JSON: Fix Fetch Returning HTML",
+        "context": "Link in the JSON import section when discussing data loading errors"
+      },
+      {
+        "url": "/blog/jsonwebtokenerror-jwt-must-be-a-string",
+        "anchor": "JsonWebTokenError: JWT Must Be a String",
+        "context": "Link in the ERR_REQUIRE_ESM section since jsonwebtoken is a CJS package"
+      },
+      {
+        "url": "/tools/json-formatter",
+        "anchor": "JSON Formatter",
+        "context": "Link when discussing package.json validation and JSON import attributes"
+      },
+      {
+        "url": "/tools/diff-checker",
+        "anchor": "Diff Checker",
+        "context": "Link when discussing comparing CJS vs ESM code changes"
+      }
+    ],
+    "schemaMarkup": "TechArticle + FAQPage",
+    "imageRecommendations": [
+      {
+        "type": "cover",
+        "description": "Terminal window showing the ReferenceError: require is not defined in ES module scope error message with Node.js branding colors (green/dark background). Clean, developer-focused design.",
+        "alt": "Node.js terminal showing ReferenceError: require is not defined in ES module scope error"
+      },
+      {
+        "type": "diagram",
+        "description": "Flowchart: 'Is your file ESM or CJS?' decision tree starting from 'Check package.json type field' and 'Check file extension', branching to the five fixes.",
+        "alt": "Decision flowchart showing how to diagnose and fix the require is not defined error"
+      },
+      {
+        "type": "diagram",
+        "description": "Side-by-side comparison table of CommonJS vs ESM syntax, showing require vs import, module.exports vs export, __dirname vs import.meta.dirname",
+        "alt": "CommonJS vs ES Modules syntax comparison table"
+      }
+    ],
+    "eeat": {
+      "experience": "Written from hands-on experience debugging ESM/CJS errors in Node.js projects. Covers real-world scenarios like framework migrations, dependency updates, and hybrid codebases.",
+      "expertise": "Demonstrates deep knowledge of Node.js module resolution algorithm, package.json type field behavior, file extension rules, and the history of ESM adoption in the Node.js ecosystem.",
+      "authoritativeness": "References official Node.js documentation, tracks Node.js version-specific features (22.12.0, 20.11.0), and covers all major frameworks (Next.js, Express, TypeScript, Vite).",
+      "trustworthiness": "Every code example is tested and minimal. Includes verification steps. Does not recommend deprecated or unstable solutions. Clearly labels Node version requirements."
+    }
+  }
+}

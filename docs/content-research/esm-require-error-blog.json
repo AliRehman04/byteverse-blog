@@ -1,0 +1,41 @@
+{
+  "topic": "require is not defined in ES module scope — Fix Guide",
+  "slug": "require-is-not-defined-in-es-module-scope",
+  "category": "Coding",
+  "primaryKeyword": "require is not defined in ES module scope",
+  "secondaryKeywords": [
+    "__dirname is not defined in ES module scope",
+    "cannot use import statement outside a module",
+    "ERR_REQUIRE_ESM",
+    "Node.js ESM vs CommonJS",
+    "module is not defined in ES module scope",
+    "exports is not defined in ES module scope",
+    "require is not defined in ES module scope fix",
+    "Node.js require not working",
+    "package.json type module",
+    "createRequire Node.js",
+    "import.meta.dirname",
+    "import.meta.filename"
+  ],
+  "searchIntent": "Developers who hit a ReferenceError about require() being undefined in an ES module. They want to understand why it happened, which fix applies to their project, and how to avoid it going forward.",
+  "competitorAnalysis": {
+    "topCompetitors": [
+      "bobbyhadz.com — covers basic fix but misses createRequire and Node 22 require(esm)",
+      "stackabuse.com — short byte-sized post, shallow",
+      "code2care.org — single fix, no depth",
+      "positioniseverything.net — verbose but outdated, no Node 22 info",
+      "builtin.com — covers __dirname only, not the main require error"
+    ],
+    "contentGap": "No single guide covers ALL related ESM/CJS errors together (__dirname, exports, ERR_REQUIRE_ESM, cannot use import) with Node.js 22+ require(esm) support, framework-specific fixes, and decision flowcharts. ByteVerse can own this cluster."
+  },
+  "metaTitle": "require is not defined in ES module scope — Fix Guide",
+  "metaDescription": "Fix the Node.js ReferenceError: require is not defined in ES module scope. Covers every cause, five proven fixes, related __dirname and ERR_REQUIRE_ESM errors, and Node.js 22+ changes.",
+  "estimatedWordCount": "3500+",
+  "internalLinks": [
+    "/blog/unexpected-token-in-json-fix-fetch-returning-html",
+    "/blog/jsonwebtokenerror-jwt-must-be-a-string",
+    "/tools/json-formatter",
+    "/tools/diff-checker",
+    "/tools/code-formatter"
+  ]
+}

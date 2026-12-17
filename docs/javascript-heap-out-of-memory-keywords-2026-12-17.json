@@ -1,0 +1,77 @@
+{
+  "slug": "javascript-heap-out-of-memory",
+  "date": "2026-12-17",
+  "website": "https://www.byteverse.fyi",
+  "brief": "Comprehensive troubleshooting guide for the FATAL ERROR: JavaScript heap out of memory error in Node.js. Covers every cause (builds, memory leaks, Docker, CI/CD), every fix (--max-old-space-size, streams, profiling), and framework-specific solutions for Next.js, webpack, Angular, and Vite.",
+  "targeting": {
+    "title": "JavaScript Heap Out of Memory — Every Cause and Fix (Node.js)",
+    "metaTitle": "JavaScript Heap Out of Memory — Fix Guide (Node.js)",
+    "metaDescription": "Fix FATAL ERROR: JavaScript heap out of memory in Node.js. Covers --max-old-space-size, memory leak debugging, Docker, CI/CD, Next.js, webpack, and more.",
+    "excerpt": "Fix the Node.js FATAL ERROR: JavaScript heap out of memory. This guide covers every cause, the --max-old-space-size fix, memory leak debugging with Chrome DevTools, Docker and CI/CD configuration, and framework-specific solutions for Next.js, webpack, Angular, and Vite.",
+    "keywords": "JavaScript heap out of memory, FATAL ERROR Reached heap limit Allocation failed, max-old-space-size, Node.js out of memory, Next.js build heap out of memory, V8 heap limit, Node.js memory leak fix, Ineffective mark-compacts near heap limit, JavaScript heap out of memory Docker, NODE_OPTIONS max-old-space-size, Node.js memory profiling, process.memoryUsage",
+    "summary": "Complete troubleshooting guide for the Node.js FATAL ERROR: JavaScript heap out of memory. Explains V8 heap zones and default limits by Node version, provides the --max-old-space-size fix for builds and scripts, covers framework-specific solutions for Next.js, webpack, Angular and Vite, Docker and CI/CD configuration, memory leak detection with Chrome DevTools and heap snapshots, common scenarios (npm install, TypeScript, Jest, large files, serverless), all error message variants, production monitoring strategies, and a prevention checklist.",
+    "readingTime": "18 min read",
+    "categoryId": 4,
+    "categorySlug": "coding",
+    "author": "Ali Rehman",
+    "authorSlug": "ali-rehman"
+  },
+  "inventory": {
+    "checkedAt": "2026-12-17T06:55:00.000Z",
+    "total": 198,
+    "published": 193,
+    "hash": "9fa8121df0478c25aebae42682cfc48d",
+    "protectedDrafts": [
+      "audacity-noise-reduction-voice-2026",
+      "best-vscode-extensions-2026",
+      "docker-for-beginners-complete-guide",
+      "how-to-build-portfolio-website-2026",
+      "pdf-to-podcast-notebooklm-2026"
+    ]
+  },
+  "images": {
+    "cover": "https://www.byteverse.fyi/blog/javascript-heap-out-of-memory/photo-cover.jpg",
+    "coverFile": "public/blog/javascript-heap-out-of-memory/photo-cover.jpg",
+    "inlineUrls": [
+      "https://www.byteverse.fyi/blog/javascript-heap-out-of-memory/v8-heap-zones-diagram.webp",
+      "https://www.byteverse.fyi/blog/javascript-heap-out-of-memory/photo-debugging-memory.jpg"
+    ],
+    "inlineFiles": [
+      "public/blog/javascript-heap-out-of-memory/v8-heap-zones-diagram.webp",
+      "public/blog/javascript-heap-out-of-memory/photo-debugging-memory.jpg"
+    ],
+    "buildScript": "scripts/build-heap-out-of-memory-images.mjs",
+    "origin": "Cover: Pexels photo 546819 by Luis Gomes (Pexels License), close-up of programming code on a dark screen. Inline photo: Pexels photo 4974914 by Olia Danilevich (Pexels License), developer multitasking with laptops and desktop while coding. Diagram: original ByteVerse SVG diagram rendered to WebP with sharp."
+  },
+  "internalLinks": [
+    {
+      "anchor": "complete guide to fixing require is not defined",
+      "href": "/blog/require-is-not-defined-in-es-module-scope",
+      "context": "Related Errors section linking to the existing ESM/CJS troubleshooting guide"
+    }
+  ],
+  "sources": [
+    {
+      "title": "V8 Heap Memory Management",
+      "url": "https://v8.dev/blog/trash-talk",
+      "type": "primary"
+    },
+    {
+      "title": "Node.js CLI Options — max-old-space-size",
+      "url": "https://nodejs.org/api/cli.html#--max-old-space-sizesize-in-megabytes",
+      "type": "primary"
+    },
+    {
+      "title": "Node.js Diagnostics Guide",
+      "url": "https://nodejs.org/en/learn/diagnostics/memory",
+      "type": "primary"
+    }
+  ],
+  "validation": {
+    "proseWords": 3074,
+    "codeBlocks": 42,
+    "tables": 3,
+    "readingTime": "18 min read",
+    "contentSha256": "869d501e5e3c476e12db993761356fe6c03873ede83d3561961f834681eb40bb"
+  }
+}

@@ -73,5 +73,10 @@
     "tables": 3,
     "readingTime": "18 min read",
     "contentSha256": "869d501e5e3c476e12db993761356fe6c03873ede83d3561961f834681eb40bb"
+  },
+  "publication": {
+    "postId": 267,
+    "insertNote": "Inserted by node scripts/_publish-javascript-heap-out-of-memory-post.mjs --apply on 17 December 2026 at 07:34 UTC. Other posts unchanged: 198 total, 193 published.",
+    "releaseNote": "Commit 8c561f1 deployed the upgraded /tools/qr-code-generator and the 3 blog images before DB insert. This commit triggers a fresh Cloudflare build so /blog and /sitemap.xml immediately include the new post."
   }
 }

@@ -28,7 +28,6 @@ import {
   Calendar,
   Share2,
   User,
-  CreditCard,
   AlertTriangle,
   Info,
   Image as ImageIcon,
@@ -504,13 +503,12 @@ export function QrCodeGeneratorTool() {
 
   // UI
   const [copied, setCopied] = useState(false);
-  const [downloadFormat, setDownloadFormat] = useState<string>("png");
-  const [contrastWarning, setContrastWarning] = useState(false);
 
   // QR Code library
+  type QRCodeStylingClass = typeof import("qr-code-styling").default;
   const qrContainerRef = useRef<HTMLDivElement>(null);
-  const qrInstanceRef = useRef<any>(null);
-  const QRStylingRef = useRef<any>(null);
+  const qrInstanceRef = useRef<InstanceType<QRCodeStylingClass> | null>(null);
+  const QRStylingRef = useRef<QRCodeStylingClass | null>(null);
   const [libLoaded, setLibLoaded] = useState(false);
 
   /* ── Payload ── */
@@ -531,8 +529,8 @@ export function QrCodeGeneratorTool() {
   const isValid = !validationError && payload.length > 0;
 
   /* ── Contrast check ── */
-  useEffect(() => {
-    if (transparentBg) { setContrastWarning(false); return; }
+  const contrastWarning = useMemo(() => {
+    if (transparentBg) return false;
     const hexToRgb = (hex: string) => {
       const h = hex.replace("#", "");
       return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
@@ -550,9 +548,9 @@ export function QrCodeGeneratorTool() {
       const l1 = Math.max(luminance(fgRgb), luminance(bgRgb));
       const l2 = Math.min(luminance(fgRgb), luminance(bgRgb));
       const ratio = (l1 + 0.05) / (l2 + 0.05);
-      setContrastWarning(ratio < 3);
+      return ratio < 3;
     } catch {
-      setContrastWarning(false);
+      return false;
     }
   }, [fgColor, bgColor, transparentBg]);
 
@@ -602,7 +600,7 @@ export function QrCodeGeneratorTool() {
 
   /* ── Create QR instance ── */
   useEffect(() => {
-    if (!libLoaded || !qrContainerRef.current) return;
+    if (!libLoaded || !qrContainerRef.current || !QRStylingRef.current) return;
     const QRCodeStyling = QRStylingRef.current;
     qrInstanceRef.current = new QRCodeStyling(qrOptions);
     qrContainerRef.current.innerHTML = "";
@@ -652,10 +650,11 @@ export function QrCodeGeneratorTool() {
   const handleCopy = useCallback(async () => {
     if (!qrInstanceRef.current || !isValid) return;
     try {
-      const blob = await qrInstanceRef.current.getRawData("png");
-      if (blob) {
+      const raw = await qrInstanceRef.current.getRawData("png");
+      if (raw) {
+        const pngBlob = raw instanceof Blob ? raw : new Blob([new Uint8Array(raw)], { type: "image/png" });
         await navigator.clipboard.write([
-          new ClipboardItem({ "image/png": blob }),
+          new ClipboardItem({ "image/png": pngBlob }),
         ]);
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);

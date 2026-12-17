@@ -1,704 +1,1321 @@
 "use client";
 
-import { useState, useRef, useCallback, useEffect } from "react";
-import { Download, Copy, Check, QrCode, Palette, RefreshCw } from "lucide-react";
+import {
+  useState,
+  useRef,
+  useEffect,
+  useCallback,
+  useMemo,
+  type ChangeEvent,
+} from "react";
+import {
+  Download,
+  Copy,
+  Check,
+  QrCode,
+  Palette,
+  RefreshCw,
+  Upload,
+  X,
+  ChevronDown,
+  Link,
+  Type,
+  Wifi,
+  Mail,
+  Phone,
+  MessageSquare,
+  MapPin,
+  Calendar,
+  Share2,
+  User,
+  CreditCard,
+  AlertTriangle,
+  Info,
+  Image as ImageIcon,
+  Sparkles,
+  Shield,
+} from "lucide-react";
 
-/* ── Tiny QR encoder (client-side, no dependencies) ── */
-// We use a canvas-based approach with the browser's built-in capabilities
-// For robustness, we generate QR via a well-known algorithm
+/* ════════════════════════════════════════════
+   Types
+   ════════════════════════════════════════════ */
 
-interface QROptions {
-  text: string;
-  size: number;
-  fgColor: string;
-  bgColor: string;
-  errorCorrection: "L" | "M" | "Q" | "H";
+type ContentType =
+  | "url"
+  | "text"
+  | "wifi"
+  | "vcard"
+  | "email"
+  | "phone"
+  | "sms"
+  | "whatsapp"
+  | "location"
+  | "event"
+  | "social";
+
+type DotStyle = "square" | "dots" | "rounded" | "extra-rounded" | "classy" | "classy-rounded";
+type CornerSquareStyle = "square" | "extra-rounded" | "dot";
+type CornerDotStyle = "square" | "dot";
+type ECLevel = "L" | "M" | "Q" | "H";
+
+interface WifiData {
+  ssid: string;
+  password: string;
+  encryption: "WPA" | "WEP" | "nopass";
+  hidden: boolean;
 }
 
-// QR Code generation using qr-code-generator algorithm (Nayuki's approach adapted)
-// This is a minimal but complete QR code encoder
-
-const MODE_BYTE = 4;
-
-function getNumRawDataModules(ver: number): number {
-  let result = (16 * ver + 128) * ver + 64;
-  if (ver >= 2) {
-    const numAlign = Math.floor(ver / 7) + 2;
-    result -= (25 * numAlign - 10) * numAlign - 55;
-    if (ver >= 7) result -= 36;
-  }
-  return result;
+interface VCardData {
+  firstName: string;
+  lastName: string;
+  organization: string;
+  title: string;
+  phone: string;
+  mobile: string;
+  email: string;
+  website: string;
+  street: string;
+  city: string;
+  state: string;
+  zip: string;
+  country: string;
 }
 
-function getNumDataCodewords(ver: number, ecl: number): number {
-  const ECC_CODEWORDS_PER_BLOCK = [
-    [-1,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
-    [-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28],
-    [-1,13,22,18,26,18,24,18,22,20,24,28,26,24,20,30,24,28,28,26,30,28,30,30,30,30,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
-    [-1,17,28,22,16,22,28,26,26,24,28,24,28,22,24,24,30,28,28,26,28,30,24,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
-  ];
-  const NUM_ERROR_CORRECTION_BLOCKS = [
-    [-1,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12,12,12,13,14,15,16,17,18,19,19,20,21,22,24,25],
-    [-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49],
-    [-1,1,1,2,2,4,4,6,6,8,8,8,10,12,16,12,17,16,18,21,20,23,23,25,27,29,34,34,35,38,40,43,45,48,51,53,56,59,62,65,68],
-    [-1,1,1,2,4,4,4,5,6,8,8,11,11,16,16,18,16,19,21,25,25,25,34,30,32,35,37,40,42,45,48,51,54,57,60,63,66,70,74,77,81],
-  ];
-  return Math.floor(getNumRawDataModules(ver) / 8) -
-    ECC_CODEWORDS_PER_BLOCK[ecl][ver] * NUM_ERROR_CORRECTION_BLOCKS[ecl][ver];
+interface EmailData {
+  address: string;
+  subject: string;
+  body: string;
 }
 
-function getMinVersion(dataLen: number, ecl: number): number {
-  for (let ver = 1; ver <= 40; ver++) {
-    const cap = getNumDataCodewords(ver, ecl);
-    const headerBits = 4 + (ver <= 9 ? 8 : 16);
-    if (dataLen <= Math.floor((cap * 8 - headerBits) / 8)) return ver;
-  }
-  return 40;
+interface SmsData {
+  phone: string;
+  message: string;
 }
 
-// Reed-Solomon helpers
-function reedSolomonComputeDivisor(degree: number): Uint8Array {
-  const result = new Uint8Array(degree);
-  result[degree - 1] = 1;
-  let root = 1;
-  for (let i = 0; i < degree; i++) {
-    for (let j = 0; j < result.length; j++) {
-      result[j] = reedSolomonMultiply(result[j], root);
-      if (j + 1 < result.length) result[j] ^= result[j + 1];
-    }
-    root = reedSolomonMultiply(root, 2);
-  }
-  return result;
+interface WhatsAppData {
+  phone: string;
+  message: string;
 }
 
-function reedSolomonComputeRemainder(data: Uint8Array, divisor: Uint8Array): Uint8Array {
-  const result = new Uint8Array(divisor.length);
-  for (const b of data) {
-    const factor = b ^ result[0];
-    result.copyWithin(0, 1);
-    result[result.length - 1] = 0;
-    for (let i = 0; i < result.length; i++)
-      result[i] ^= reedSolomonMultiply(divisor[i], factor);
-  }
-  return result;
+interface LocationData {
+  latitude: string;
+  longitude: string;
+  query: string;
 }
 
-function reedSolomonMultiply(x: number, y: number): number {
-  let z = 0;
-  for (let i = 7; i >= 0; i--) {
-    z = (z << 1) ^ ((z >>> 7) * 0x11D);
-    z ^= ((y >>> i) & 1) * x;
-  }
-  return z;
+interface EventData {
+  title: string;
+  location: string;
+  startDate: string;
+  startTime: string;
+  endDate: string;
+  endTime: string;
+  description: string;
 }
 
-function generateQRMatrix(text: string, eclLevel: number): boolean[][] {
-  const data = new TextEncoder().encode(text);
-  const version = getMinVersion(data.length, eclLevel);
-  const size = version * 4 + 17;
-
-  // Build data codewords
-  const numDataCodewords = getNumDataCodewords(version, eclLevel);
-  const bits: number[] = [];
-
-  function appendBits(val: number, len: number) {
-    for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
-  }
-
-  appendBits(MODE_BYTE, 4);
-  appendBits(data.length, version <= 9 ? 8 : 16);
-  for (const b of data) appendBits(b, 8);
-
-  const totalBits = numDataCodewords * 8;
-  appendBits(0, Math.min(4, totalBits - bits.length));
-  if (bits.length % 8 !== 0) appendBits(0, 8 - (bits.length % 8));
-  while (bits.length < totalBits) {
-    appendBits(0xEC, 8);
-    if (bits.length < totalBits) appendBits(0x11, 8);
-  }
-
-  const dataCodewords = new Uint8Array(numDataCodewords);
-  for (let i = 0; i < numDataCodewords; i++) {
-    let byte = 0;
-    for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i * 8 + j];
-    dataCodewords[i] = byte;
-  }
-
-  // Error correction
-  const ECC_CODEWORDS_PER_BLOCK = [
-    [-1,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
-    [-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28],
-    [-1,13,22,18,26,18,24,18,22,20,24,28,26,24,20,30,24,28,28,26,30,28,30,30,30,30,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
-    [-1,17,28,22,16,22,28,26,26,24,28,24,28,22,24,24,30,28,28,26,28,30,24,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
-  ];
-  const NUM_ERROR_CORRECTION_BLOCKS = [
-    [-1,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12,12,12,13,14,15,16,17,18,19,19,20,21,22,24,25],
-    [-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49],
-    [-1,1,1,2,2,4,4,6,6,8,8,8,10,12,16,12,17,16,18,21,20,23,23,25,27,29,34,34,35,38,40,43,45,48,51,53,56,59,62,65,68],
-    [-1,1,1,2,4,4,4,5,6,8,8,11,11,16,16,18,16,19,21,25,25,25,34,30,32,35,37,40,42,45,48,51,54,57,60,63,66,70,74,77,81],
-  ];
-
-  const eccPerBlock = ECC_CODEWORDS_PER_BLOCK[eclLevel][version];
-  const numBlocks = NUM_ERROR_CORRECTION_BLOCKS[eclLevel][version];
-  const totalEcc = eccPerBlock * numBlocks;
-  const shortBlockLen = Math.floor(numDataCodewords / numBlocks);
-  const numShortBlocks = numBlocks - (numDataCodewords % numBlocks);
-
-  const divisor = reedSolomonComputeDivisor(eccPerBlock);
-  const blocks: Uint8Array[] = [];
-  const eccBlocks: Uint8Array[] = [];
-  let offset = 0;
-
-  for (let i = 0; i < numBlocks; i++) {
-    const blockLen = shortBlockLen + (i >= numShortBlocks ? 1 : 0);
-    const block = dataCodewords.slice(offset, offset + blockLen);
-    offset += blockLen;
-    blocks.push(block);
-    eccBlocks.push(reedSolomonComputeRemainder(block, divisor));
-  }
-
-  // Interleave
-  const allCodewords: number[] = [];
-  for (let i = 0; i <= shortBlockLen; i++) {
-    for (let j = 0; j < numBlocks; j++) {
-      if (i === shortBlockLen && j < numShortBlocks) continue;
-      allCodewords.push(blocks[j][i]);
-    }
-  }
-  for (let i = 0; i < eccPerBlock; i++) {
-    for (let j = 0; j < numBlocks; j++) {
-      allCodewords.push(eccBlocks[j][i]);
-    }
-  }
-
-  // Create matrix
-  const modules: boolean[][] = Array.from({ length: size }, () => Array(size).fill(false));
-  const isFunction: boolean[][] = Array.from({ length: size }, () => Array(size).fill(false));
-
-  function setModule(x: number, y: number, val: boolean) {
-    modules[y][x] = val;
-    isFunction[y][x] = true;
-  }
-
-  // Finder patterns
-  function drawFinderPattern(cx: number, cy: number) {
-    for (let dy = -4; dy <= 4; dy++) {
-      for (let dx = -4; dx <= 4; dx++) {
-        const x = cx + dx, y = cy + dy;
-        if (x < 0 || x >= size || y < 0 || y >= size) continue;
-        const dist = Math.max(Math.abs(dx), Math.abs(dy));
-        setModule(x, y, dist !== 2 && dist !== 4);
-      }
-    }
-  }
-  drawFinderPattern(3, 3);
-  drawFinderPattern(size - 4, 3);
-  drawFinderPattern(3, size - 4);
-
-  // Alignment patterns
-  if (version >= 2) {
-    const positions: number[] = [];
-    const numAlign = Math.floor(version / 7) + 2;
-    const step = version === 32 ? 26 : Math.ceil((version * 4 + 4) / (numAlign * 2 - 2)) * 2;
-    positions.push(6);
-    for (let pos = size - 7; positions.length < numAlign; pos -= step)
-      positions.splice(1, 0, pos);
-    for (const cy of positions) {
-      for (const cx of positions) {
-        if ((cx === 6 && cy === 6) || (cx === 6 && cy === size - 7) || (cx === size - 7 && cy === 6)) continue;
-        for (let dy = -2; dy <= 2; dy++)
-          for (let dx = -2; dx <= 2; dx++)
-            setModule(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
-      }
-    }
-  }
-
-  // Timing patterns
-  for (let i = 8; i < size - 8; i++) {
-    setModule(i, 6, i % 2 === 0);
-    setModule(6, i, i % 2 === 0);
-  }
-
-  // Dark module
-  setModule(8, size - 8, true);
-
-  // Reserve format & version areas
-  for (let i = 0; i < 9; i++) {
-    if (!isFunction[8][i]) { isFunction[8][i] = true; }
-    if (!isFunction[i][8]) { isFunction[i][8] = true; }
-  }
-  for (let i = 0; i < 8; i++) {
-    if (!isFunction[8][size - 1 - i]) { isFunction[8][size - 1 - i] = true; }
-    if (!isFunction[size - 1 - i][8]) { isFunction[size - 1 - i][8] = true; }
-  }
-
-  if (version >= 7) {
-    for (let i = 0; i < 6; i++) {
-      for (let j = 0; j < 3; j++) {
-        isFunction[i][size - 11 + j] = true;
-        isFunction[size - 11 + j][i] = true;
-      }
-    }
-  }
-
-  // Place data bits
-  const allBits: number[] = [];
-  for (const cw of allCodewords)
-    for (let i = 7; i >= 0; i--) allBits.push((cw >> i) & 1);
-
-  let bitIdx = 0;
-  for (let right = size - 1; right >= 1; right -= 2) {
-    if (right === 6) right = 5;
-    for (let vert = 0; vert < size; vert++) {
-      for (let j = 0; j < 2; j++) {
-        const x = right - j;
-        const upward = ((right + 1) & 2) === 0;
-        const y = upward ? size - 1 - vert : vert;
-        if (!isFunction[y][x] && bitIdx < allBits.length) {
-          modules[y][x] = allBits[bitIdx] === 1;
-          bitIdx++;
-        }
-      }
-    }
-  }
-
-  // Apply mask (mask 0 for simplicity, then choose best)
-  function applyMask(mask: number) {
-    for (let y = 0; y < size; y++) {
-      for (let x = 0; x < size; x++) {
-        if (isFunction[y][x]) continue;
-        let invert = false;
-        switch (mask) {
-          case 0: invert = (x + y) % 2 === 0; break;
-          case 1: invert = y % 2 === 0; break;
-          case 2: invert = x % 3 === 0; break;
-          case 3: invert = (x + y) % 3 === 0; break;
-          case 4: invert = (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0; break;
-          case 5: invert = (x * y) % 2 + (x * y) % 3 === 0; break;
-          case 6: invert = ((x * y) % 2 + (x * y) % 3) % 2 === 0; break;
-          case 7: invert = ((x + y) % 2 + (x * y) % 3) % 2 === 0; break;
-        }
-        if (invert) modules[y][x] = !modules[y][x];
-      }
-    }
-  }
-
-  // Draw format bits
-  function drawFormatBits(mask: number) {
-    const FORMAT_BITS = [
-      [0x77C4,0x72F3,0x7DAA,0x789D,0x662F,0x6318,0x6C41,0x6976],
-      [0x5412,0x5125,0x5E7C,0x5B4B,0x45F9,0x40CE,0x4F97,0x4AA0],
-      [0x355F,0x3068,0x3F31,0x3A06,0x24B4,0x2183,0x2EDA,0x2BED],
-      [0x1689,0x13BE,0x1CE7,0x19D0,0x0762,0x0255,0x0D0C,0x083B],
-    ];
-    const bits = FORMAT_BITS[eclLevel][mask];
-    for (let i = 0; i <= 5; i++) modules[8][i] = ((bits >> (14 - i)) & 1) === 1;
-    modules[8][7] = ((bits >> 8) & 1) === 1;
-    modules[8][8] = ((bits >> 7) & 1) === 1;
-    modules[7][8] = ((bits >> 6) & 1) === 1;
-    for (let i = 0; i <= 5; i++) modules[5 - i][8] = ((bits >> (i)) & 1) === 1;
-
-    for (let i = 0; i <= 7; i++) modules[size - 1 - i][8] = ((bits >> (14 - i)) & 1) === 1;
-    for (let i = 0; i <= 7; i++) modules[8][size - 8 + i] = ((bits >> (7 - i)) & 1) === 1;
-  }
-
-  // Version info
-  if (version >= 7) {
-    const VERSION_INFOS = [
-      -1,-1,-1,-1,-1,-1,-1,0x07C94,0x085BC,0x09A99,0x0A4D3,0x0BBF6,0x0C762,0x0D847,0x0E60D,0x0F928,
-      0x10B78,0x1145D,0x12A17,0x13532,0x149A6,0x15683,0x168C9,0x177EC,0x18EC4,0x191E1,0x1AFAB,0x1B08E,
-      0x1CC1A,0x1D33F,0x1ED75,0x1F250,0x209D5,0x216F0,0x228BA,0x2379F,0x24B0B,0x2542E,0x26A64,0x27541,0x28C69,
-    ];
-    const info = VERSION_INFOS[version];
-    for (let i = 0; i < 18; i++) {
-      const bit = ((info >> i) & 1) === 1;
-      const x = Math.floor(i / 3), y = size - 11 + (i % 3);
-      modules[x][y] = bit;
-      modules[y][x] = bit;
-    }
-  }
-
-  // Try all 8 masks, pick the one with lowest penalty
-  let bestMask = 0;
-  let bestPenalty = Infinity;
-
-  // Save original modules
-  const origModules = modules.map(row => [...row]);
-
-  for (let mask = 0; mask < 8; mask++) {
-    // Reset
-    for (let y = 0; y < size; y++)
-      for (let x = 0; x < size; x++)
-        modules[y][x] = origModules[y][x];
-
-    applyMask(mask);
-    drawFormatBits(mask);
-
-    // Calculate penalty
-    let penalty = 0;
-    // Rule 1: Adjacent same-color modules in row/col
-    for (let y = 0; y < size; y++) {
-      let run = 1;
-      for (let x = 1; x < size; x++) {
-        if (modules[y][x] === modules[y][x - 1]) { run++; }
-        else { if (run >= 5) penalty += run - 2; run = 1; }
-      }
-      if (run >= 5) penalty += run - 2;
-    }
-    for (let x = 0; x < size; x++) {
-      let run = 1;
-      for (let y = 1; y < size; y++) {
-        if (modules[y][x] === modules[y - 1][x]) { run++; }
-        else { if (run >= 5) penalty += run - 2; run = 1; }
-      }
-      if (run >= 5) penalty += run - 2;
-    }
-    // Rule 2: 2x2 blocks
-    for (let y = 0; y < size - 1; y++)
-      for (let x = 0; x < size - 1; x++)
-        if (modules[y][x] === modules[y][x+1] && modules[y][x] === modules[y+1][x] && modules[y][x] === modules[y+1][x+1])
-          penalty += 3;
-
-    if (penalty < bestPenalty) { bestPenalty = penalty; bestMask = mask; }
-  }
-
-  // Apply best mask
-  for (let y = 0; y < size; y++)
-    for (let x = 0; x < size; x++)
-      modules[y][x] = origModules[y][x];
-
-  applyMask(bestMask);
-  drawFormatBits(bestMask);
-
-  return modules;
+interface ContentTypeConfig {
+  id: ContentType;
+  label: string;
+  icon: typeof Link;
+  description: string;
 }
 
-/* ── Component ── */
+/* ════════════════════════════════════════════
+   Constants
+   ════════════════════════════════════════════ */
 
-const presets = [
-  { label: "URL", placeholder: "https://example.com" },
-  { label: "Text", placeholder: "Hello, World!" },
-  { label: "Email", placeholder: "mailto:name@example.com" },
-  { label: "WiFi", placeholder: "WIFI:T:WPA;S:NetworkName;P:password;;" },
-  { label: "Phone", placeholder: "tel:+1234567890" },
+const CONTENT_TYPES: ContentTypeConfig[] = [
+  { id: "url", label: "URL", icon: Link, description: "Website link" },
+  { id: "text", label: "Text", icon: Type, description: "Plain text" },
+  { id: "wifi", label: "WiFi", icon: Wifi, description: "Network credentials" },
+  { id: "vcard", label: "vCard", icon: User, description: "Contact card" },
+  { id: "email", label: "Email", icon: Mail, description: "Email address" },
+  { id: "phone", label: "Phone", icon: Phone, description: "Phone number" },
+  { id: "sms", label: "SMS", icon: MessageSquare, description: "Text message" },
+  { id: "whatsapp", label: "WhatsApp", icon: MessageSquare, description: "WhatsApp message" },
+  { id: "location", label: "Location", icon: MapPin, description: "Map coordinates" },
+  { id: "event", label: "Event", icon: Calendar, description: "Calendar event" },
+  { id: "social", label: "Social", icon: Share2, description: "Social media link" },
 ];
 
-const colorPresets = [
-  { fg: "#000000", bg: "#ffffff", label: "Classic" },
+const COLOR_PRESETS = [
+  { fg: "#000000", bg: "#ffffff", label: "Classic Black" },
   { fg: "#1e3a5f", bg: "#ffffff", label: "Navy" },
+  { fg: "#4f46e5", bg: "#ffffff", label: "Indigo" },
+  { fg: "#166534", bg: "#ffffff", label: "Forest" },
   { fg: "#2563eb", bg: "#ffffff", label: "Blue" },
+  { fg: "#0d9488", bg: "#ffffff", label: "Teal" },
   { fg: "#7c3aed", bg: "#ffffff", label: "Purple" },
-  { fg: "#059669", bg: "#ffffff", label: "Green" },
   { fg: "#dc2626", bg: "#ffffff", label: "Red" },
   { fg: "#000000", bg: "#fef3c7", label: "Warm" },
   { fg: "#ffffff", bg: "#1e293b", label: "Dark" },
 ];
 
+const DOT_STYLES: { value: DotStyle; label: string }[] = [
+  { value: "square", label: "Square" },
+  { value: "dots", label: "Dots" },
+  { value: "rounded", label: "Rounded" },
+  { value: "extra-rounded", label: "Pill" },
+  { value: "classy", label: "Classy" },
+  { value: "classy-rounded", label: "Elegant" },
+];
+
+const CORNER_SQUARE_STYLES: { value: CornerSquareStyle; label: string }[] = [
+  { value: "square", label: "Square" },
+  { value: "extra-rounded", label: "Rounded" },
+  { value: "dot", label: "Circle" },
+];
+
+const CORNER_DOT_STYLES: { value: CornerDotStyle; label: string }[] = [
+  { value: "square", label: "Square" },
+  { value: "dot", label: "Circle" },
+];
+
+const EC_LEVELS: { value: ECLevel; label: string; recovery: string }[] = [
+  { value: "L", label: "Low", recovery: "~7% recovery" },
+  { value: "M", label: "Medium", recovery: "~15% recovery" },
+  { value: "Q", label: "Quartile", recovery: "~25% recovery" },
+  { value: "H", label: "High", recovery: "~30% recovery" },
+];
+
+const DESIGN_PRESETS = [
+  {
+    label: "Classic",
+    dotStyle: "square" as DotStyle,
+    cornerSquareStyle: "square" as CornerSquareStyle,
+    cornerDotStyle: "square" as CornerDotStyle,
+    fg: "#000000",
+    bg: "#ffffff",
+  },
+  {
+    label: "Modern",
+    dotStyle: "rounded" as DotStyle,
+    cornerSquareStyle: "extra-rounded" as CornerSquareStyle,
+    cornerDotStyle: "dot" as CornerDotStyle,
+    fg: "#1e3a5f",
+    bg: "#ffffff",
+  },
+  {
+    label: "Soft",
+    dotStyle: "dots" as DotStyle,
+    cornerSquareStyle: "dot" as CornerSquareStyle,
+    cornerDotStyle: "dot" as CornerDotStyle,
+    fg: "#4f46e5",
+    bg: "#ffffff",
+  },
+  {
+    label: "Bold",
+    dotStyle: "extra-rounded" as DotStyle,
+    cornerSquareStyle: "extra-rounded" as CornerSquareStyle,
+    cornerDotStyle: "dot" as CornerDotStyle,
+    fg: "#2563eb",
+    bg: "#ffffff",
+  },
+  {
+    label: "Elegant",
+    dotStyle: "classy-rounded" as DotStyle,
+    cornerSquareStyle: "extra-rounded" as CornerSquareStyle,
+    cornerDotStyle: "dot" as CornerDotStyle,
+    fg: "#166534",
+    bg: "#ffffff",
+  },
+];
+
+const SOCIAL_PLATFORMS = [
+  { label: "Instagram", prefix: "https://instagram.com/", placeholder: "username" },
+  { label: "Facebook", prefix: "https://facebook.com/", placeholder: "username or page" },
+  { label: "LinkedIn", prefix: "https://linkedin.com/in/", placeholder: "username" },
+  { label: "YouTube", prefix: "https://youtube.com/@", placeholder: "channel" },
+  { label: "TikTok", prefix: "https://tiktok.com/@", placeholder: "username" },
+  { label: "X (Twitter)", prefix: "https://x.com/", placeholder: "username" },
+  { label: "GitHub", prefix: "https://github.com/", placeholder: "username" },
+  { label: "Custom URL", prefix: "", placeholder: "https://example.com/profile" },
+];
+
+/* ════════════════════════════════════════════
+   Payload Generators
+   ════════════════════════════════════════════ */
+
+function escapeWifi(str: string): string {
+  return str.replace(/([\\;,":.])/g, "\\$1");
+}
+
+function escapeVCard(str: string): string {
+  return str.replace(/([,;\\])/g, "\\$1");
+}
+
+function formatICalDate(date: string, time: string): string {
+  if (!date) return "";
+  const d = date.replace(/-/g, "");
+  if (!time) return d;
+  const t = time.replace(/:/g, "") + "00";
+  return d + "T" + t;
+}
+
+function generatePayload(
+  type: ContentType,
+  data: {
+    url: string;
+    text: string;
+    wifi: WifiData;
+    vcard: VCardData;
+    email: EmailData;
+    phone: string;
+    sms: SmsData;
+    whatsapp: WhatsAppData;
+    location: LocationData;
+    event: EventData;
+    socialPlatform: number;
+    socialHandle: string;
+  }
+): string {
+  switch (type) {
+    case "url":
+      return data.url.trim();
+
+    case "text":
+      return data.text;
+
+    case "wifi": {
+      const w = data.wifi;
+      if (!w.ssid.trim()) return "";
+      const enc = w.encryption === "nopass" ? "nopass" : w.encryption;
+      const pwd = w.encryption === "nopass" ? "" : `P:${escapeWifi(w.password)};`;
+      const hidden = w.hidden ? "H:true;" : "";
+      return `WIFI:T:${enc};S:${escapeWifi(w.ssid)};${pwd}${hidden};`;
+    }
+
+    case "vcard": {
+      const v = data.vcard;
+      if (!v.firstName.trim() && !v.lastName.trim()) return "";
+      const lines = ["BEGIN:VCARD", "VERSION:3.0"];
+      lines.push(`N:${escapeVCard(v.lastName)};${escapeVCard(v.firstName)};;;`);
+      lines.push(`FN:${escapeVCard(`${v.firstName} ${v.lastName}`.trim())}`);
+      if (v.organization) lines.push(`ORG:${escapeVCard(v.organization)}`);
+      if (v.title) lines.push(`TITLE:${escapeVCard(v.title)}`);
+      if (v.phone) lines.push(`TEL;TYPE=WORK,VOICE:${v.phone}`);
+      if (v.mobile) lines.push(`TEL;TYPE=CELL:${v.mobile}`);
+      if (v.email) lines.push(`EMAIL:${v.email}`);
+      if (v.website) lines.push(`URL:${v.website}`);
+      if (v.street || v.city || v.state || v.zip || v.country) {
+        lines.push(`ADR;TYPE=WORK:;;${escapeVCard(v.street)};${escapeVCard(v.city)};${escapeVCard(v.state)};${escapeVCard(v.zip)};${escapeVCard(v.country)}`);
+      }
+      lines.push("END:VCARD");
+      return lines.join("\n");
+    }
+
+    case "email": {
+      const e = data.email;
+      if (!e.address.trim()) return "";
+      let mailto = `mailto:${e.address.trim()}`;
+      const params: string[] = [];
+      if (e.subject) params.push(`subject=${encodeURIComponent(e.subject)}`);
+      if (e.body) params.push(`body=${encodeURIComponent(e.body)}`);
+      if (params.length) mailto += "?" + params.join("&");
+      return mailto;
+    }
+
+    case "phone":
+      return data.phone.trim() ? `tel:${data.phone.trim()}` : "";
+
+    case "sms": {
+      const s = data.sms;
+      if (!s.phone.trim()) return "";
+      let sms = `smsto:${s.phone.trim()}`;
+      if (s.message) sms += `:${s.message}`;
+      return sms;
+    }
+
+    case "whatsapp": {
+      const wa = data.whatsapp;
+      if (!wa.phone.trim()) return "";
+      const phone = wa.phone.replace(/[^0-9]/g, "");
+      let url = `https://wa.me/${phone}`;
+      if (wa.message) url += `?text=${encodeURIComponent(wa.message)}`;
+      return url;
+    }
+
+    case "location": {
+      const loc = data.location;
+      if (loc.query.trim()) {
+        return `https://maps.google.com/?q=${encodeURIComponent(loc.query.trim())}`;
+      }
+      if (loc.latitude.trim() && loc.longitude.trim()) {
+        return `geo:${loc.latitude.trim()},${loc.longitude.trim()}`;
+      }
+      return "";
+    }
+
+    case "event": {
+      const ev = data.event;
+      if (!ev.title.trim()) return "";
+      const lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//ByteVerse//QR Generator//EN",
+        "BEGIN:VEVENT",
+      ];
+      lines.push(`SUMMARY:${ev.title}`);
+      if (ev.location) lines.push(`LOCATION:${ev.location}`);
+      if (ev.startDate) lines.push(`DTSTART:${formatICalDate(ev.startDate, ev.startTime)}`);
+      if (ev.endDate) lines.push(`DTEND:${formatICalDate(ev.endDate, ev.endTime)}`);
+      if (ev.description) lines.push(`DESCRIPTION:${ev.description}`);
+      lines.push("END:VEVENT", "END:VCALENDAR");
+      return lines.join("\n");
+    }
+
+    case "social": {
+      const platform = SOCIAL_PLATFORMS[data.socialPlatform];
+      const handle = data.socialHandle.trim();
+      if (!handle) return "";
+      if (platform.prefix) {
+        const cleaned = handle.replace(/^@/, "");
+        return platform.prefix + cleaned;
+      }
+      return handle;
+    }
+
+    default:
+      return "";
+  }
+}
+
+/* ════════════════════════════════════════════
+   Validation
+   ════════════════════════════════════════════ */
+
+function validatePayload(type: ContentType, payload: string): string | null {
+  if (!payload.trim()) return "Please enter content to generate a QR code.";
+
+  switch (type) {
+    case "url":
+      try {
+        new URL(payload);
+        return null;
+      } catch {
+        if (/^[a-zA-Z0-9][-a-zA-Z0-9]*\.[a-zA-Z]{2,}/.test(payload)) {
+          return null; // Domain without protocol, we'll prepend https
+        }
+        return "Enter a valid URL (e.g., https://example.com).";
+      }
+    case "email":
+      if (!payload.startsWith("mailto:") || !payload.includes("@"))
+        return "Enter a valid email address.";
+      return null;
+    case "phone":
+      if (payload.replace(/[^0-9+]/g, "").length < 5)
+        return "Enter a valid phone number.";
+      return null;
+    case "location": {
+      if (payload.startsWith("geo:")) {
+        const [lat, lng] = payload.replace("geo:", "").split(",").map(Number);
+        if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+          return "Enter valid coordinates (latitude: -90 to 90, longitude: -180 to 180).";
+        }
+      }
+      return null;
+    }
+    default:
+      return null;
+  }
+}
+
+/* ════════════════════════════════════════════
+   Collapsible Section
+   ════════════════════════════════════════════ */
+
+function Section({
+  title,
+  icon: Icon,
+  defaultOpen = false,
+  children,
+}: {
+  title: string;
+  icon: typeof Palette;
+  defaultOpen?: boolean;
+  children: React.ReactNode;
+}) {
+  const [open, setOpen] = useState(defaultOpen);
+  return (
+    <div className="border border-border rounded-xl overflow-hidden">
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        className="w-full flex items-center justify-between gap-2 px-4 py-3 text-sm font-semibold hover:bg-muted/50 transition-colors"
+      >
+        <span className="flex items-center gap-2">
+          <Icon size={15} className="text-primary" />
+          {title}
+        </span>
+        <ChevronDown
+          size={16}
+          className={`text-muted-foreground transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+      {open && <div className="px-4 pb-4 space-y-4 border-t border-border pt-4">{children}</div>}
+    </div>
+  );
+}
+
+/* ════════════════════════════════════════════
+   Main Component
+   ════════════════════════════════════════════ */
+
 export function QrCodeGeneratorTool() {
-  const [text, setText] = useState("https://www.byteverse.fyi");
-  const [size, setSize] = useState(300);
+  /* ── State ── */
+  const [contentType, setContentType] = useState<ContentType>("url");
+
+  // Content data
+  const [url, setUrl] = useState("https://www.byteverse.fyi");
+  const [text, setText] = useState("");
+  const [wifi, setWifi] = useState<WifiData>({ ssid: "", password: "", encryption: "WPA", hidden: false });
+  const [vcard, setVcard] = useState<VCardData>({
+    firstName: "", lastName: "", organization: "", title: "",
+    phone: "", mobile: "", email: "", website: "",
+    street: "", city: "", state: "", zip: "", country: "",
+  });
+  const [emailData, setEmailData] = useState<EmailData>({ address: "", subject: "", body: "" });
+  const [phoneNum, setPhoneNum] = useState("");
+  const [sms, setSms] = useState<SmsData>({ phone: "", message: "" });
+  const [whatsapp, setWhatsapp] = useState<WhatsAppData>({ phone: "", message: "" });
+  const [location, setLocation] = useState<LocationData>({ latitude: "", longitude: "", query: "" });
+  const [event, setEvent] = useState<EventData>({
+    title: "", location: "", startDate: "", startTime: "",
+    endDate: "", endTime: "", description: "",
+  });
+  const [socialPlatform, setSocialPlatform] = useState(0);
+  const [socialHandle, setSocialHandle] = useState("");
+
+  // Customization
   const [fgColor, setFgColor] = useState("#000000");
   const [bgColor, setBgColor] = useState("#ffffff");
-  const [errorCorrection, setErrorCorrection] = useState<"L" | "M" | "Q" | "H">("M");
-  const [activePreset, setActivePreset] = useState(0);
+  const [transparentBg, setTransparentBg] = useState(false);
+  const [dotStyle, setDotStyle] = useState<DotStyle>("square");
+  const [cornerSquareStyle, setCornerSquareStyle] = useState<CornerSquareStyle>("square");
+  const [cornerDotStyle, setCornerDotStyle] = useState<CornerDotStyle>("square");
+  const [ecLevel, setEcLevel] = useState<ECLevel>("M");
+  const [qrSize, setQrSize] = useState(300);
+
+  // Logo
+  const [logoFile, setLogoFile] = useState<string | null>(null);
+  const [logoSize, setLogoSize] = useState(0.2);
+  const [logoMargin, setLogoMargin] = useState(5);
+  const logoInputRef = useRef<HTMLInputElement>(null);
+
+  // UI
   const [copied, setCopied] = useState(false);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [downloadFormat, setDownloadFormat] = useState<string>("png");
+  const [contrastWarning, setContrastWarning] = useState(false);
 
-  const eclMap: Record<string, number> = { L: 0, M: 1, Q: 2, H: 3 };
+  // QR Code library
+  const qrContainerRef = useRef<HTMLDivElement>(null);
+  const qrInstanceRef = useRef<any>(null);
+  const QRStylingRef = useRef<any>(null);
+  const [libLoaded, setLibLoaded] = useState(false);
 
-  const drawQR = useCallback(() => {
-    if (!text.trim() || !canvasRef.current) return;
+  /* ── Payload ── */
+  const payload = useMemo(
+    () =>
+      generatePayload(contentType, {
+        url, text, wifi, vcard, email: emailData, phone: phoneNum,
+        sms, whatsapp, location, event, socialPlatform, socialHandle,
+      }),
+    [contentType, url, text, wifi, vcard, emailData, phoneNum, sms, whatsapp, location, event, socialPlatform, socialHandle]
+  );
 
-    try {
-      const matrix = generateQRMatrix(text, eclMap[errorCorrection]);
-      const canvas = canvasRef.current;
-      const moduleCount = matrix.length;
-      const quietZone = 4;
-      const totalModules = moduleCount + quietZone * 2;
-      const scale = Math.max(1, Math.floor(size / totalModules));
-      const actualSize = totalModules * scale;
+  const validationError = useMemo(
+    () => (payload ? validatePayload(contentType, payload) : "Please enter content to generate a QR code."),
+    [contentType, payload]
+  );
 
-      canvas.width = actualSize;
-      canvas.height = actualSize;
-      const ctx = canvas.getContext("2d")!;
+  const isValid = !validationError && payload.length > 0;
 
-      // Background
-      ctx.fillStyle = bgColor;
-      ctx.fillRect(0, 0, actualSize, actualSize);
-
-      // Modules
-      ctx.fillStyle = fgColor;
-      for (let y = 0; y < moduleCount; y++) {
-        for (let x = 0; x < moduleCount; x++) {
-          if (matrix[y][x]) {
-            ctx.fillRect((x + quietZone) * scale, (y + quietZone) * scale, scale, scale);
-          }
-        }
-      }
-    } catch {
-      // Input too long or invalid
-    }
-  }, [text, size, fgColor, bgColor, errorCorrection]);
-
+  /* ── Contrast check ── */
   useEffect(() => {
-    drawQR();
-  }, [drawQR]);
-
-  const downloadQR = (format: "png" | "svg") => {
-    if (!canvasRef.current || !text.trim()) return;
-
-    if (format === "png") {
-      const link = document.createElement("a");
-      link.download = "qr-code.png";
-      link.href = canvasRef.current.toDataURL("image/png");
-      link.click();
-    } else {
-      // SVG export
-      try {
-        const matrix = generateQRMatrix(text, eclMap[errorCorrection]);
-        const moduleCount = matrix.length;
-        const quietZone = 4;
-        const scale = 10;
-        const svgSize = (moduleCount + quietZone * 2) * scale;
-
-        let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${svgSize} ${svgSize}" width="${size}" height="${size}">`;
-        svg += `<rect width="${svgSize}" height="${svgSize}" fill="${bgColor}"/>`;
-        for (let y = 0; y < moduleCount; y++) {
-          for (let x = 0; x < moduleCount; x++) {
-            if (matrix[y][x]) {
-              svg += `<rect x="${(x + quietZone) * scale}" y="${(y + quietZone) * scale}" width="${scale}" height="${scale}" fill="${fgColor}"/>`;
-            }
-          }
-        }
-        svg += `</svg>`;
-
-        const blob = new Blob([svg], { type: "image/svg+xml" });
-        const link = document.createElement("a");
-        link.download = "qr-code.svg";
-        link.href = URL.createObjectURL(blob);
-        link.click();
-        URL.revokeObjectURL(link.href);
-      } catch {
-        // Error generating SVG
-      }
-    }
-  };
-
-  const copyToClipboard = async () => {
-    if (!canvasRef.current || !text.trim()) return;
+    if (transparentBg) { setContrastWarning(false); return; }
+    const hexToRgb = (hex: string) => {
+      const h = hex.replace("#", "");
+      return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    };
+    const luminance = (rgb: number[]) => {
+      const [r, g, b] = rgb.map((c) => {
+        c /= 255;
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
     try {
-      const blob = await new Promise<Blob>((resolve) =>
-        canvasRef.current!.toBlob((b) => resolve(b!), "image/png")
-      );
-      await navigator.clipboard.write([
-        new ClipboardItem({ "image/png": blob }),
-      ]);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      const fgRgb = hexToRgb(fgColor);
+      const bgRgb = hexToRgb(bgColor);
+      const l1 = Math.max(luminance(fgRgb), luminance(bgRgb));
+      const l2 = Math.min(luminance(fgRgb), luminance(bgRgb));
+      const ratio = (l1 + 0.05) / (l2 + 0.05);
+      setContrastWarning(ratio < 3);
     } catch {
-      // Clipboard API not supported
+      setContrastWarning(false);
     }
-  };
+  }, [fgColor, bgColor, transparentBg]);
+
+  /* ── QR options ── */
+  const qrOptions = useMemo(() => ({
+    width: qrSize,
+    height: qrSize,
+    data: isValid ? payload : "https://www.byteverse.fyi",
+    margin: 10,
+    qrOptions: {
+      errorCorrectionLevel: ecLevel,
+    },
+    dotsOptions: {
+      type: dotStyle,
+      color: fgColor,
+    },
+    cornersSquareOptions: {
+      type: cornerSquareStyle,
+      color: fgColor,
+    },
+    cornersDotOptions: {
+      type: cornerDotStyle,
+      color: fgColor,
+    },
+    backgroundOptions: {
+      color: transparentBg ? "transparent" : bgColor,
+    },
+    imageOptions: {
+      hideBackgroundDots: true,
+      imageSize: logoSize,
+      margin: logoMargin,
+      crossOrigin: "anonymous",
+    },
+    ...(logoFile ? { image: logoFile } : {}),
+  }), [payload, isValid, fgColor, bgColor, transparentBg, dotStyle, cornerSquareStyle, cornerDotStyle, ecLevel, qrSize, logoFile, logoSize, logoMargin]);
+
+  /* ── Load library ── */
+  useEffect(() => {
+    let cancelled = false;
+    import("qr-code-styling").then((mod) => {
+      if (cancelled) return;
+      QRStylingRef.current = mod.default;
+      setLibLoaded(true);
+    });
+    return () => { cancelled = true; };
+  }, []);
+
+  /* ── Create QR instance ── */
+  useEffect(() => {
+    if (!libLoaded || !qrContainerRef.current) return;
+    const QRCodeStyling = QRStylingRef.current;
+    qrInstanceRef.current = new QRCodeStyling(qrOptions);
+    qrContainerRef.current.innerHTML = "";
+    qrInstanceRef.current.append(qrContainerRef.current);
+  }, [libLoaded]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /* ── Update QR code ── */
+  useEffect(() => {
+    if (!qrInstanceRef.current) return;
+    qrInstanceRef.current.update(qrOptions);
+  }, [qrOptions]);
+
+  /* ── Logo upload ── */
+  const handleLogoUpload = useCallback((e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      alert("Please upload an image file (PNG, JPG, SVG, or WebP).");
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      alert("Logo file size must be under 2 MB.");
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    setLogoFile(url);
+    if (ecLevel === "L" || ecLevel === "M") setEcLevel("Q");
+  }, [ecLevel]);
+
+  const removeLogo = useCallback(() => {
+    if (logoFile) URL.revokeObjectURL(logoFile);
+    setLogoFile(null);
+    if (logoInputRef.current) logoInputRef.current.value = "";
+  }, [logoFile]);
+
+  /* ── Downloads ── */
+  const handleDownload = useCallback(async (format: string) => {
+    if (!qrInstanceRef.current || !isValid) return;
+    const ext = format as "png" | "svg" | "jpeg" | "webp";
+    qrInstanceRef.current.download({
+      name: `qr-code-${contentType}`,
+      extension: ext,
+    });
+  }, [isValid, contentType]);
+
+  /* ── Copy ── */
+  const handleCopy = useCallback(async () => {
+    if (!qrInstanceRef.current || !isValid) return;
+    try {
+      const blob = await qrInstanceRef.current.getRawData("png");
+      if (blob) {
+        await navigator.clipboard.write([
+          new ClipboardItem({ "image/png": blob }),
+        ]);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      }
+    } catch {
+      // Clipboard API not available
+    }
+  }, [isValid]);
+
+  /* ── Reset ── */
+  const handleReset = useCallback(() => {
+    setContentType("url");
+    setUrl("https://www.byteverse.fyi");
+    setText(""); setPhoneNum("");
+    setWifi({ ssid: "", password: "", encryption: "WPA", hidden: false });
+    setVcard({ firstName: "", lastName: "", organization: "", title: "", phone: "", mobile: "", email: "", website: "", street: "", city: "", state: "", zip: "", country: "" });
+    setEmailData({ address: "", subject: "", body: "" });
+    setSms({ phone: "", message: "" });
+    setWhatsapp({ phone: "", message: "" });
+    setLocation({ latitude: "", longitude: "", query: "" });
+    setEvent({ title: "", location: "", startDate: "", startTime: "", endDate: "", endTime: "", description: "" });
+    setSocialPlatform(0); setSocialHandle("");
+    setFgColor("#000000"); setBgColor("#ffffff"); setTransparentBg(false);
+    setDotStyle("square"); setCornerSquareStyle("square"); setCornerDotStyle("square");
+    setEcLevel("M"); setQrSize(300);
+    removeLogo();
+  }, [removeLogo]);
+
+  /* ── Design preset ── */
+  const applyDesignPreset = useCallback((preset: typeof DESIGN_PRESETS[0]) => {
+    setDotStyle(preset.dotStyle);
+    setCornerSquareStyle(preset.cornerSquareStyle);
+    setCornerDotStyle(preset.cornerDotStyle);
+    setFgColor(preset.fg);
+    setBgColor(preset.bg);
+  }, []);
+
+  /* ── Input helpers ── */
+  const inputCls = "w-full px-3.5 py-2.5 rounded-lg border border-border bg-muted/40 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/40 transition-colors placeholder:text-muted-foreground/60";
+  const labelCls = "block text-xs font-medium text-muted-foreground mb-1.5";
+  const selectCls = "w-full px-3.5 py-2.5 rounded-lg border border-border bg-muted/40 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 appearance-none cursor-pointer";
+
+  /* ════════════════════════════════════════
+     Content Forms
+     ════════════════════════════════════════ */
+
+  function renderContentForm() {
+    switch (contentType) {
+      case "url":
+        return (
+          <div>
+            <label className={labelCls}>Website URL</label>
+            <input
+              type="url"
+              value={url}
+              onChange={(e) => setUrl(e.target.value)}
+              placeholder="https://example.com"
+              className={inputCls}
+            />
+          </div>
+        );
+
+      case "text":
+        return (
+          <div>
+            <label className={labelCls}>Text Content</label>
+            <textarea
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder="Enter any text, message, or note..."
+              className={`${inputCls} h-28 resize-none`}
+              maxLength={2953}
+            />
+            <p className="text-[11px] text-muted-foreground mt-1">{text.length.toLocaleString()} / 2,953 characters</p>
+          </div>
+        );
+
+      case "wifi":
+        return (
+          <div className="space-y-3">
+            <div>
+              <label className={labelCls}>Network Name (SSID)</label>
+              <input value={wifi.ssid} onChange={(e) => setWifi({ ...wifi, ssid: e.target.value })} placeholder="My WiFi Network" className={inputCls} />
+            </div>
+            <div>
+              <label className={labelCls}>Security Type</label>
+              <select value={wifi.encryption} onChange={(e) => setWifi({ ...wifi, encryption: e.target.value as WifiData["encryption"] })} className={selectCls}>
+                <option value="WPA">WPA / WPA2 / WPA3</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">None (Open Network)</option>
+              </select>
+            </div>
+            {wifi.encryption !== "nopass" && (
+              <div>
+                <label className={labelCls}>Password</label>
+                <input type="text" value={wifi.password} onChange={(e) => setWifi({ ...wifi, password: e.target.value })} placeholder="WiFi password" className={inputCls} />
+              </div>
+            )}
+            <label className="flex items-center gap-2 text-sm cursor-pointer">
+              <input type="checkbox" checked={wifi.hidden} onChange={(e) => setWifi({ ...wifi, hidden: e.target.checked })} className="accent-primary w-4 h-4 rounded" />
+              Hidden network
+            </label>
+          </div>
+        );
+
+      case "vcard":
+        return (
+          <div className="space-y-3">
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className={labelCls}>First Name</label>
+                <input value={vcard.firstName} onChange={(e) => setVcard({ ...vcard, firstName: e.target.value })} placeholder="John" className={inputCls} />
+              </div>
+              <div>
+                <label className={labelCls}>Last Name</label>
+                <input value={vcard.lastName} onChange={(e) => setVcard({ ...vcard, lastName: e.target.value })} placeholder="Doe" className={inputCls} />
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className={labelCls}>Organization</label>
+                <input value={vcard.organization} onChange={(e) => setVcard({ ...vcard, organization: e.target.value })} placeholder="Company" className={inputCls} />
+              </div>
+              <div>
+                <label className={labelCls}>Job Title</label>
+                <input value={vcard.title} onChange={(e) => setVcard({ ...vcard, title: e.target.value })} placeholder="Developer" className={inputCls} />
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className={labelCls}>Phone</label>
+                <input type="tel" value={vcard.phone} onChange={(e) => setVcard({ ...vcard, phone: e.target.value })} placeholder="+1 234 567 890" className={inputCls} />
+              </div>
+              <div>
+                <label className={labelCls}>Mobile</label>
+                <input type="tel" value={vcard.mobile} onChange={(e) => setVcard({ ...vcard, mobile: e.target.value })} placeholder="+1 234 567 890" className={inputCls} />
+              </div>
+            </div>
+            <div>
+              <label className={labelCls}>Email</label>
+              <input type="email" value={vcard.email} onChange={(e) => setVcard({ ...vcard, email: e.target.value })} placeholder="john@example.com" className={inputCls} />
+            </div>
+            <div>
+              <label className={labelCls}>Website</label>
+              <input type="url" value={vcard.website} onChange={(e) => setVcard({ ...vcard, website: e.target.value })} placeholder="https://example.com" className={inputCls} />
+            </div>
+            <div>
+              <label className={labelCls}>Street Address</label>
+              <input value={vcard.street} onChange={(e) => setVcard({ ...vcard, street: e.target.value })} placeholder="123 Main St" className={inputCls} />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className={labelCls}>City</label>
+                <input value={vcard.city} onChange={(e) => setVcard({ ...vcard, city: e.target.value })} placeholder="New York" className={inputCls} />
+              </div>
+              <div>
+                <label className={labelCls}>State / Province</label>
+                <input value={vcard.state} onChange={(e) => setVcard({ ...vcard, state: e.target.value })} placeholder="NY" className={inputCls} />
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className={labelCls}>ZIP / Postal Code</label>
+                <input value={vcard.zip} onChange={(e) => setVcard({ ...vcard, zip: e.target.value })} placeholder="10001" className={inputCls} />
+              </div>
+              <div>
+                <label className={labelCls}>Country</label>
+                <input value={vcard.country} onChange={(e) => setVcard({ ...vcard, country: e.target.value })} placeholder="United States" className={inputCls} />
+              </div>
+            </div>
+          </div>
+        );
+
+      case "email":
+        return (
+          <div className="space-y-3">
+            <div>
+              <label className={labelCls}>Email Address</label>
+              <input type="email" value={emailData.address} onChange={(e) => setEmailData({ ...emailData, address: e.target.value })} placeholder="name@example.com" className={inputCls} />
+            </div>
+            <div>
+              <label className={labelCls}>Subject (optional)</label>
+              <input value={emailData.subject} onChange={(e) => setEmailData({ ...emailData, subject: e.target.value })} placeholder="Hello from ByteVerse" className={inputCls} />
+            </div>
+            <div>
+              <label className={labelCls}>Message (optional)</label>
+              <textarea value={emailData.body} onChange={(e) => setEmailData({ ...emailData, body: e.target.value })} placeholder="Hi, I wanted to reach out about..." className={`${inputCls} h-20 resize-none`} />
+            </div>
+          </div>
+        );
+
+      case "phone":
+        return (
+          <div>
+            <label className={labelCls}>Phone Number</label>
+            <input type="tel" value={phoneNum} onChange={(e) => setPhoneNum(e.target.value)} placeholder="+1 234 567 8900" className={inputCls} />
+            <p className="text-[11px] text-muted-foreground mt-1">Include the country code for international numbers.</p>
+          </div>
+        );
+
+      case "sms":
+        return (
+          <div className="space-y-3">
+            <div>
+              <label className={labelCls}>Phone Number</label>
+              <input type="tel" value={sms.phone} onChange={(e) => setSms({ ...sms, phone: e.target.value })} placeholder="+1 234 567 8900" className={inputCls} />
+            </div>
+            <div>
+              <label className={labelCls}>Message (optional)</label>
+              <textarea value={sms.message} onChange={(e) => setSms({ ...sms, message: e.target.value })} placeholder="Pre-filled message..." className={`${inputCls} h-20 resize-none`} />
+            </div>
+          </div>
+        );
+
+      case "whatsapp":
+        return (
+          <div className="space-y-3">
+            <div>
+              <label className={labelCls}>Phone Number (with country code)</label>
+              <input type="tel" value={whatsapp.phone} onChange={(e) => setWhatsapp({ ...whatsapp, phone: e.target.value })} placeholder="+1 234 567 8900" className={inputCls} />
+              <p className="text-[11px] text-muted-foreground mt-1">Include the country code without + or leading zeros for the country code.</p>
+            </div>
+            <div>
+              <label className={labelCls}>Pre-filled Message (optional)</label>
+              <textarea value={whatsapp.message} onChange={(e) => setWhatsapp({ ...whatsapp, message: e.target.value })} placeholder="Hi! I found your business on..." className={`${inputCls} h-20 resize-none`} />
+            </div>
+          </div>
+        );
+
+      case "location":
+        return (
+          <div className="space-y-3">
+            <div>
+              <label className={labelCls}>Search Query (simplest option)</label>
+              <input value={location.query} onChange={(e) => setLocation({ ...location, query: e.target.value })} placeholder="1600 Amphitheatre Parkway, Mountain View" className={inputCls} />
+            </div>
+            <div className="text-xs text-center text-muted-foreground">— or use exact coordinates —</div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className={labelCls}>Latitude</label>
+                <input type="number" step="any" min="-90" max="90" value={location.latitude} onChange={(e) => setLocation({ ...location, latitude: e.target.value })} placeholder="37.4220" className={inputCls} />
+              </div>
+              <div>
+                <label className={labelCls}>Longitude</label>
+                <input type="number" step="any" min="-180" max="180" value={location.longitude} onChange={(e) => setLocation({ ...location, longitude: e.target.value })} placeholder="-122.0841" className={inputCls} />
+              </div>
+            </div>
+          </div>
+        );
+
+      case "event":
+        return (
+          <div className="space-y-3">
+            <div>
+              <label className={labelCls}>Event Title</label>
+              <input value={event.title} onChange={(e) => setEvent({ ...event, title: e.target.value })} placeholder="Team Meeting" className={inputCls} />
+            </div>
+            <div>
+              <label className={labelCls}>Location (optional)</label>
+              <input value={event.location} onChange={(e) => setEvent({ ...event, location: e.target.value })} placeholder="Conference Room A" className={inputCls} />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className={labelCls}>Start Date</label>
+                <input type="date" value={event.startDate} onChange={(e) => setEvent({ ...event, startDate: e.target.value })} className={inputCls} />
+              </div>
+              <div>
+                <label className={labelCls}>Start Time</label>
+                <input type="time" value={event.startTime} onChange={(e) => setEvent({ ...event, startTime: e.target.value })} className={inputCls} />
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className={labelCls}>End Date</label>
+                <input type="date" value={event.endDate} onChange={(e) => setEvent({ ...event, endDate: e.target.value })} className={inputCls} />
+              </div>
+              <div>
+                <label className={labelCls}>End Time</label>
+                <input type="time" value={event.endTime} onChange={(e) => setEvent({ ...event, endTime: e.target.value })} className={inputCls} />
+              </div>
+            </div>
+            <div>
+              <label className={labelCls}>Description (optional)</label>
+              <textarea value={event.description} onChange={(e) => setEvent({ ...event, description: e.target.value })} placeholder="Agenda, notes, or details..." className={`${inputCls} h-20 resize-none`} />
+            </div>
+          </div>
+        );
+
+      case "social":
+        return (
+          <div className="space-y-3">
+            <div>
+              <label className={labelCls}>Platform</label>
+              <select value={socialPlatform} onChange={(e) => { setSocialPlatform(Number(e.target.value)); setSocialHandle(""); }} className={selectCls}>
+                {SOCIAL_PLATFORMS.map((p, i) => (
+                  <option key={p.label} value={i}>{p.label}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className={labelCls}>
+                {SOCIAL_PLATFORMS[socialPlatform].prefix ? "Username / Handle" : "Profile URL"}
+              </label>
+              <div className="flex">
+                {SOCIAL_PLATFORMS[socialPlatform].prefix && (
+                  <span className="inline-flex items-center px-3 text-xs text-muted-foreground bg-muted border border-r-0 border-border rounded-l-lg whitespace-nowrap">
+                    {SOCIAL_PLATFORMS[socialPlatform].prefix}
+                  </span>
+                )}
+                <input
+                  value={socialHandle}
+                  onChange={(e) => setSocialHandle(e.target.value)}
+                  placeholder={SOCIAL_PLATFORMS[socialPlatform].placeholder}
+                  className={`${inputCls} ${SOCIAL_PLATFORMS[socialPlatform].prefix ? "rounded-l-none" : ""}`}
+                />
+              </div>
+            </div>
+          </div>
+        );
+    }
+  }
+
+  /* ════════════════════════════════════════
+     Render
+     ════════════════════════════════════════ */
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-      {/* Left: Controls */}
-      <div className="space-y-6">
-        {/* Content Type */}
+    <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8">
+      {/* ── Left Panel: Configuration ── */}
+      <div className="lg:col-span-3 space-y-5">
+        {/* Content Type Selector */}
         <div>
-          <label className="block text-sm font-semibold mb-2">Content Type</label>
-          <div className="flex flex-wrap gap-2">
-            {presets.map((p, i) => (
-              <button
-                key={p.label}
-                onClick={() => { setActivePreset(i); setText(p.placeholder); }}
-                className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
-                  activePreset === i
-                    ? "border-primary bg-primary/10 text-primary"
-                    : "border-border hover:border-primary/50"
-                }`}
-              >
-                {p.label}
-              </button>
-            ))}
+          <label className="block text-sm font-semibold mb-3">Content Type</label>
+          <div className="flex flex-wrap gap-1.5">
+            {CONTENT_TYPES.map((ct) => {
+              const Icon = ct.icon;
+              return (
+                <button
+                  key={ct.id}
+                  onClick={() => setContentType(ct.id)}
+                  title={ct.description}
+                  className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-all duration-150 ${
+                    contentType === ct.id
+                      ? "border-primary bg-primary/10 text-primary shadow-sm shadow-primary/10"
+                      : "border-border hover:border-primary/40 hover:bg-muted/50"
+                  }`}
+                >
+                  <Icon size={13} />
+                  {ct.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Text Input */}
-        <div>
-          <label className="block text-sm font-semibold mb-2">Content</label>
-          <textarea
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            placeholder={presets[activePreset].placeholder}
-            className="w-full h-28 px-4 py-3 rounded-xl border border-border bg-muted/50 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
-            maxLength={2953}
-          />
-          <p className="text-xs text-muted-foreground mt-1">{text.length} / 2,953 characters</p>
-        </div>
-
-        {/* Error Correction */}
-        <div>
-          <label className="block text-sm font-semibold mb-2">Error Correction</label>
-          <div className="grid grid-cols-4 gap-2">
-            {(["L", "M", "Q", "H"] as const).map((level) => (
-              <button
-                key={level}
-                onClick={() => setErrorCorrection(level)}
-                className={`py-2 text-xs font-medium rounded-lg border transition-colors ${
-                  errorCorrection === level
-                    ? "border-primary bg-primary/10 text-primary"
-                    : "border-border hover:border-primary/50"
-                }`}
-              >
-                {level} — {level === "L" ? "7%" : level === "M" ? "15%" : level === "Q" ? "25%" : "30%"}
-              </button>
-            ))}
+        {/* Content Form */}
+        <div className="rounded-xl border border-border bg-card p-4">
+          <div className="flex items-center gap-2 mb-4">
+            {(() => { const Icon = CONTENT_TYPES.find(c => c.id === contentType)!.icon; return <Icon size={15} className="text-primary" />; })()}
+            <span className="text-sm font-semibold">
+              {CONTENT_TYPES.find(c => c.id === contentType)!.label} Details
+            </span>
           </div>
-        </div>
-
-        {/* Size */}
-        <div>
-          <label className="block text-sm font-semibold mb-2">Size: {size}px</label>
-          <input
-            type="range"
-            min={150}
-            max={1000}
-            step={50}
-            value={size}
-            onChange={(e) => setSize(Number(e.target.value))}
-            className="w-full accent-primary"
-            title="QR code size"
-          />
-          <div className="flex justify-between text-xs text-muted-foreground mt-1">
-            <span>150px</span>
-            <span>1000px</span>
-          </div>
-        </div>
-
-        {/* Colors */}
-        <div>
-          <label className="block text-sm font-semibold mb-2">
-            <Palette size={14} className="inline mr-1.5" />
-            Color Presets
-          </label>
-          <div className="flex flex-wrap gap-2 mb-3">
-            {colorPresets.map((cp) => (
-              <button
-                key={cp.label}
-                onClick={() => { setFgColor(cp.fg); setBgColor(cp.bg); }}
-                className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
-                  fgColor === cp.fg && bgColor === cp.bg
-                    ? "border-primary bg-primary/10 text-primary"
-                    : "border-border hover:border-primary/50"
-                }`}
-              >
-                <span
-                  className="w-3 h-3 rounded-full border border-border"
-                  style={{ background: `linear-gradient(135deg, ${cp.fg} 50%, ${cp.bg} 50%)` }}
-                />
-                {cp.label}
-              </button>
-            ))}
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs text-muted-foreground mb-1">Foreground</label>
-              <div className="flex items-center gap-2">
-                <input type="color" value={fgColor} onChange={(e) => setFgColor(e.target.value)} className="w-8 h-8 rounded cursor-pointer border-0" title="Foreground color" />
-                <input
-                  type="text"
-                  value={fgColor}
-                  onChange={(e) => setFgColor(e.target.value)}
-                  title="Foreground color hex"
-                  placeholder="#000000"
-                  className="flex-1 px-3 py-1.5 text-xs font-mono rounded-lg border border-border bg-muted/50 uppercase"
-                />
-              </div>
-            </div>
-            <div>
-              <label className="block text-xs text-muted-foreground mb-1">Background</label>
-              <div className="flex items-center gap-2">
-                <input type="color" value={bgColor} onChange={(e) => setBgColor(e.target.value)} className="w-8 h-8 rounded cursor-pointer border-0" title="Background color" />
-                <input
-                  type="text"
-                  value={bgColor}
-                  onChange={(e) => setBgColor(e.target.value)}
-                  title="Background color hex"
-                  placeholder="#ffffff"
-                  className="flex-1 px-3 py-1.5 text-xs font-mono rounded-lg border border-border bg-muted/50 uppercase"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Right: Preview + Download */}
-      <div className="space-y-5">
-        {/* Preview */}
-        <div className="rounded-2xl border border-border bg-card p-6 flex flex-col items-center">
-          <div className="mb-4 flex items-center gap-2 text-sm font-semibold">
-            <QrCode size={16} className="text-primary" />
-            Preview
-          </div>
-          {text.trim() ? (
-            <canvas
-              ref={canvasRef}
-              className="max-w-full h-auto rounded-lg"
-              style={{ imageRendering: "pixelated", maxHeight: "360px" }}
-            />
-          ) : (
-            <div className="w-64 h-64 rounded-lg border-2 border-dashed border-border flex items-center justify-center text-muted-foreground text-sm">
-              Enter text to generate QR
+          {renderContentForm()}
+          {validationError && isValid === false && payload.length > 0 && (
+            <div className="mt-3 flex items-start gap-2 text-xs text-amber-600 dark:text-amber-400">
+              <AlertTriangle size={14} className="mt-0.5 shrink-0" />
+              {validationError}
             </div>
           )}
         </div>
 
-        {/* Actions */}
-        <div className="grid grid-cols-2 gap-3">
-          <button
-            onClick={() => downloadQR("png")}
-            disabled={!text.trim()}
-            className="flex items-center justify-center gap-2 px-4 py-3 bg-primary text-primary-foreground rounded-xl text-sm font-semibold hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <Download size={16} />
-            Download PNG
-          </button>
-          <button
-            onClick={() => downloadQR("svg")}
-            disabled={!text.trim()}
-            className="flex items-center justify-center gap-2 px-4 py-3 bg-primary text-primary-foreground rounded-xl text-sm font-semibold hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <Download size={16} />
-            Download SVG
-          </button>
-        </div>
-        <div className="grid grid-cols-2 gap-3">
-          <button
-            onClick={copyToClipboard}
-            disabled={!text.trim()}
-            className="flex items-center justify-center gap-2 px-4 py-2.5 border border-border rounded-xl text-sm font-medium hover:bg-muted transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {copied ? <Check size={16} className="text-green-500" /> : <Copy size={16} />}
-            {copied ? "Copied!" : "Copy Image"}
-          </button>
-          <button
-            onClick={() => { setText(""); }}
-            className="flex items-center justify-center gap-2 px-4 py-2.5 border border-border rounded-xl text-sm font-medium hover:bg-muted transition-colors"
-          >
-            <RefreshCw size={16} />
-            Reset
-          </button>
-        </div>
+        {/* Design Presets */}
+        <Section title="Quick Design Presets" icon={Sparkles} defaultOpen>
+          <div className="flex flex-wrap gap-2">
+            {DESIGN_PRESETS.map((preset) => (
+              <button
+                key={preset.label}
+                onClick={() => applyDesignPreset(preset)}
+                className={`flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-lg border transition-colors ${
+                  dotStyle === preset.dotStyle && fgColor === preset.fg
+                    ? "border-primary bg-primary/10 text-primary"
+                    : "border-border hover:border-primary/40"
+                }`}
+              >
+                <span
+                  className="w-3.5 h-3.5 rounded-full border border-border/60"
+                  style={{ background: `linear-gradient(135deg, ${preset.fg} 50%, ${preset.bg} 50%)` }}
+                />
+                {preset.label}
+              </button>
+            ))}
+          </div>
+        </Section>
 
-        {/* Quick tips */}
-        <div className="rounded-xl bg-muted/50 border border-border p-4 text-xs text-muted-foreground space-y-1.5">
-          <p className="font-semibold text-foreground text-sm mb-2">Quick Tips</p>
-          <p>• For WiFi: <code className="bg-muted px-1 rounded">WIFI:T:WPA;S:Name;P:pass;;</code></p>
-          <p>• Higher error correction = more scannable but denser QR</p>
-          <p>• Dark foreground on light background scans best</p>
-          <p>• SVG exports are infinitely scalable</p>
+        {/* Colors */}
+        <Section title="Colors" icon={Palette} defaultOpen>
+          <div className="flex flex-wrap gap-1.5 mb-4">
+            {COLOR_PRESETS.map((cp) => (
+              <button
+                key={cp.label}
+                onClick={() => { setFgColor(cp.fg); setBgColor(cp.bg); setTransparentBg(false); }}
+                title={cp.label}
+                className={`flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium rounded-lg border transition-colors ${
+                  fgColor === cp.fg && bgColor === cp.bg && !transparentBg
+                    ? "border-primary bg-primary/10 text-primary"
+                    : "border-border hover:border-primary/40"
+                }`}
+              >
+                <span className="w-3 h-3 rounded-full border border-border/50" style={{ background: `linear-gradient(135deg, ${cp.fg} 50%, ${cp.bg} 50%)` }} />
+                {cp.label}
+              </button>
+            ))}
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className={labelCls}>Foreground</label>
+              <div className="flex items-center gap-2">
+                <input type="color" value={fgColor} onChange={(e) => setFgColor(e.target.value)} className="w-8 h-8 rounded cursor-pointer border-0 p-0" title="Pick foreground color" />
+                <input type="text" value={fgColor} onChange={(e) => setFgColor(e.target.value)} placeholder="#000000" className="flex-1 px-2.5 py-1.5 text-xs font-mono rounded-lg border border-border bg-muted/40 uppercase" title="Foreground hex" />
+              </div>
+            </div>
+            <div>
+              <label className={labelCls}>Background</label>
+              <div className="flex items-center gap-2">
+                <input type="color" value={bgColor} onChange={(e) => { setBgColor(e.target.value); setTransparentBg(false); }} className="w-8 h-8 rounded cursor-pointer border-0 p-0" title="Pick background color" disabled={transparentBg} />
+                <input type="text" value={transparentBg ? "transparent" : bgColor} onChange={(e) => { setBgColor(e.target.value); setTransparentBg(false); }} placeholder="#ffffff" className="flex-1 px-2.5 py-1.5 text-xs font-mono rounded-lg border border-border bg-muted/40 uppercase" title="Background hex" disabled={transparentBg} />
+              </div>
+            </div>
+          </div>
+          <label className="flex items-center gap-2 text-xs mt-3 cursor-pointer">
+            <input type="checkbox" checked={transparentBg} onChange={(e) => setTransparentBg(e.target.checked)} className="accent-primary w-3.5 h-3.5 rounded" />
+            Transparent background
+          </label>
+          {contrastWarning && (
+            <div className="mt-3 flex items-start gap-2 text-xs text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/30 p-2.5 rounded-lg">
+              <AlertTriangle size={14} className="mt-0.5 shrink-0" />
+              Low contrast between foreground and background may reduce scan reliability. Consider using higher-contrast colors.
+            </div>
+          )}
+        </Section>
+
+        {/* Dot & Corner Style */}
+        <Section title="Shape Style" icon={QrCode}>
+          <div>
+            <label className={labelCls}>Module Shape</label>
+            <div className="flex flex-wrap gap-1.5">
+              {DOT_STYLES.map((ds) => (
+                <button key={ds.value} onClick={() => setDotStyle(ds.value)} className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${dotStyle === ds.value ? "border-primary bg-primary/10 text-primary" : "border-border hover:border-primary/40"}`}>
+                  {ds.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <label className={labelCls}>Finder Pattern (Outer)</label>
+            <div className="flex flex-wrap gap-1.5">
+              {CORNER_SQUARE_STYLES.map((cs) => (
+                <button key={cs.value} onClick={() => setCornerSquareStyle(cs.value)} className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${cornerSquareStyle === cs.value ? "border-primary bg-primary/10 text-primary" : "border-border hover:border-primary/40"}`}>
+                  {cs.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <label className={labelCls}>Finder Pattern (Inner)</label>
+            <div className="flex flex-wrap gap-1.5">
+              {CORNER_DOT_STYLES.map((cd) => (
+                <button key={cd.value} onClick={() => setCornerDotStyle(cd.value)} className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${cornerDotStyle === cd.value ? "border-primary bg-primary/10 text-primary" : "border-border hover:border-primary/40"}`}>
+                  {cd.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </Section>
+
+        {/* Logo */}
+        <Section title="Logo / Image" icon={ImageIcon}>
+          <input
+            ref={logoInputRef}
+            type="file"
+            accept="image/png,image/jpeg,image/svg+xml,image/webp,image/gif"
+            onChange={handleLogoUpload}
+            className="hidden"
+          />
+          {!logoFile ? (
+            <button
+              onClick={() => logoInputRef.current?.click()}
+              className="w-full flex flex-col items-center justify-center gap-2 py-6 border-2 border-dashed border-border rounded-xl text-sm text-muted-foreground hover:border-primary/40 hover:text-primary transition-colors"
+            >
+              <Upload size={20} />
+              <span>Upload Logo</span>
+              <span className="text-[11px]">PNG, JPG, SVG, or WebP — max 2 MB</span>
+            </button>
+          ) : (
+            <div className="space-y-3">
+              <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
+                <img src={logoFile} alt="Logo preview" className="w-12 h-12 rounded-lg object-contain border border-border" />
+                <div className="flex-1 text-sm font-medium">Logo uploaded</div>
+                <button onClick={removeLogo} className="p-1.5 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" title="Remove logo">
+                  <X size={16} />
+                </button>
+              </div>
+              <div>
+                <label className={labelCls}>Logo Size: {Math.round(logoSize * 100)}%</label>
+                <input type="range" min={0.1} max={0.4} step={0.02} value={logoSize} onChange={(e) => setLogoSize(Number(e.target.value))} className="w-full accent-primary" />
+                <div className="flex justify-between text-[10px] text-muted-foreground"><span>10%</span><span>40%</span></div>
+              </div>
+              <div>
+                <label className={labelCls}>Logo Margin: {logoMargin}px</label>
+                <input type="range" min={0} max={20} step={1} value={logoMargin} onChange={(e) => setLogoMargin(Number(e.target.value))} className="w-full accent-primary" />
+              </div>
+              <div className="flex items-start gap-2 text-[11px] text-muted-foreground bg-muted/50 p-2.5 rounded-lg">
+                <Info size={13} className="mt-0.5 shrink-0" />
+                Adding a logo covers part of the QR code. Use error correction Q or H for best results. Always test the QR code after adding a logo.
+              </div>
+            </div>
+          )}
+        </Section>
+
+        {/* Error Correction & Size */}
+        <Section title="Error Correction & Size" icon={Shield}>
+          <div>
+            <label className={labelCls}>Error Correction Level</label>
+            <div className="grid grid-cols-4 gap-2">
+              {EC_LEVELS.map((ec) => (
+                <button
+                  key={ec.value}
+                  onClick={() => setEcLevel(ec.value)}
+                  className={`flex flex-col items-center py-2.5 text-xs rounded-lg border transition-colors ${
+                    ecLevel === ec.value
+                      ? "border-primary bg-primary/10 text-primary"
+                      : "border-border hover:border-primary/40"
+                  }`}
+                >
+                  <span className="font-semibold">{ec.value}</span>
+                  <span className="text-[10px] text-muted-foreground mt-0.5">{ec.recovery}</span>
+                </button>
+              ))}
+            </div>
+            <p className="text-[11px] text-muted-foreground mt-2">
+              Higher error correction makes QR codes denser but more resilient to damage or partial obstruction.
+              {logoFile && " Using Q or H is recommended when a logo is embedded."}
+            </p>
+          </div>
+          <div>
+            <label className={labelCls}>Output Size: {qrSize}px</label>
+            <input type="range" min={150} max={1200} step={50} value={qrSize} onChange={(e) => setQrSize(Number(e.target.value))} className="w-full accent-primary" />
+            <div className="flex justify-between text-[10px] text-muted-foreground"><span>150px</span><span>1200px</span></div>
+          </div>
+        </Section>
+      </div>
+
+      {/* ── Right Panel: Preview & Export ── */}
+      <div className="lg:col-span-2 space-y-5">
+        <div className="lg:sticky lg:top-6 space-y-5">
+          {/* Preview */}
+          <div className="rounded-2xl border border-border bg-card p-5 flex flex-col items-center">
+            <div className="mb-4 flex items-center gap-2 text-sm font-semibold w-full">
+              <QrCode size={16} className="text-primary" />
+              Live Preview
+              {isValid && (
+                <span className="ml-auto text-[10px] font-normal text-muted-foreground px-2 py-0.5 rounded-full bg-muted">
+                  {contentType.toUpperCase()} · EC-{ecLevel}
+                </span>
+              )}
+            </div>
+            <div
+              ref={qrContainerRef}
+              className="flex items-center justify-center rounded-xl overflow-hidden"
+              style={{
+                minHeight: 200,
+                maxWidth: "100%",
+                background: transparentBg
+                  ? "repeating-conic-gradient(#e5e7eb 0% 25%, transparent 0% 50%) 0 0 / 16px 16px"
+                  : undefined,
+              }}
+            >
+              {!libLoaded && (
+                <div className="w-48 h-48 flex items-center justify-center text-muted-foreground text-sm">
+                  Loading...
+                </div>
+              )}
+            </div>
+            {!isValid && libLoaded && (
+              <p className="mt-3 text-xs text-muted-foreground text-center">
+                Enter content above to generate your QR code.
+              </p>
+            )}
+          </div>
+
+          {/* Export Buttons */}
+          <div className="space-y-3">
+            <div className="grid grid-cols-2 gap-2.5">
+              <button
+                onClick={() => handleDownload("png")}
+                disabled={!isValid || !libLoaded}
+                className="flex items-center justify-center gap-2 px-4 py-3 bg-primary text-primary-foreground rounded-xl text-sm font-semibold hover:bg-primary/90 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                <Download size={15} /> PNG
+              </button>
+              <button
+                onClick={() => handleDownload("svg")}
+                disabled={!isValid || !libLoaded}
+                className="flex items-center justify-center gap-2 px-4 py-3 bg-primary text-primary-foreground rounded-xl text-sm font-semibold hover:bg-primary/90 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                <Download size={15} /> SVG
+              </button>
+              <button
+                onClick={() => handleDownload("jpeg")}
+                disabled={!isValid || !libLoaded}
+                className="flex items-center justify-center gap-2 px-4 py-2.5 border border-border rounded-xl text-sm font-medium hover:bg-muted transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                <Download size={14} /> JPEG
+              </button>
+              <button
+                onClick={() => handleDownload("webp")}
+                disabled={!isValid || !libLoaded}
+                className="flex items-center justify-center gap-2 px-4 py-2.5 border border-border rounded-xl text-sm font-medium hover:bg-muted transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                <Download size={14} /> WebP
+              </button>
+            </div>
+            <div className="grid grid-cols-2 gap-2.5">
+              <button
+                onClick={handleCopy}
+                disabled={!isValid || !libLoaded}
+                className="flex items-center justify-center gap-2 px-4 py-2.5 border border-border rounded-xl text-sm font-medium hover:bg-muted transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                {copied ? <Check size={14} className="text-green-500" /> : <Copy size={14} />}
+                {copied ? "Copied!" : "Copy"}
+              </button>
+              <button
+                onClick={handleReset}
+                className="flex items-center justify-center gap-2 px-4 py-2.5 border border-border rounded-xl text-sm font-medium hover:bg-muted transition-colors"
+              >
+                <RefreshCw size={14} />
+                Reset
+              </button>
+            </div>
+          </div>
+
+          {/* Privacy Notice */}
+          <div className="rounded-xl bg-muted/50 border border-border p-4 text-xs text-muted-foreground space-y-1.5">
+            <div className="flex items-center gap-2 text-foreground font-semibold text-sm mb-2">
+              <Shield size={14} className="text-primary" />
+              Your Privacy
+            </div>
+            <p>Your QR code is generated entirely in your browser. No data is uploaded to any server. Logos are processed locally and never leave your device.</p>
+          </div>
+
+          {/* Quick Tips */}
+          <div className="rounded-xl bg-muted/50 border border-border p-4 text-xs text-muted-foreground space-y-1.5">
+            <p className="font-semibold text-foreground text-sm mb-2">Quick Tips</p>
+            <p>• Dark foreground on light background scans best.</p>
+            <p>• Use error correction H if adding a logo.</p>
+            <p>• SVG is ideal for print — it scales without pixelation.</p>
+            <p>• Test your QR code with a phone before printing.</p>
+            <p>• Keep URLs short for simpler, easier-to-scan codes.</p>
+          </div>
         </div>
       </div>
     </div>

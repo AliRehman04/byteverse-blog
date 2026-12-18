@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight, ChevronRight, Sparkles, Shield, Globe, FileText,
-  Link2, BarChart3, Search, AlertTriangle, CheckCircle2, BookOpen,
-  Zap, Eye, Bot, FileCode, Map, Image,
+  Link2, BarChart3, Search, BookOpen,
+  Zap, FileCode, Map, Image,
 } from "lucide-react";
 import { WebsiteSeoAuditTool } from "./website-seo-audit-tool";
 import { ToolJsonLd, generateToolMetadata } from "@/lib/tool-seo";

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { ArrowUpRight, Search, X } from "lucide-react";
@@ -17,11 +16,7 @@ function ToolCard({ tool }: { tool: ToolEntry }) {
     <li>
       <Link href={`/tools/${tool.slug}`} prefetch={false} className={styles.toolCard} data-tool={tool.slug}>
         <span className={styles.toolCardHead}>
-          {tool.image ? (
-            <span className={styles.toolImage}><Image src={tool.image} alt="" width={40} height={40} aria-hidden="true" /></span>
-          ) : (
-            <span className={`${styles.toolIcon} ${tool.bg} ${tool.color}`}><Icon size={20} aria-hidden="true" /></span>
-          )}
+          <span className={`${styles.toolIcon} ${tool.bg} ${tool.color}`}><Icon size={20} aria-hidden="true" /></span>
           <h3 className={styles.toolName}>{tool.name}</h3>
         </span>
         <p className={styles.toolDesc}>{tool.description}</p>

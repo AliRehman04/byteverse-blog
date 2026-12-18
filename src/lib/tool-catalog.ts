@@ -29,7 +29,6 @@ export interface ToolEntry {
   icon: typeof Braces;
   color: string;
   bg: string;
-  image?: string;
 }
 
 export const toolCatalog: readonly ToolEntry[] = [

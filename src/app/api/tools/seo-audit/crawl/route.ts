@@ -486,8 +486,8 @@ function delay(ms: number): Promise<void> {
 function buildSummary(pages: PageData[], crawlDurationMs: number, discovered: number): CrawlSummary {
   const statusCodes: Record<number, number> = {};
   let totalTime = 0;
-  let brokenInternal = 0;
-  let brokenExternal = 0;
+  const brokenInternal = 0;
+  const brokenExternal = 0;
   let criticals = 0, highs = 0, warnings = 0, infos = 0, passed = 0;
   let missingTitle = 0, dupTitle = 0, missingDesc = 0, missingH1 = 0, missingAlt = 0;
   let indexable = 0, nonIndexable = 0;

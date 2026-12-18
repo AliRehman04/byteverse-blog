@@ -4,7 +4,7 @@ import { useState, useRef, useCallback, useMemo } from "react";
 import {
   Search, Settings2, Play, Square, Download, ExternalLink, ChevronDown, ChevronRight,
   AlertTriangle, AlertCircle, Info, CheckCircle2, XCircle, ArrowRight, FileText,
-  Link2, Image, Globe, Shield, BarChart3, Filter, Copy, Check,
+  Link2, Globe, Shield, BarChart3, Filter, Copy, Check,
 } from "lucide-react";
 import type {
   CrawlConfig, PageData, CrawlSummary, ExternalLinkCheck, PageIssue,

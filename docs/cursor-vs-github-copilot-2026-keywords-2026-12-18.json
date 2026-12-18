@@ -62,5 +62,10 @@
     "tables": 2,
     "readingTime": "14 min read",
     "contentSha256": "52bf1513a51027711b85003f05ea21a6a598bacfb95b59336372a0ebcd1369fa"
+  },
+  "publication": {
+    "postId": 268,
+    "insertNote": "Inserted by node scripts/_publish-cursor-vs-github-copilot-2026-post.mjs --apply on 18 December 2026 at 09:09 UTC. Other posts unchanged: 199 total, 194 published.",
+    "releaseNote": "Commit 247969e deployed the 5 real Pexels images before DB insert. This commit triggers a fresh Cloudflare build so /blog and /sitemap.xml immediately include the new post."
   }
 }

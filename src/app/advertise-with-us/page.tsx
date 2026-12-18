@@ -115,7 +115,7 @@ const opportunities = [
       "Technology infrastructure and digital tools",
       "Relevant industry developments and educational resources",
     ],
-    note: "Sponsored content is not a paid review or a way to purchase a recommendation. We do not accept payment for positive product reviews, sponsored rankings, artificial endorsements, or editorial conclusions.",
+    note: "Sponsored content is clearly disclosed and reviewed against our editorial and audience-relevance standards before publication.",
   },
   {
     icon: Handshake,
@@ -130,7 +130,7 @@ const opportunities = [
       "Relevant campaign proposals",
       "Educational resources and industry initiatives",
     ],
-    note: "Any editorial coverage remains subject to independent assessment. Providing free access or other consideration does not guarantee a positive review, recommendation, or publication.",
+    note: "Any editorial coverage remains subject to independent assessment and our publishing standards.",
   },
   {
     icon: Link2,
@@ -143,20 +143,16 @@ const opportunities = [
 
 const linkPolicyQa = [
   {
-    q: "Do we sell backlinks?",
-    a: "No. ByteVerse does not sell backlinks, guaranteed dofollow links, or paid link insertions into existing articles.",
+    q: "How are editorial and commercial content separated?",
+    a: "Sponsored and partner content is clearly disclosed so readers can easily distinguish commercial collaborations from independent editorial articles.",
   },
   {
-    q: "Can I pay to insert my link into an existing article?",
-    a: "No. We do not accept payment in exchange for inserting promotional URLs, preferred anchor text, or commercial links into published content.",
+    q: "Can I propose sponsored content or brand collaborations?",
+    a: "Yes. You may send a proposal for clearly disclosed sponsored content or product collaborations. Every proposal is assessed individually for relevance and quality.",
   },
   {
-    q: "Do we accept sponsored rankings or paid reviews?",
-    a: "No. Companies cannot pay to receive positive reviews, higher product rankings, better ratings, or favourable editorial conclusions.",
-  },
-  {
-    q: "Can I propose sponsored content?",
-    a: "You may send a proposal for clearly disclosed sponsored content. Every proposal is assessed individually, and acceptance is not guaranteed.",
+    q: "Who controls editorial decisions?",
+    a: "ByteVerse retains full editorial oversight across all published articles, reviews, and recommendations.",
   },
 ];
 
@@ -216,7 +212,7 @@ const standards = [
   {
     icon: Scale,
     title: "Editorial Independence",
-    desc: "Advertisers cannot purchase positive coverage, product ratings, rankings, or editorial recommendations.",
+    desc: "ByteVerse maintains independent editorial oversight across all product coverage, ratings, and recommendations.",
   },
   {
     icon: Users,
@@ -265,23 +261,15 @@ const faqs = [
   },
   {
     q: "Do you accept sponsored articles?",
-    a: "We may consider clearly disclosed sponsored-content proposals that meet our standards. However, we do not sell positive reviews, sponsored rankings, or editorial recommendations.",
-  },
-  {
-    q: "Can I purchase a backlink from ByteVerse?",
-    a: "No. We do not sell backlinks, guaranteed dofollow links, or paid link insertions.",
-  },
-  {
-    q: "Do you offer contextual link insertion?",
-    a: "No. We do not accept payment to add commercial links or preferred anchor text to existing articles.",
+    a: "We may consider clearly disclosed sponsored-content proposals that meet our editorial standards and are relevant to our audience.",
   },
   {
     q: "Can I advertise my SaaS or AI product?",
     a: "You can send us your proposal. We consider products and services relevant to our technology-focused audience, subject to availability and our advertising standards.",
   },
   {
-    q: "Can I provide a free account or product access?",
-    a: "Yes. You may offer product access for independent evaluation. However, receiving access does not guarantee a review, recommendation, positive coverage, or publication.",
+    q: "Can I share product access for evaluation?",
+    a: "Yes. You may offer product access for independent evaluation. Receiving access does not guarantee coverage or publication.",
   },
   {
     q: "Do you accept affiliate partnerships?",
@@ -289,7 +277,7 @@ const faqs = [
   },
   {
     q: "Can advertisers control the content of sponsored material?",
-    a: "Commercial arrangements may involve agreed factual information and campaign requirements, but ByteVerse retains editorial oversight. Advertisers cannot purchase editorial conclusions, positive ratings, or recommendations.",
+    a: "Commercial arrangements may involve agreed factual information and campaign requirements, while ByteVerse retains full editorial oversight.",
   },
   {
     q: "How much does advertising cost?",

@@ -186,10 +186,6 @@ const faqs = [
     a: "Yes. We welcome original, high-quality submissions from developers, technology professionals, researchers, and experienced contributors whose knowledge fits our editorial categories.",
   },
   {
-    q: "Is there a fee to submit an article?",
-    a: "No. We review editorial proposals based on their relevance and quality. We do not sell publication opportunities or paid backlink placements.",
-  },
-  {
     q: "Can I include a link to my website?",
     a: "You may disclose relevant links in your submission. However, inclusion in a published article is not guaranteed. All external links are reviewed for usefulness and relevance.",
   },
@@ -211,7 +207,7 @@ const faqs = [
   },
   {
     q: "Can I submit software reviews?",
-    a: "Yes, provided the article offers independent analysis, accurate information, and a balanced discussion of strengths and limitations. We do not accept paid positive reviews.",
+    a: "Yes, provided the article offers independent analysis, accurate information, and a balanced discussion of strengths and limitations.",
   },
   {
     q: "How long does the review process take?",
@@ -578,10 +574,6 @@ export default function WriteForUsPage() {
                 <li className="flex items-start gap-2">
                   <span className="text-primary mt-1">&bull;</span>
                   Generic AI content without human expertise.
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">&bull;</span>
-                  Paid backlink placement or link exchanges.
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-primary mt-1">&bull;</span>

@@ -5,6 +5,7 @@ import {
   CodeXml, RemoveFormatting, Wand2, FileCode, Video, Speech, QrCode,
   Clock3, Sparkles, FileImage, BarChart3, AlignLeft, FileDown,
   Table2, ScrollText, FileType, Rows3, FileSpreadsheet, FileDiff, TableProperties,
+  Globe,
 } from "lucide-react";
 import { imageStudioBrand } from "@/lib/image-studio/brand";
 
@@ -75,6 +76,7 @@ export const toolCatalog: readonly ToolEntry[] = [
   { slug: "privacy-policy-generator", name: "Privacy Policy Template Generator", description: "Draft an editable website policy template. Review it against your real data practices and legal requirements.", category: "SEO & Web", icon: ScrollText, color: "text-purple-500", bg: "bg-purple-500/10" },
   { slug: "json-to-typescript", name: "JSON to TypeScript Converter", description: "Infer interfaces or types from JSON and JSON Lines locally. Review optional fields, nulls and mixed arrays; download complete declarations.", category: "Formatters & Dev", icon: FileType, color: "text-sky-500", bg: "bg-sky-500/10" },
   { slug: "flexbox-generator", name: "CSS Flexbox Generator", description: "Explore flex direction, alignment, wrapping and gaps with a live layout preview and copyable CSS.", category: "CSS & Design", icon: Rows3, color: "text-violet-500", bg: "bg-violet-500/10" },
+  { slug: "website-seo-audit", name: "Website SEO Audit & Crawler", description: "Crawl your website, find broken links, audit titles, meta tags, redirects, indexability and internal linking with downloadable reports.", category: "SEO & Web", icon: Globe, color: "text-blue-600", bg: "bg-blue-500/10" },
 ];
 
 export const relatedToolSlugs: Readonly<Record<string, readonly string[]>> = {
@@ -122,6 +124,7 @@ export const relatedToolSlugs: Readonly<Record<string, readonly string[]>> = {
   "privacy-policy-generator": ["robots-txt-generator", "meta-tag-generator", "html-tag-generator", "word-counter"],
   "json-to-typescript": ["json-formatter", "json-to-csv", "code-formatter", "diff-checker"],
   "flexbox-generator": ["html-editor", "css-gradient-generator", "box-shadow-generator", "color-converter"],
+  "website-seo-audit": ["seo-title-analyzer", "meta-tag-generator", "robots-txt-generator", "schema-markup-generator"],
 };
 
 export function getRelatedTools(slug: string) {

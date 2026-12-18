@@ -380,8 +380,8 @@ function detectIssues(page: PageData): PageIssue[] {
   if (!page.title || page.title.trim() === "") {
     issues.push(issue("missing-title", "critical", "title", "Missing page title", "This page has no title element.", "Add a unique, descriptive title element to the page's <head>."));
   } else {
-    if (page.titleLength < 10) {
-      issues.push(issue("short-title", "warning", "title", "Very short title", `Title is only ${page.titleLength} characters.`, "Write a more descriptive title that clearly describes the page content.", page.title));
+    if (page.titleLength < 30) {
+      issues.push(issue("short-title", "warning", "title", "Very short title", `Title is only ${page.titleLength} characters. Titles under 30 characters may not describe the page well enough.`, "Write a descriptive title between 30–60 characters that clearly conveys the page topic.", page.title));
     }
     if (page.titleLength > 70) {
       issues.push(issue("long-title", "warning", "title", "Long title", `Title is ${page.titleLength} characters. Search engines may truncate it.`, "Consider shortening the title to keep the main topic visible in search results.", page.title));
@@ -421,6 +421,20 @@ function detectIssues(page: PageData): PageIssue[] {
   // Canonical checks
   if (!page.canonical) {
     issues.push(issue("missing-canonical", "warning", "canonical", "Missing canonical URL", "No canonical link element was found.", "Add a rel=\"canonical\" link to prevent duplicate-content issues."));
+  } else {
+    try {
+      const canonicalUrl = new URL(page.canonical);
+      const pageUrlObj = new URL(page.finalUrl);
+      if (pageUrlObj.protocol === "https:" && canonicalUrl.protocol === "http:") {
+        issues.push(issue("http-canonical", "high", "canonical", "Canonical URL uses HTTP", "The canonical URL points to an HTTP version while the page is served over HTTPS.", "Update the canonical URL to use HTTPS to avoid mixed signals for search engines."));
+      }
+    } catch { /* ignore parse errors */ }
+  }
+
+  // Internal nofollow links
+  const nofollowInternal = page.internalLinks.filter((l) => l.rel && l.rel.toLowerCase().includes("nofollow"));
+  if (nofollowInternal.length > 0) {
+    issues.push(issue("nofollow-internal", "warning", "links", "Internal links with nofollow", `${nofollowInternal.length} internal link(s) have rel="nofollow", which prevents passing link equity within your site.`, "Remove nofollow from internal links unless you have a specific reason to restrict crawling."));
   }
 
   // Indexability warnings

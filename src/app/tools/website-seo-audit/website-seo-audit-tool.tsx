@@ -237,6 +237,32 @@ export function WebsiteSeoAuditTool() {
     return counts;
   }, [allIssues]);
 
+  const seoScore = useMemo(() => {
+    const okPages = pages.filter((p) => p.statusCode === 200);
+    if (okPages.length === 0) return null;
+    let total = 0;
+    let passed = 0;
+    for (const p of okPages) {
+      total++; if (p.title && p.title.trim()) passed++;
+      total++; if (p.metaDescription && p.metaDescription.trim()) passed++;
+      total++; if (p.h1.length > 0) passed++;
+      total++; if (p.canonical) passed++;
+      total++; if (p.indexable) passed++;
+      total++; if (p.ogTitle) passed++;
+      total++; if (p.viewport) passed++;
+      total++; if (p.language) passed++;
+      total++; if (p.images.length === 0 || p.images.every((i) => i.hasAlt)) passed++;
+      try { total++; if (new URL(p.finalUrl).protocol === "https:") passed++; } catch { total++; }
+    }
+    const brokenPenalty = Math.min((brokenLinks.internal.length + brokenLinks.external.length) * 2, 15);
+    const raw = total > 0 ? Math.round((passed / total) * 100) - brokenPenalty : 0;
+    const score = Math.max(0, Math.min(100, raw));
+    const grade = score >= 90 ? "A" : score >= 80 ? "B" : score >= 70 ? "C" : score >= 60 ? "D" : "F";
+    const color = score >= 90 ? "text-emerald-500" : score >= 70 ? "text-amber-500" : "text-red-500";
+    const ring = score >= 90 ? "stroke-emerald-500" : score >= 70 ? "stroke-amber-500" : "stroke-red-500";
+    return { score, grade, color, ring };
+  }, [pages, brokenLinks]);
+
   /* ----- Copy helper ----- */
   const copyText = useCallback((text: string, id: string) => {
     navigator.clipboard.writeText(text).then(() => {
@@ -358,6 +384,35 @@ export function WebsiteSeoAuditTool() {
         )}
       </div>
 
+      {/* Idle — Getting Started */}
+      {state === "idle" && pages.length === 0 && (
+        <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+          <h3 className="mb-4 font-semibold">How it works</h3>
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div className="flex gap-3">
+              <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary font-bold text-sm">1</div>
+              <div><p className="text-sm font-medium">Enter your URL</p><p className="text-xs text-muted-foreground mt-0.5">Paste any website address above</p></div>
+            </div>
+            <div className="flex gap-3">
+              <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary font-bold text-sm">2</div>
+              <div><p className="text-sm font-medium">We crawl &amp; analyse</p><p className="text-xs text-muted-foreground mt-0.5">Pages, links, metadata, issues</p></div>
+            </div>
+            <div className="flex gap-3">
+              <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary font-bold text-sm">3</div>
+              <div><p className="text-sm font-medium">Get your report</p><p className="text-xs text-muted-foreground mt-0.5">Score, issues and export options</p></div>
+            </div>
+          </div>
+          <div className="mt-5 rounded-xl bg-muted/40 p-4">
+            <p className="text-xs font-semibold text-muted-foreground mb-2">What we check</p>
+            <div className="flex flex-wrap gap-2">
+              {["Title tags", "Meta descriptions", "H1 headings", "Canonical URLs", "Open Graph", "Broken links", "Redirects", "Indexability", "Structured data", "Image alt text", "HTTPS", "Response time"].map((item) => (
+                <span key={item} className="inline-flex items-center rounded-md bg-background border border-border px-2 py-1 text-xs">{item}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Crawl Progress */}
       {state === "crawling" && (
         <div className="rounded-2xl border border-primary/30 bg-primary/5 p-5 sm:p-6">
@@ -391,6 +446,39 @@ export function WebsiteSeoAuditTool() {
       {/* Results */}
       {(state === "complete" || pages.length > 0) && (
         <>
+          {/* SEO Score Hero */}
+          {seoScore && state === "complete" && (
+            <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+              <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-6">
+                <div className="relative flex size-28 shrink-0 items-center justify-center">
+                  <svg viewBox="0 0 100 100" className="absolute inset-0 -rotate-90">
+                    <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" strokeWidth="8" className="text-muted/30" />
+                    <circle cx="50" cy="50" r="42" fill="none" strokeWidth="8" strokeLinecap="round" strokeDasharray={`${seoScore.score * 2.639} 263.9`} className={seoScore.ring} />
+                  </svg>
+                  <div className="text-center">
+                    <span className={`text-3xl font-bold ${seoScore.color}`}>{seoScore.score}</span>
+                    <span className="block text-[10px] font-semibold text-muted-foreground">/ 100</span>
+                  </div>
+                </div>
+                <div className="text-center sm:text-left">
+                  <h3 className="text-lg font-bold">SEO Health Score: <span className={seoScore.color}>{seoScore.grade}</span></h3>
+                  <p className="mt-1 text-sm text-muted-foreground max-w-md">
+                    {seoScore.score >= 90 ? "Excellent! Your site follows most SEO best practices." :
+                     seoScore.score >= 70 ? "Good foundation with room for improvement. Review the issues below." :
+                     seoScore.score >= 50 ? "Several important SEO issues need attention." :
+                     "Critical SEO issues found. Address them to improve search visibility."}
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-3 text-xs font-medium">
+                    {issueCounts.critical > 0 && <span className="text-red-600 dark:text-red-400">{issueCounts.critical} critical</span>}
+                    {issueCounts.high > 0 && <span className="text-orange-600 dark:text-orange-400">{issueCounts.high} high</span>}
+                    {issueCounts.warning > 0 && <span className="text-amber-600 dark:text-amber-400">{issueCounts.warning} warnings</span>}
+                    {issueCounts.info > 0 && <span className="text-blue-600 dark:text-blue-400">{issueCounts.info} info</span>}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Tab Bar */}
           <div className="flex flex-wrap gap-1 rounded-xl border border-border bg-muted/40 p-1">
             {([
@@ -399,17 +487,26 @@ export function WebsiteSeoAuditTool() {
               ["issues", "Issues", AlertTriangle],
               ["links", "Links", Link2],
               ["export", "Export", Download],
-            ] as [Tab, string, typeof BarChart3][]).map(([t, label, Icon]) => (
-              <button key={t} onClick={() => setTab(t)}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                  tab === t ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
-                }`}>
-                <Icon size={15} /> {label}
-                {t === "issues" && allIssues.length > 0 && (
-                  <span className="ml-1 rounded-full bg-red-100 dark:bg-red-900/40 px-1.5 py-0.5 text-[10px] font-bold text-red-700 dark:text-red-300">{allIssues.length}</span>
-                )}
-              </button>
-            ))}
+            ] as [Tab, string, typeof BarChart3][]).map(([t, label, Icon]) => {
+              const badge = t === "issues" ? allIssues.length :
+                t === "pages" ? pages.length :
+                t === "links" ? brokenLinks.internal.length + brokenLinks.external.length :
+                0;
+              const badgeColor = t === "issues" ? "bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300" :
+                t === "links" && badge > 0 ? "bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300" :
+                "bg-muted text-muted-foreground";
+              return (
+                <button key={t} onClick={() => setTab(t)}
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                    tab === t ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+                  }`}>
+                  <Icon size={15} /> {label}
+                  {badge > 0 && (
+                    <span className={`ml-1 rounded-full px-1.5 py-0.5 text-[10px] font-bold ${badgeColor}`}>{badge}</span>
+                  )}
+                </button>
+              );
+            })}
           </div>
 
           {/* Tab Content */}

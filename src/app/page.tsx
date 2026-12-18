@@ -171,7 +171,11 @@ export default async function HomePage() {
           <li key={tool.slug}>
             <Link href={tool.href} prefetch={false} className={styles.toolCard} data-home-tool={tool.slug} data-home-event="tool_click" data-home-label={tool.slug}>
               <span className={styles.toolTop}>
-                <span className={`${styles.toolIcon} ${tool.bg} ${tool.color}`}><tool.icon size={22} aria-hidden="true" /></span>
+                {tool.image ? (
+                  <span className={styles.toolImage}><Image src={tool.image} alt="" width={46} height={46} aria-hidden="true" /></span>
+                ) : (
+                  <span className={`${styles.toolIcon} ${tool.bg} ${tool.color}`}><tool.icon size={22} aria-hidden="true" /></span>
+                )}
                 <span className={styles.toolCategory}>{tool.category}</span>
               </span>
               <h3 className={styles.toolName}>{tool.name}</h3>

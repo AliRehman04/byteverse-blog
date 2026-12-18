@@ -169,6 +169,8 @@
 .toolCard { display: flex; flex-direction: column; width: 100%; padding: 20px; }
 .toolTop { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .toolIcon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 13px; flex-shrink: 0; }
+.toolImage { display: block; width: 46px; height: 46px; border-radius: 13px; flex-shrink: 0; overflow: hidden; }
+.toolImage img { width: 100%; height: 100%; object-fit: cover; }
 .toolCategory { font-size: .72rem; font-weight: 600; color: var(--home-muted); text-align: end; }
 .toolName { margin-block: 16px 6px; font-size: 1.02rem; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
 .toolDetail { font-size: .875rem; line-height: 1.6; color: var(--home-muted); }

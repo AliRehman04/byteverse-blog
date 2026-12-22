@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-22",
+  "posts": [
+    {
+      "id": 270,
+      "slug": "fix-malformed-csv-files",
+      "cover": "https://www.byteverse.fyi/blog/fix-malformed-csv-files/photo-cover.jpg",
+      "inline": "https://www.byteverse.fyi/blog/fix-malformed-csv-files/csv-data-analysis.webp",
+      "credits": "Cover: Pexels 37828832 by Alfredo Lau-Tam; Inline: Pexels 5831255 by AlphaTradeZone"
+    },
+    {
+      "id": 272,
+      "slug": "npm-eresolve-unable-to-resolve-dependency-tree",
+      "cover": "https://www.byteverse.fyi/blog/npm-eresolve-unable-to-resolve-dependency-tree/photo-cover.jpg",
+      "inline": "https://www.byteverse.fyi/blog/npm-eresolve-unable-to-resolve-dependency-tree/npm-debugging-code.webp",
+      "credits": "Cover: Pexels 6424585 by Nemuel Sereti; Inline: Pexels 16018144 by Alberlan Barros"
+    }
+  ],
+  "note": "Triggers a fresh Cloudflare build after updating cover_image and inline images in Neon DB so /blog and both article pages serve the updated images immediately."
+}

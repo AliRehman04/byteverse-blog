@@ -50,6 +50,7 @@ const faqs = [
 ];
 
 const guides = [
+  { href: "/blog/fix-malformed-csv-files", title: "Fix malformed CSV files: quotes, columns & parsing errors", text: "Diagnose broken quotes, ragged rows and extra fields before you repair anything." },
   { href: "/blog/excel-csv-leading-zeros-2026", title: "Keep leading zeros in Excel CSV files", text: "Why Excel strips zeros from IDs and ZIP codes, and four ways to stop it." },
   { href: "/blog/csv-opens-in-one-column-excel", title: "CSV opens in one column in Excel", text: "List separators, regional settings and the fastest reliable fixes." },
   { href: "/blog/excel-csv-special-characters-utf8", title: "Fix special characters in Excel CSV", text: "UTF-8, BOMs and what to do when café turns into cafÃ©." },
@@ -143,7 +144,7 @@ export default function CsvRepairPage() {
             <article className={styles.card}>
               <ListChecks size={20} aria-hidden="true" />
               <h3>Structure &amp; parsing</h3>
-              <p>Missing or duplicate headers, header whitespace, unclosed or malformed quotes, ragged rows with too few or too many columns, blank rows, and a delimiter that can’t split rows consistently — the usual cause when a <Link href="/blog/csv-opens-in-one-column-excel" prefetch={false}>CSV opens in one column</Link>.</p>
+              <p>Missing or duplicate headers, header whitespace, <Link href="/blog/fix-malformed-csv-files" prefetch={false}>unclosed or malformed quotes, ragged rows with too few or too many columns</Link>, blank rows, and a delimiter that can’t split rows consistently — the usual cause when a <Link href="/blog/csv-opens-in-one-column-excel" prefetch={false}>CSV opens in one column</Link>.</p>
             </article>
             <article className={styles.card}>
               <Globe size={20} aria-hidden="true" />

@@ -43,7 +43,8 @@
 .card h3 { margin-top: 14px; font-size: .98rem; font-weight: 650; letter-spacing: -.01em; }
 
 .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5vw, 64px); margin-top: 76px; }
-.guide h2 { margin-top: 14px; font-size: 1.35rem; font-weight: 700; letter-spacing: -.025em; line-height: 1.25; }
+.split.compare { margin-top: 28px; }
+.guide :where(h2, h3) { margin-top: 14px; font-size: 1.35rem; font-weight: 700; letter-spacing: -.025em; line-height: 1.25; }
 
 .limits { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 24px 48px; margin-top: 64px; padding: clamp(22px, 3vw, 36px); border: 1px solid var(--border); border-radius: 18px; background: var(--muted); }
 .limits ul { display: flex; flex-direction: column; gap: 14px; }

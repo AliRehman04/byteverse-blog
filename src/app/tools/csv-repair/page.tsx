@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Binary, Columns3, FileSpreadsheet, Hash, LockKeyhole, ScanSearch, ShieldAlert, Wrench } from "lucide-react";
+import {
+  ArrowUpRight, BarChart3, Binary, Code2, Columns3, Database, FileSpreadsheet, Fingerprint, FlaskConical,
+  Globe, Hash, ListChecks, LockKeyhole, Receipt, ScanSearch, ShieldAlert, ShieldCheck, ShoppingCart, Wrench,
+} from "lucide-react";
 import CsvStudio from "@/components/csv-studio/csv-studio";
 import { generateToolMetadata, ToolJsonLd } from "@/lib/tool-seo";
 import styles from "./csv-repair-page.module.css";
@@ -10,16 +13,21 @@ const toolConfig = {
   title: "CSV Repair Tool — Preserve IDs & Export Excel | ByteVerse",
   description: "Fix broken CSV files free: detect delimiters and encodings, keep leading zeros and long IDs, preview every repair and export Excel-ready XLSX. No uploads.",
   slug: "csv-repair",
-  keywords: ["csv repair tool", "fix csv file online", "keep leading zeros in csv", "csv to xlsx", "csv opens in one column", "csv scientific notation", "csv encoding fix", "csv formula injection"],
+  keywords: [
+    "csv repair tool", "fix csv file online", "csv validator online", "csv file fixer online", "repair malformed csv",
+    "csv delimiter fixer", "csv encoding fixer", "clean csv data online", "keep leading zeros in csv", "csv to xlsx",
+    "csv opens in one column", "csv scientific notation", "csv encoding fix", "csv formula injection",
+  ],
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web Browser",
-  audience: "Analysts, store operators and anyone moving CSV exports into Excel",
+  audience: "Analysts, developers, database administrators, accountants and store or CRM operators moving CSV exports into Excel",
   featureList: [
     "Encoding detection for UTF-8, UTF-16, Windows-1252 and ISO-8859-1 with a side-by-side Encoding Lab",
     "Delimiter, quote, header and line-ending detection with plain-language reasons",
     "Validation for broken quotes, ragged rows, duplicates, blank headers, hidden characters and formula-like cells",
+    "Per-column data profiling with unique, empty and type-mismatch counts before you commit to a fix",
     "Identifier protection for ZIP codes, phone numbers, SKUs and long account IDs",
-    "Previewed, undoable repairs with a change log and reusable local recipes",
+    "Previewed, undoable repairs with a command palette, keyboard shortcuts, a detailed change log and reusable local recipes",
     "Excel XLSX export with text cells, frozen header, filters and a validation summary; CSV, TSV and JSON export",
   ],
 };
@@ -33,6 +41,12 @@ const faqs = [
   { question: "Why should I export XLSX instead of CSV?", answer: "An XLSX file stores each cell’s type. Text columns stay text, so leading zeros, long IDs and date-like codes open exactly as shown. A CSV has no types, so Excel guesses again every time it opens the file. The XLSX export also adds a frozen header, filters, and optional sheets for the validation summary and applied changes." },
   { question: "What is formula injection in a spreadsheet?", answer: "Cells that begin with =, +, - or @ can be run as formulas when a CSV is opened in a spreadsheet, and a crafted formula can leak data or trigger warnings users click through. CSV Studio flags formula-like cells. The XLSX export writes every cell as a value, never a formula. The spreadsheet-safe CSV option adds an apostrophe, which helps but is not a universal guarantee." },
   { question: "Why is a 16-digit ID showing up as 5.43E+15?", answer: "Excel keeps numbers to 15 significant digits and shows large ones in scientific notation, so digits after the 15th become zeros. If your file already contains 5.43E+15, the original digits are gone and only the source system can supply them. For intact IDs, keep the column as text and export XLSX." },
+  { question: "What is the difference between a CSV validator and a CSV repair tool?", answer: "A validator only reports what is wrong. CSV Studio does both: it diagnoses the same problems a validator would, such as ragged rows, duplicate headers or an invalid delimiter, then lets you preview and apply a repair for the ones that are safe to automate and re-checks the file afterward. You get a single workflow instead of validating in one tool and fixing the file in another." },
+  { question: "Can I remove blank rows and duplicate rows from a CSV?", answer: "Yes. CSV Studio flags blank rows and duplicate rows separately, shows how many of each were found, and previews exactly which rows would be removed before you apply it. Duplicate headers are flagged too, with a one-click way to rename them so every column key stays unique." },
+  { question: "Does this tool fix broken or unescaped quotes automatically?", answer: "It finds and locates unclosed quotes, malformed quote pairs and stray quote characters, with the affected row shown so you can see exactly what broke. Quote damage is often ambiguous about where a field actually ends, so CSV Studio surfaces it for your review rather than guessing and silently reshaping rows." },
+  { question: "Can I search or filter the data I’ve loaded into the tool?", answer: "You can search and filter the issues list by column, severity and keyword, and use find-and-replace to locate or change values anywhere in the sheet. A live filter across the full data grid itself isn’t available yet; for that workflow, export the cleaned file and filter it in Excel or Sheets." },
+  { question: "Is there a free online CSV validator that also fixes the file?", answer: "Yes — that is what CSV Studio is built for. Many validators only produce an error report and leave the fixing to you in another app. This tool checks the same structural, encoding and formatting problems and then applies the repairs you approve, in the same browser tab, without a round trip through a separate converter." },
+  { question: "Are my saved repair recipes stored on a server?", answer: "No. A recipe is a small set of column rules — type, rename pattern, date format, which cleanups to run — saved in your browser’s local storage. It never contains your file’s cell values, and nothing is uploaded when you save, load or delete one." },
 ];
 
 const guides = [
@@ -72,7 +86,7 @@ export default function CsvRepairPage() {
         <header className={styles.identity}>
           <div className={styles.identityCopy}>
             <h1>Free CSV Repair Tool &amp; Excel Export</h1>
-            <p>Fix CSV formatting issues, preserve leading zeros and IDs, preview repairs, and export Excel-ready XLSX files.</p>
+            <p>Diagnose CSV formatting, encoding and data problems, preserve leading zeros and IDs, preview every repair, validate the result, and export Excel-ready XLSX files.</p>
           </div>
           <div className={styles.identityMeta}>
             <a className={styles.privacyChip} href="#csv-studio-privacy"><LockKeyhole size={14} aria-hidden="true" /> Processed in your browser</a>
@@ -121,6 +135,34 @@ export default function CsvRepairPage() {
           </ol>
         </section>
 
+        <section className={styles.section} aria-labelledby="csv-repair-checks-title">
+          <p className={styles.eyebrow}>WHAT THE SCAN CHECKS</p>
+          <h2 id="csv-repair-checks-title">A CSV validator and repair tool in one scan.</h2>
+          <p className={styles.lead}>Every file is checked against four groups of problems before you touch a single repair. Each finding names the issue, shows an affected example, and says whether it is safe to fix automatically or needs your decision first.</p>
+          <div className={styles.cards}>
+            <article className={styles.card}>
+              <ListChecks size={20} aria-hidden="true" />
+              <h3>Structure &amp; parsing</h3>
+              <p>Missing or duplicate headers, header whitespace, unclosed or malformed quotes, ragged rows with too few or too many columns, blank rows, and a delimiter that can’t split rows consistently — the usual cause when a <Link href="/blog/csv-opens-in-one-column-excel" prefetch={false}>CSV opens in one column</Link>.</p>
+            </article>
+            <article className={styles.card}>
+              <Globe size={20} aria-hidden="true" />
+              <h3>Encoding &amp; characters</h3>
+              <p>Byte-order marks, invalid UTF-8 sequences, replacement characters, mojibake and mixed line endings — the patterns behind <Link href="/blog/excel-csv-special-characters-utf8" prefetch={false}>broken special characters</Link> — plus stray whitespace and hidden control characters.</p>
+            </article>
+            <article className={styles.card}>
+              <Fingerprint size={20} aria-hidden="true" />
+              <h3>Identifiers &amp; types</h3>
+              <p><Link href="/blog/excel-csv-leading-zeros-2026" prefetch={false}>Leading zeros</Link>, long digit IDs headed for scientific notation, date-like text, numbers stored as text, and columns that mix types row to row — flagged by example before Excel gets a chance to re-guess them.</p>
+            </article>
+            <article className={styles.card}>
+              <ShieldCheck size={20} aria-hidden="true" />
+              <h3>Security &amp; data quality</h3>
+              <p>Formula-like cells that risk spreadsheet injection, duplicate records, suspiciously long values, and placeholder text such as “N/A” or “NULL” sitting inside an otherwise numeric column.</p>
+            </article>
+          </div>
+        </section>
+
         <div className={styles.split}>
           <section className={styles.guide} aria-labelledby="csv-repair-formula-title">
             <ShieldAlert size={22} aria-hidden="true" />
@@ -136,6 +178,24 @@ export default function CsvRepairPage() {
           </section>
         </div>
 
+        <section className={styles.section} aria-labelledby="csv-repair-formats-title">
+          <p className={styles.eyebrow}>CSV OR XLSX?</p>
+          <h2 id="csv-repair-formats-title">CSV has no cell types. XLSX does.</h2>
+          <p className={styles.lead}>A CSV file is text, so every program that opens it — including Excel — has to guess each value’s type from scratch. An XLSX workbook stores the type CSV Studio assigned, so it doesn’t get re-guessed the next time someone opens it.</p>
+          <div className={`${styles.split} ${styles.compare}`}>
+            <section className={styles.guide} aria-labelledby="csv-repair-choose-csv-title">
+              <FileSpreadsheet size={22} aria-hidden="true" />
+              <h3 id="csv-repair-choose-csv-title">Choose CSV when…</h3>
+              <p>You’re feeding the file into another system, API or database that expects plain delimited text. You want the smallest possible file size. You’ve set the spreadsheet-safe export option and only need formula-injection protection, not stored types.</p>
+            </section>
+            <section className={styles.guide} aria-labelledby="csv-repair-choose-xlsx-title">
+              <FileSpreadsheet size={22} aria-hidden="true" />
+              <h3 id="csv-repair-choose-xlsx-title">Choose XLSX when…</h3>
+              <p>Leading zeros, long IDs or date-like codes need to stay exactly as shown. You want a frozen header and filters ready the moment the file opens. You’d like the optional validation-summary or applied-changes sheet included alongside the data, or you’re handing the file to someone who opens it straight in Excel.</p>
+            </section>
+          </div>
+        </section>
+
         <section className={styles.limits} aria-labelledby="csv-repair-limits-title">
           <div>
             <p className={styles.eyebrow}>HONEST LIMITS</p>
@@ -147,6 +207,43 @@ export default function CsvRepairPage() {
             <li><strong>Guess your intent.</strong> Types, padding lengths, date formats and row removals are suggestions until you apply them, and every applied step can be undone.</li>
             <li><strong>Keep your work.</strong> Your data isn’t stored after you close the tab. Export the repaired file, and save a recipe (column rules only) if you repeat the same cleanup every week.</li>
           </ul>
+        </section>
+
+        <section className={styles.section} aria-labelledby="csv-repair-audience-title">
+          <p className={styles.eyebrow}>WHO USES CSV STUDIO</p>
+          <h2 id="csv-repair-audience-title">Anyone who has to trust a CSV before using it.</h2>
+          <div className={styles.cards}>
+            <article className={styles.card}>
+              <BarChart3 size={20} aria-hidden="true" />
+              <h3>Data analysts</h3>
+              <p>Check a warehouse export for ragged rows, mixed types or duplicate records before it reaches a dashboard or pipeline.</p>
+            </article>
+            <article className={styles.card}>
+              <Code2 size={20} aria-hidden="true" />
+              <h3>Developers</h3>
+              <p>Inspect encoding, delimiter and quoting on a third-party export or API response without writing a one-off parser to find out what’s wrong.</p>
+            </article>
+            <article className={styles.card}>
+              <Database size={20} aria-hidden="true" />
+              <h3>Database administrators</h3>
+              <p>Validate a bulk import file — header names, column counts, duplicate keys — before it reaches a <code>LOAD DATA</code> or <code>COPY</code> statement.</p>
+            </article>
+            <article className={styles.card}>
+              <ShoppingCart size={20} aria-hidden="true" />
+              <h3>E-commerce &amp; CRM operators</h3>
+              <p>Keep SKUs, phone numbers and ZIP codes intact in product, order or contact exports that are about to go back into a platform import.</p>
+            </article>
+            <article className={styles.card}>
+              <Receipt size={20} aria-hidden="true" />
+              <h3>Accountants &amp; bookkeepers</h3>
+              <p>Catch account numbers that Excel would turn into scientific notation, and amounts stored as text, before they reach a ledger.</p>
+            </article>
+            <article className={styles.card}>
+              <FlaskConical size={20} aria-hidden="true" />
+              <h3>Researchers &amp; freelancers</h3>
+              <p>Clean a messy export from a survey tool or client — blank rows, inconsistent headers, stray characters — without installing anything.</p>
+            </article>
+          </div>
         </section>
 
         <section className={styles.section} aria-labelledby="csv-repair-guides-title">

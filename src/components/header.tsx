@@ -105,7 +105,7 @@ export function Header({ localTool = false }: { localTool?: boolean }) {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between">
             {/* Logo: the square PNG renders as a 160px box, so clip the link to the header band to stop its transparent overflow from intercepting clicks on page content. */}
-            <Link href="/" prefetch={prefetch} className={`flex items-center gap-2 group shrink-0${localTool ? " h-12 w-[144px] overflow-hidden sm:w-[190px]" : " h-16 overflow-hidden"}`}>
+            <Link href="/" prefetch={prefetch} className={`flex items-center gap-2 group shrink-0${localTool ? " h-12 w-[144px] overflow-hidden sm:w-[190px]" : " h-16 w-[104px] sm:w-[160px] overflow-hidden"}`}>
               <Image
                 src="/logo.png"
                 alt="ByteVerse"
@@ -113,7 +113,7 @@ export function Header({ localTool = false }: { localTool?: boolean }) {
                 width={160}
                 height={40}
                 unoptimized={localTool}
-                className={`${localTool ? "h-auto w-full shrink-0" : "w-auto max-w-26 sm:max-w-none"} group-hover:scale-[1.02] transition-transform`}
+                className="h-auto w-full shrink-0 group-hover:scale-[1.02] transition-transform"
               />
             </Link>
 

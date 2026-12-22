@@ -482,7 +482,7 @@
     "limits": "Not executed inside n8n's execution engine, Cloud or the editor; parameter names and defaults are quoted from the documentation for n8n 2.46."
   },
   "publication": {
-    "status": "published-deploy-pending",
+    "status": "published-live-verified",
     "postId": 248,
     "publishedAt": "2026-11-07T10:08:59.028Z",
     "databaseWrites": 1,
@@ -490,6 +490,16 @@
     "otherPostsHash": "3d75e2f3af27462f10094433d5674a7b",
     "liveUrl": "https://www.byteverse.fyi/blog/n8n-loop-over-items-guide",
     "approvalRequired": false,
-    "approvedBy": "owner message 'han krdo' 2026-11-07"
+    "approvedBy": "owner message 'han krdo' 2026-11-07",
+    "pushed": true,
+    "releaseCommit": "fcb2fdbbabbabaf62c43500d2c8a18fae14b222c",
+    "deploymentStatus": "success",
+    "deploymentCompletedAt": "2026-11-07T10:11:20Z",
+    "liveVerifiedAt": "2026-11-07T10:11:57.179Z",
+    "liveChecks": {
+      "articleSuite": "13/13 (node scripts/test-n8n-loop-post.mjs --live)",
+      "discovery": "feed, sitemap, blog index and category page list the article"
+    },
+    "indexing": "Search Console Request Indexing not submitted; owner action."
   }
 }

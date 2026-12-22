@@ -1,0 +1,410 @@
+{
+ "checkedAt": "2026-11-11T09:44:48.353Z",
+ "terms": [
+  "schedule trigger",
+  "cron",
+  "timezone",
+  "error trigger",
+  "retry on fail",
+  "error workflow"
+ ],
+ "rows": [
+  {
+   "id": 4,
+   "title": "Python AI Agent Tutorial 2026: Build a LangGraph Agent",
+   "slug": "python-ai-agent-tutorial-2026-langgraph-rag-tools",
+   "published": true,
+   "headings": [
+    "Why Python AI agents are trending in 2026",
+    "The 2026 AI agent architecture",
+    "Step 1: Create the project structure",
+    "Step 2: Define the agent state",
+    "Step 3: Add retrieval augmented generation",
+    "Step 4: Build the graph",
+    "Step 5: Add safe tool calling",
+    "Step 6: Add memory without making it messy",
+    "Step 7: Evaluate the agent before launch",
+    "Step 8: Deploy the Python AI agent",
+    "Best practices for ranking a coding tutorial",
+    "Related ByteVerse guides",
+    "Common mistakes to avoid",
+    "FAQ: Is Python still the best language for AI agents,",
+    "FAQ: Do I need LangGraph to build an AI agent,",
+    "Final thoughts"
+   ],
+   "mentions": [
+    "in this conversation.\n- User memory: stable preferences such as tone, timezone, and default tools.\n- Knowledge memory: searchable documents, tickets, notes, and product data.\n\nDo not store everything forever. Add expiration, user controls"
+   ]
+  },
+  {
+   "id": 12,
+   "title": "Best AI Productivity Apps for Freelancers 2026",
+   "slug": "best-ai-productivity-apps-for-freelancers-2026",
+   "published": true,
+   "headings": [
+    "Quick Overview",
+    "Client Communication",
+    "1. ChatGPT  - Best All-Purpose Freelancer Tool",
+    "2. Grammarly  - Best for Professional Communication",
+    "3. Loom  - Best for Client Updates",
+    "Project Management and Planning",
+    "4. Notion AI  - Best for Freelance Project Management",
+    "5. Motion  - Best AI Calendar Manager",
+    "6. Calendly  - Best for Client Scheduling",
+    "Time Tracking and Finance",
+    "7. Toggl Track  - Best Time Tracker for Freelancers",
+    "8. FreshBooks  - Best AI Invoicing for Freelancers",
+    "Content and Marketing",
+    "9. Canva AI  - Best for Freelancer Marketing",
+    "10. Jasper AI  - Best for Content Freelancers",
+    "Automation and Notes",
+    "11. Zapier  - Best for Freelance Workflow Automation",
+    "12. Otter.ai  - Best for Client Call Notes",
+    "Building Your Freelance AI Stack",
+    "Common Freelancer Productivity Mistakes",
+    "Related ByteVerse guides",
+    "Frequently Asked Questions",
+    "What is the best free AI tool for freelancers?",
+    "How much should freelancers spend on tools?",
+    "Can AI replace freelancers?",
+    "What is the most important productivity tool for freelancers?",
+    "How do freelancers stay organized with multiple clients?",
+    "Keep Reading"
+   ],
+   "mentions": [
+    "\n- Add intake questions (project details before the call)\n- Automatic timezone conversion\n- Integration with Zoom/Google Meet\n\n**Price:** Free for one event type / Standard: $10/month\n\n## Time Tracking and Finance\n\n### 7. Toggl Track  - B"
+   ]
+  },
+  {
+   "id": 145,
+   "title": "10 Best Free Text to Speech Tools in 2026 (Tested)",
+   "slug": "best-free-text-to-speech-tools-2026",
+   "published": true,
+   "headings": [
+    "Quick Verdict",
+    "What Actually Matters in a TTS Tool",
+    "The 10 Best Free Text to Speech Tools in 2026",
+    "1. ByteVerse Text to Speech — Best Instant Browser Tool",
+    "2. ElevenLabs — Most Natural AI Voices",
+    "3. OpenAI TTS — Best Developer Value",
+    "4. Microsoft Edge Read Aloud — Best Truly Unlimited Free Option",
+    "5. Natural Reader — Best for Studying and Documents",
+    "6. Speechify — Best Mobile Listening Experience",
+    "7. Google Cloud TTS — Best Language Coverage",
+    "8. Amazon Polly — Best AWS Free Tier",
+    "9. Murf.ai — Best Studio Workflow",
+    "10. Play.ht — Best Voice Library Breadth",
+    "Which Tool for Which Job",
+    "Text to Speech vs AI Voice Generators",
+    "Getting Better Results from Any TTS Tool",
+    "FAQ",
+    "What is the best completely free text to speech tool?",
+    "Can I use free TTS voices for YouTube videos?",
+    "Is text to speech private?",
+    "How natural do free TTS voices sound in 2026?",
+    "What is the difference between TTS and AI voice generators?",
+    "Final Recommendation"
+   ],
+   "mentions": [
+    "e even great voices sound breathless.\n- **Spell out problem words.** Acronyms, brand names, and numbers often misread. Writing \"S-E-O\" or \"twenty twenty-six\" fixes pronunciation instantly.\n- **Break long texts into sections.** Shorter"
+   ]
+  },
+  {
+   "id": 162,
+   "title": "How to Rank in AI Search in 2026 (GEO Guide That Works)",
+   "slug": "how-to-rank-in-ai-search-2026",
+   "published": true,
+   "headings": [
+    "How AI Search Actually Picks Its Sources",
+    "Step 1: Win Classic SEO First — AI Search Sits on Top of It",
+    "Step 2: Write Answer Capsules — the 40-to-80-Word Trick",
+    "Step 3: Load Pages With Statistics, Quotes, and Named Sources",
+    "Step 4: Structure Pages So Machines Can Parse Them",
+    "Step 5: Open the Door to AI Crawlers (Most Sites Block the Wrong Ones)",
+    "Step 6: Build Entity and Brand Signals AI Engines Recognize",
+    "Step 7: Refresh Content on a Schedule — AI Search Has a Freshness Bias",
+    "How to Measure Whether AI Search Sends You Anything",
+    "The 30-Day GEO Plan",
+    "FAQ",
+    "What is generative engine optimization (GEO)?",
+    "Is GEO different from SEO, or is it the same thing?",
+    "Does blocking GPTBot hurt my Google rankings or AI Overviews visibility?",
+    "How long does it take to get cited by AI search engines?",
+    "Is traditional SEO dead now that AI answers questions directly?",
+    "Final Recommendation"
+   ],
+   "mentions": [
+    "alled **generative engine optimization (GEO)** — and unlike most new-acronym marketing, it is backed by actual research and measurable referral traffic. This guide walks through the seven steps that reliably get sites cited by AI Over"
+   ]
+  },
+  {
+   "id": 165,
+   "title": "Google Analytics 4 for Bloggers 2026: Beginner Guide",
+   "slug": "google-analytics-4-for-bloggers-2026",
+   "published": true,
+   "headings": [
+    "GA4 vs Search Console: You Need Both",
+    "Setting Up GA4 the Right Way (30 Minutes)",
+    "The Only 5 Reports a Blogger Needs",
+    "Track What Actually Matters: Key Events",
+    "Reading the Numbers Without Fooling Yourself",
+    "The 15-Minute Monthly Routine",
+    "Level Up: UTM Tags for Everything You Promote",
+    "FAQ",
+    "Is Google Analytics 4 free for bloggers?",
+    "Do I need Google Tag Manager too?",
+    "Why does GA4 show fewer clicks than Search Console?",
+    "What is a good engagement rate for a blog?",
+    "Are there simpler GA4 alternatives?",
+    "Bottom Line"
+   ],
+   "mentions": [
+    " create an account (your brand) and a property (your blog), pick your timezone and currency, and choose \"Web\" as the platform. You get a Measurement ID that looks like G-XXXXXXXXXX.\n\n**Step 2 — Install the tag.** WordPress users: Site Kit"
+   ]
+  },
+  {
+   "id": 176,
+   "title": "How to Build Your First AI Agent Without Coding (2026)",
+   "slug": "how-to-build-ai-agent-without-coding-2026",
+   "published": true,
+   "headings": [
+    "What an AI Agent Actually Is (and Isn't)",
+    "The No-Code Agent Stack in 2026",
+    "Worked Example: A Content Research Agent",
+    "What to Automate First (and What Never)",
+    "When You Outgrow No-Code",
+    "Five Agent Ideas You Can Ship This Month",
+    "FAQ",
+    "What is the difference between an AI agent and automation like Zapier workflows?",
+    "Can I really build an AI agent with zero coding?",
+    "How much does running an AI agent cost in 2026?",
+    "What should my first AI agent do?",
+    "Are no-code agents safe for business use?",
+    "Bottom Line"
+   ],
+   "mentions": [
+    "\n**Step 2 — Wire the trigger and tools.** In your platform of choice: schedule trigger (Mondays 7:00), Google Sheets connection (read next unprocessed row, mark done), web search tool, email send. In Zapier Agents this is checkbox work; in Make/n"
+   ]
+  },
+  {
+   "id": 181,
+   "title": "How to Become a Data Analyst in 2026 (No Degree Needed)",
+   "slug": "how-to-become-data-analyst-2026",
+   "published": true,
+   "headings": [
+    "What a Data Analyst Actually Does (and What AI Changed)",
+    "The Skill Stack, in Learning Order",
+    "The 6-Month Roadmap (10–15 Hours/Week)",
+    "The Portfolio: 3 Projects That Get Interviews",
+    "The Job Hunt, Honestly",
+    "FAQ",
+    "Can I really become a data analyst without a degree in 2026?",
+    "How long does it take to become job-ready?",
+    "Will AI replace data analysts?",
+    "Do I need math to be a data analyst?",
+    "What salary can an entry-level data analyst expect in 2026?",
+    "Bottom Line"
+   ],
+   "mentions": [
+    "s*, notice the data is silently wrong (the deleted test accounts, the timezone bug, the renamed campaign), supply business context, or stand in a room defending a recommendation. The result is a role shift, not a role death: **AI compress"
+   ]
+  },
+  {
+   "id": 220,
+   "title": "What Is MCP (Model Context Protocol)? 2026 Beginner Guide",
+   "slug": "what-is-mcp-model-context-protocol-2026",
+   "published": true,
+   "headings": [
+    "What Is MCP in Plain English?",
+    "The Architecture (Three Words You Need)",
+    "The Three Primitives (What a Server Can Offer)",
+    "How to Use MCP in Claude, ChatGPT, VS Code, and Cursor",
+    "Should You *Build* an MCP Server?",
+    "Security: Read This Before Connecting Anything",
+    "Honest Limits",
+    "FAQ",
+    "What is an MCP server?",
+    "What does MCP stand for in AI?",
+    "How do I use MCP in Cursor, VS Code, or Claude Code?",
+    "Is MCP free and open source?",
+    "Do I need to know how to code to use MCP?",
+    "Bottom Line"
+   ],
+   "mentions": [
+    "models to external context and tools. It is unrelated to other \"MCP\" acronyms in medicine or certifications; in AI it always means this protocol.\n\n### How do I use MCP in Cursor, VS Code, or Claude Code?\n\nEach app has an MCP settings "
+   ]
+  },
+  {
+   "id": 222,
+   "title": "How to Use n8n in 2026: Complete Beginner Guide",
+   "slug": "how-to-use-n8n-2026-complete-guide",
+   "published": true,
+   "headings": [
+    "What Is n8n, in One Paragraph?\r",
+    "Cloud or Local? Choose Your Starting Point\r",
+    "The Five Concepts That Make n8n Click\r",
+    "Build Your First Workflow, Step by Step\r",
+    "Step 1: Create the workflow and add a trigger\r",
+    "Step 2: Fetch data with a node and a credential\r",
+    "Step 3: Add a decision with the If node\r",
+    "Step 4: Deliver the result\r",
+    "Step 5: Test the whole thing, then publish\r",
+    "Your Second Workflow: Make It Actually Useful\r",
+    "Templates: The Fastest Start and the Easiest Trap\r",
+    "Adding AI: Your First n8n Agent, With a Safety Gate\r",
+    "Five Beginner Mistakes That Cost the Most\r",
+    "FAQ\r",
+    "Is n8n free to use?\r",
+    "Can I run n8n locally on my own computer?\r",
+    "Do I need to know how to code?\r",
+    "Is n8n better than Zapier?\r",
+    "How do I use AI agents in n8n?\r",
+    "Where do I find example workflows?\r",
+    "Bottom Line\r",
+    "Sources and Image Credits\r"
+   ],
+   "mentions": [
+    " **Create Workflow**. Then select **Add first step** and search for **Schedule Trigger**. Set it to run weekly — for example Monday at 9:00. That is the entire \"when.\"\r\n\r\n### Step 2: Fetch data with a node and a credential\r\n\r\nAdd a **NASA** node ",
+    "from the Schedule Trigger's connector and pick the \"Get a DONKI solar flare\" operation. In the credential dropdown, choose **Create new credential**, then generate a free API key from N"
+   ]
+  },
+  {
+   "id": 231,
+   "title": "n8n Webhook Not Working? Fix 404 and Production URL Errors",
+   "slug": "n8n-webhook-not-working-2026",
+   "published": true,
+   "headings": [
+    "Start with the response, not another restart",
+    "1. Separate the test URL from the production URL",
+    "2. Check the published version, not only the saved draft",
+    "3. Match the path and HTTP method exactly",
+    "Send one small, safe diagnostic request",
+    "4. Distinguish an n8n 404 from a routing or access failure",
+    "5. Check execution history and response mode",
+    "6. Check self-hosted public URLs and reverse proxies",
+    "7. Handle timeouts without creating duplicate work",
+    "Keep a short verification record",
+    "Frequently Asked Questions",
+    "Why does my n8n webhook work in test but not in production?",
+    "What does the requested webhook is not registered mean?",
+    "Why does a POST webhook fail when I open it in my browser?",
+    "Do I need to keep the n8n editor open?",
+    "Why did saving my changes not fix the production webhook?",
+    "Can an external service call my n8n localhost URL?",
+    "Does WEBHOOK_URL stop working in n8n 2.35.0?",
+    "Why does n8n return 200 without my expected JSON?",
+    "Sources and Image Credits"
+   ],
+   "mentions": [
+    "d or self-hosted]\nWebhook mode: [Test or Production]\nRequest time and timezone: [exact timestamp]\nMethod and redacted path: [POST /webhook/<redacted>]\nPublishing state: [confirmed result; latest draft differs yes/no]\nObserved response: [s"
+   ]
+  },
+  {
+   "id": 247,
+   "title": "n8n Code Node Guide: Return Items Correctly and Fix Common Errors",
+   "slug": "n8n-code-node-guide",
+   "published": true,
+   "headings": [
+    "What the Code node receives and what it must return",
+    "Variables available in each mode",
+    "Run Once for All Items versus Run Once for Each Item",
+    "Filter and reshape in all items mode",
+    "Transform in each item mode",
+    "Split one item into many",
+    "Aggregate many items into one",
+    "Returning arrays, strings, numbers and lists of values",
+    "What each return value does",
+    "What each Code node error message means",
+    "Keeping item links intact with pairedItem",
+    "Multiple inputs and multiple outputs",
+    "Dates, Luxon and the modules you can and cannot load",
+    "HTTP requests, files and credentials",
+    "Timeouts, memory and large inputs on self hosted n8n",
+    "Python in the Code node after n8n 2.0",
+    "Debugging a Code node without guessing",
+    "A checklist before you leave the Code node",
+    "Frequently Asked Questions",
+    "Why does n8n say Code doesn't return items properly?",
+    "How do I return an array from the n8n Code node?",
+    "Can the n8n Code node take multiple inputs?",
+    "Why is my Code node slow or timing out?",
+    "Can I use Python packages in the n8n Code node?",
+    "Verification Notes",
+    "Sources and Further Reading"
+   ],
+   "mentions": [
+    "se execution log entry, and the workflow's error handling, such as an Error Trigger workflow, receives it.\n\n**Keep the Code node small.** If a node grows past a screen of code, split it: one node to normalise input, one to compute, one to shap"
+   ]
+  },
+  {
+   "id": 248,
+   "title": "n8n Loop Over Items: Batch Size, Done Branch, Reset and Rate Limits",
+   "slug": "n8n-loop-over-items-guide",
+   "published": true,
+   "headings": [
+    "When you actually need Loop Over Items",
+    "How the node works, run by run",
+    "What the done output really contains",
+    "The loop-back connection",
+    "Batch size: what it changes and what it does not",
+    "Reading the index and detecting the last batch",
+    "Reset: when the node must forget its state",
+    "Rate limits: Loop and Wait versus HTTP Request batching",
+    "Pagination: use the HTTP Request node first",
+    "Nested loops and sub-workflows",
+    "Collecting results after the loop",
+    "Fixing the common failures",
+    "A checklist before you run a loop in production",
+    "Frequently Asked Questions",
+    "Why does my n8n Loop Over Items node only run once?",
+    "What does the done output of Loop Over Items contain?",
+    "How do I get the current index inside an n8n loop?",
+    "How do I handle API rate limits in n8n without a loop?",
+    "Can I nest Loop Over Items nodes in n8n?",
+    "Verification Notes",
+    "Sources and Further Reading"
+   ],
+   "mentions": [
+    " Method | Where | What it does | Choose it when |\n|---|---|---|---|\n| Retry On Fail | Node Settings | Retries a failed request after Wait Between Tries (ms); set the wait longer than the limit window | Limits are occasional and the service ret",
+    " request-based batch does not protect you from a token limit, so keep Retry On Fail enabled on the model node with a wait of several seconds in addition to the loop, and let the retry absorb the occasional 429 that batching alone cannot predic",
+    "after the call and connect the Wait node back to the loop, and enable Retry On Fail with a wait longer than the limit window to absorb occasional 429 responses.\n\n### Can I nest Loop Over Items nodes in n8n?\n\nYou can, but the inner loop keeps i"
+   ]
+  },
+  {
+   "id": 249,
+   "title": "n8n Sub-workflows: Pass Data, Return Output and Wait for Completion",
+   "slug": "n8n-sub-workflow-guide",
+   "published": true,
+   "headings": [
+    "When a sub-workflow is the right tool",
+    "The two nodes and how data crosses the boundary",
+    "Defining inputs: the three input data modes",
+    "Run once with all items versus run once for each item",
+    "What the parent gets back",
+    "Wait for Sub-Workflow Completion: fire and forget",
+    "Errors, retries and the error workflow",
+    "Permissions: This workflow can be called by",
+    "Drafts, publishing and testing a sub-workflow",
+    "Memory and large jobs",
+    "Calling a workflow from outside: API, webhooks and AI tools",
+    "Fixing the common failures",
+    "A checklist before you publish a sub-workflow",
+    "Frequently Asked Questions",
+    "How do I pass data to a sub-workflow in n8n?",
+    "Why does my n8n sub-workflow return only the last item or batch?",
+    "What does Wait for Sub-Workflow Completion do in n8n?",
+    "Why does n8n say the workflow is not active and cannot be executed?",
+    "Can an AI agent call an n8n sub-workflow?",
+    "Verification Notes",
+    "Sources and Further Reading"
+   ],
+   "mentions": [
+    "ecord which child run handled which item.\n\n## Errors, retries and the error workflow\n\nA sub-workflow is its own execution, so error handling has two layers.\n\n**In the child.** If any node fails and nothing catches it, the child execution fails.",
+    "ction (anything but a manual run) a failed child dispatches its own **Error Workflow** if one is set in the child's settings, exactly as a top-level workflow would. The child's save settings decide whether the failed execution is kept.\n\n**In th",
+    "on one error output, older versions scattered them across branches. **Retry On Fail** on the parent node re-runs the entire child for the failing input, so the child needs to be safe to run twice.\n\nOpening the parent node after a failure shows",
+    "e parent, and the child is published.\n- Error handling is decided: an Error Workflow on the child, Continue (using error output) or Retry On Fail on the parent, and the child is safe to run twice if retries are on.\n- A manual run of the parent "
+   ]
+  }
+ ],
+ "limits": "Keyword coverage only."
+}

@@ -1,0 +1,130 @@
+{
+  "checkedAt": "2026-11-09T14:28:43.751Z",
+  "query": "n8n simple memory session id",
+  "status": 200,
+  "results": [
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.memorybufferwindow",
+      "title": "Simple Memory | Nodes | n8n Docs",
+      "snippet": ""
+    },
+    {
+      "url": "https://community.n8n.io/t/simple-memory-session-key/127066",
+      "title": "Simple Memory (Session Key) - Questions - n8n Community",
+      "snippet": ""
+    },
+    {
+      "url": "https://community.n8n.io/t/what-is-the-meaning-of-session-id-in-simple-memory/255860",
+      "title": "What is the meaning of session id in simple memory",
+      "snippet": ""
+    },
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.memorybufferwindow/common-issues",
+      "title": "Common issues | Nodes | n8n Docs",
+      "snippet": ""
+    },
+    {
+      "url": "https://learn.ynteractive.com/content/blog/n8n-no-session-id-found",
+      "title": "Fix \"No session ID found\" in n8n Simple Memory",
+      "snippet": ""
+    },
+    {
+      "url": "https://theowllogic.com/simple-memory-in-n8n",
+      "title": "How to Use the Simple Memory Node in n8n (Beginner's Guide)",
+      "snippet": ""
+    },
+    {
+      "url": "https://community.n8n.io/t/simple-memory-node-not-isolating-sessions-correctly-session-id-issue/140865",
+      "title": "Simple Memory Node Not Isolating Sessions Correctly (Session ID Issue ...",
+      "snippet": ""
+    },
+    {
+      "url": "https://community.n8n.io/t/simple-memory-session-id-not-supported/218018",
+      "title": "Simple Memory Session ID Not supported - Questions - n8n Community",
+      "snippet": ""
+    },
+    {
+      "url": "https://towardsai.com/p/machine-learning/n8n-ai-agent-node-memory-complete-setup-guide-for-2026",
+      "title": "n8n AI Agent Node Memory: Complete Setup Guide for 2026",
+      "snippet": ""
+    },
+    {
+      "url": "https://community.n8n.io/t/simple-memory-issue/259690",
+      "title": "Simple memory issue - Questions - n8n Community",
+      "snippet": ""
+    }
+  ],
+  "limits": "DuckDuckGo HTML first page, us-en request parameter; not Google rank data."
+}
+{
+  "checkedAt": "2026-11-09T14:28:47.067Z",
+  "query": "n8n ai agent memory postgres",
+  "status": 200,
+  "results": [
+    {
+      "url": "https://github.com/rufaromugabe/n8n-nodes-postgres-memory-advanced",
+      "title": "GitHub - rufaromugabe/n8n-nodes-postgres-memory-advanced",
+      "snippet": ""
+    },
+    {
+      "url": "https://blog.n8n.io/ai-agent-memory/",
+      "title": "AI Agent Memory: Types, Storage, and Retrieval Guide - n8n Blog",
+      "snippet": ""
+    },
+    {
+      "url": "https://towardsai.com/p/machine-learning/n8n-ai-agent-node-memory-complete-setup-guide-for-2026",
+      "title": "n8n AI Agent Node Memory: Complete Setup Guide for 2026",
+      "snippet": ""
+    },
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.memorypostgreschat",
+      "title": "Postgres Chat Memory | Nodes | n8n Docs",
+      "snippet": ""
+    },
+    {
+      "url": "https://mardenseo.com/blog/n8n-ai-agent-memory",
+      "title": "n8n AI Agents with Persistent Memory (Redis, Postgres)",
+      "snippet": ""
+    },
+    {
+      "url": "https://n8n.io/integrations/postgres-chat-memory/",
+      "title": "Postgres Chat Memory integrations | Workflow automation with n8n",
+      "snippet": ""
+    },
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.postgres",
+      "title": "Postgres | Nodes | n8n Docs",
+      "snippet": ""
+    },
+    {
+      "url": "https://n8nautomation.cloud/blog/running-n8n-automation-postgres-chat-memory-tools",
+      "title": "Running n8n Automation with Postgres Chat Memory and Tools",
+      "snippet": ""
+    },
+    {
+      "url": "https://itsmepotato.com/2025/08/01/how-to-add-postgresql-chat-memory-to-your-n8n-ai-agent/",
+      "title": "How to Add PostgreSQL Chat Memory to Your n8n AI Agent",
+      "snippet": ""
+    },
+    {
+      "url": "https://hackceleration.com/resources/integrations/n8n/postgres-chat-memory",
+      "title": "n8n Postgres Chat Memory nodeConfigure Postgres Chat Memory in n8n.",
+      "snippet": ""
+    }
+  ],
+  "limits": "DuckDuckGo HTML first page, us-en request parameter; not Google rank data."
+}
+{
+  "checkedAt": "2026-11-09T14:28:49.771Z",
+  "query": "n8n no session id found",
+  "status": 202,
+  "results": [],
+  "limits": "DuckDuckGo HTML first page, us-en request parameter; not Google rank data."
+}
+{
+  "checkedAt": "2026-11-09T14:28:52.483Z",
+  "query": "n8n simple memory context window length",
+  "status": 202,
+  "results": [],
+  "limits": "DuckDuckGo HTML first page, us-en request parameter; not Google rank data."
+}

@@ -380,11 +380,33 @@
     "Owner's own experience with these tools has not been added yet."
   ],
   "publication": {
-    "status": "applied-awaiting-live-verification",
+    "status": "published-live-verified",
     "appliedAt": "2026-11-04T19:35:46.590Z",
     "databaseWrites": 1,
     "otherPostsUnchanged": 176,
     "otherPostsHash": "70da3f822d5d25ad3e109f7fc2130e97",
-    "pushed": false
+    "pushed": true,
+    "releaseCommit": "1dec85a5feddecdde2f495757bedb486e8f9ddb4",
+    "deploymentId": "4BWyHNg9Uw3QFp7dgPxFSS9TV5F3",
+    "deploymentStatus": "success",
+    "deploymentCompletedAt": "2026-11-04T19:38:58Z",
+    "liveVerifiedAt": "2026-11-04T19:40:00.892Z",
+    "liveUrl": "https://www.byteverse.fyi/blog/best-ai-tools-for-youtube-creators-2026",
+    "liveChecks": {
+      "canonicalUrlWithoutCacheBuster": true,
+      "titleH1DescriptionCanonical": "passed",
+      "openGraphAndTwitter": "passed",
+      "originalPublishedAt": "2026-06-24T00:00:00.000Z",
+      "exactModifiedAt": "2026-11-04T19:35:46.590Z",
+      "tables": 4,
+      "faqAndSchemaParity": 5,
+      "internalLinks": 19,
+      "newPrivateBrowserContext": true,
+      "viewportsWithoutPageOverflow": [1440, 390],
+      "coverLoaded": true,
+      "faqClick": "passed",
+      "firstPartyPageErrors": 0
+    },
+    "receiptNote": "Final verification receipt retained locally after the release; no extra audit-only Vercel deployment triggered. Search Console Request Indexing and the 14-28 day monitoring remain owner actions."
   }
 }

@@ -142,7 +142,7 @@
     "executionScope": "Real existing Luxon 3.7.2 dependency with fixed synthetic inputs and explicit zones. No package install or production dependency change. Code-node globals emulated; no n8n server, scheduling, API action or database write."
   },
   "publication": {
-    "status": "published",
+    "status": "published-live-verified",
     "postId": 253,
     "publishedAt": "2026-11-13T16:23:17.397Z",
     "liveUrl": "https://www.byteverse.fyi/blog/n8n-date-format-guide",
@@ -151,6 +151,25 @@
     "databaseWrites": 1,
     "otherPostsUnchanged": 184,
     "otherPostsHash": "13693003b39c57798db240855905751d",
-    "pushed": false
+    "pushed": true,
+    "releaseCommit": "46a51c398e2a8edb0c4e375e6d473f6d36ad8ce5",
+    "deploymentStatus": "success",
+    "deploymentCompletedAt": "2026-11-13T16:28:11Z",
+    "liveVerification": {
+      "command": "node scripts/test-n8n-date-format-post.mjs --live",
+      "result": "18/18 passed: 17 offline checks plus live metadata, canonical, publish date, author, FAQ schema, exact code blocks, tables and internal links",
+      "browserCheckedAt": "2026-11-13T16:28:39.363Z",
+      "browser": "Fresh live tab at 1440px and 375px: visible heading bounds, no horizontal page overflow, ten code blocks, five FAQs, four tables with working internal scrolling where necessary, and FAQ Enter-key toggle passed",
+      "discovery": [
+        { "path": "/sitemap.xml", "status": 200, "listsPost": true, "structuredLinkVerified": true },
+        { "path": "/feed.xml", "status": 200, "containsPostEntry": true, "xmlValid": false },
+        { "path": "/blog", "status": 200, "listsPost": true, "method": "Direct HTTP request outside the browser context; Vercel cache HIT. Browser-context fetch returned a mismatching older response." },
+        { "path": "/category/tech-guides", "status": 200, "listsPost": true, "structuredLinkVerified": true }
+      ],
+      "warnings": [
+        "The shared RSS channel description contains an unescaped ampersand in 'cron & schema tools', causing XML parsing to fail on line 6 before article items. src/app/feed.xml/route.ts interpolates siteConfig.description without XML escaping. This pre-existing shared-code issue was inspected but not changed by the article-only release."
+      ],
+      "indexingRequest": "Not submitted; owner action in Search Console"
+    }
   }
 }

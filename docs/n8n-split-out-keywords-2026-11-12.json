@@ -186,7 +186,7 @@
     "executionScope": "Synthetic inputs against the actual pinned Split Out execute method and real Lodash helpers, with mocked node context, field-list parser and hint tracker. Both article Code snippets and the binary expression executed with emulated inputs. No n8n server, spreadsheet, database mutation or external API action."
   },
   "publication": {
-    "status": "published",
+    "status": "published-live-verified",
     "postId": 252,
     "publishedAt": "2026-11-12T15:16:34.780Z",
     "liveUrl": "https://www.byteverse.fyi/blog/n8n-split-out-node-guide",
@@ -195,6 +195,22 @@
     "databaseWrites": 1,
     "otherPostsUnchanged": 183,
     "otherPostsHash": "42be303a4ce25583177f26e0c245461d",
-    "pushed": false
+    "pushed": true,
+    "releaseCommit": "8769159ed02e8ef8a85bd93d2e46dfc8da2c01c1",
+    "deploymentStatus": "success",
+    "deploymentCompletedAt": "2026-11-12T15:20:57Z",
+    "liveVerification": {
+      "command": "node scripts/test-n8n-split-out-post.mjs --live",
+      "result": "9/9 passed: offline article checks plus live title, H1, description, canonical, publication date, author, FAQ schema, exact code blocks, tables and internal links",
+      "browserCheckedAt": "2026-11-12T15:20:47.393Z",
+      "browser": "Fresh public browser tab at 1440px and 375px: positive visible heading bounds, no horizontal page overflow, nine code blocks, five FAQs, four tables with working internal scrolling where needed, and FAQ Enter-key toggle passed",
+      "discovery": [
+        { "path": "/sitemap.xml", "status": 200, "listsPost": true },
+        { "path": "/feed.xml", "status": 200, "listsPost": true },
+        { "path": "/blog", "status": 200, "listsPost": true },
+        { "path": "/category/tech-guides", "status": 200, "listsPost": true }
+      ],
+      "indexingRequest": "Not submitted; owner action in Search Console"
+    }
   }
 }

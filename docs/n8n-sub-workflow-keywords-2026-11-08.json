@@ -50,7 +50,6 @@
     "selectedSeedsWithSuggestions": 17,
     "autocompleteCheckedAt": "2026-11-08T06:31:25.799Z",
     "autocompleteContext": "English / gl=us; not measured US demand",
-    "observationsFile": "docs/content-research/2026-11-08-keywords-merge.json",
     "observations": [
       {
         "seed": "n8n merge node",
@@ -580,11 +579,25 @@
     "limits": "Not executed inside n8n's execution engine, Cloud or the editor; parameter names, defaults and messages are quoted from the 2.46.6 sources and documentation."
   },
   "publication": {
-    "status": "draft-local",
-    "postId": null,
-    "publishedAt": null,
-    "databaseWrites": 0,
-    "approvalRequired": true,
-    "pushed": false
+    "status": "published-live-verified",
+    "postId": 249,
+    "publishedAt": "2026-11-08T08:46:12.296Z",
+    "databaseWrites": 1,
+    "otherPostsUnchanged": 180,
+    "otherPostsHash": "a4a244042fa084e27edb120895e98df1",
+    "liveUrl": "https://www.byteverse.fyi/blog/n8n-sub-workflow-guide",
+    "approvalRequired": false,
+    "approvedBy": "owner message 'live krdo aur uska link b do muje' 2026-11-08",
+    "pushed": true,
+    "releaseCommit": "c780d79323f51c979767427ae9fcb3c020bacc3e",
+    "committedLedgerNote": "The committed ledger in c780d79 predates this receipt (status draft-local); this local copy holds the publication record.",
+    "deploymentStatus": "success",
+    "deploymentCompletedAt": "2026-11-08T08:48:33Z",
+    "liveVerification": {
+      "checkedAt": "2026-11-08T08:49:36.922Z",
+      "command": "node scripts/test-n8n-sub-workflow-post.mjs --live",
+      "result": "11/11 passed: title, H1, meta description, canonical, article:published_time, BlogPosting author and date, FAQPage 5, 5 details, 4 code blocks, 4 tables, 4 internal links",
+      "discovery": "/sitemap.xml, /feed.xml, /blog and /category/tech-guides list the post"
+    }
   }
 }

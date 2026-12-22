@@ -121,11 +121,38 @@
     "monitoring": "Keep title/H1/slug fixed. Review this exact page after 14 and 28 days using comparable GSC dates, query mix, country and device; do not change titles daily."
   },
   "publication": {
-    "status": "applied-awaiting-deployment",
+    "status": "live-verified",
     "originalPublishedAt": "2026-05-22T11:05:50.413Z",
     "modifiedAt": "2026-11-05T05:48:26.839Z",
     "databaseWrites": 1,
     "otherPostsUnchanged": 177,
-    "pushed": false
+    "pushed": true,
+    "commit": "ea0b9ee34cfdf6215aeb61beb2acce2769ae3bca",
+    "deployment": {
+      "id": "3zmq55JXcCbL9GBUT7b5GfjNZraa",
+      "status": "success",
+      "completedAt": "2026-11-05T05:52:07Z"
+    },
+    "liveVerification": {
+      "checkedAt": "2026-11-05T05:58:46.989Z",
+      "url": "https://www.byteverse.fyi/blog/best-free-hosting-platforms-2026",
+      "focusedTestsPassed": 6,
+      "exactRenderedBody": "passed",
+      "preservedTitleAndOriginalDate": "passed",
+      "metadataAndCanonical": "passed",
+      "faqSchema": "passed: 5 answers match visible content",
+      "sitemapLastmod": "2026-11-05T05:48:26.839Z",
+      "browser": {
+        "context": "fresh private browser context",
+        "viewports": ["1440x1000 light", "375x812 light", "375x812 dark"],
+        "visibleContentAndHeadingBounds": "passed with positive widths",
+        "bothTableScrollContainers": "passed",
+        "inlineImagesLoaded": 4,
+        "faqKeyboardToggle": "passed",
+        "caveat": "Reused browser tab timed out and left streamed content hidden; its zero-width bounds were rejected. A fresh context passed all layout and interaction checks but emitted React hydration error 418. The unchanged Fetch article reproduced the same error while rendering and FAQ interaction passed. No shared renderer or site-wide runtime changes were made."
+      }
+    },
+    "searchConsoleIndexRequest": "not submitted",
+    "finalReceipt": "local audit update; no second deployment for receipt-only changes"
   }
 }

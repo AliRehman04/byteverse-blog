@@ -585,7 +585,7 @@
     "limits": "Not executed inside n8n's execution engine, Cloud or the editor; parameter names, defaults and messages are quoted from the 2.46.6 sources and documentation."
   },
   "publication": {
-    "status": "published-deploy-pending",
+    "status": "published-live-verified",
     "postId": 250,
     "publishedAt": "2026-11-09T14:57:40.894Z",
     "databaseWrites": 1,
@@ -594,6 +594,15 @@
     "liveUrl": "https://www.byteverse.fyi/blog/n8n-ai-agent-memory-guide",
     "approvalRequired": false,
     "approvedBy": "owner message 'push' 2026-11-09",
-    "pushed": true
+    "pushed": true,
+    "releaseCommit": "e3c9c03a8c2298997dbec3a607c28787125fb2d1",
+    "deploymentStatus": "success",
+    "deploymentCompletedAt": "2026-11-09T15:00:18Z",
+    "liveVerification": {
+      "checkedAt": "2026-11-09T15:01:47.205Z",
+      "command": "node scripts/test-n8n-ai-agent-memory-post.mjs --live",
+      "result": "11/11 passed: title, H1, meta description, canonical, article:published_time, BlogPosting author and date, FAQPage 5, 5 details, 4 code blocks, 4 tables, 5 internal links",
+      "discovery": "/sitemap.xml, /feed.xml, /blog and /category/tech-guides list the post"
+    }
   }
 }

@@ -188,14 +188,35 @@
     "limits": "No live Next.js or Vite deployment test. Node Fetch does not validate browser CORS behavior. No production credentials or customer data used."
   },
   "publication": {
-    "status": "published-deployment-pending",
+    "status": "published-live-verified",
     "postId": 246,
     "publishedAt": "2026-11-05T05:06:36.077Z",
     "databaseWrites": 1,
     "otherPostsUnchanged": 177,
     "otherPostsHash": "392c1d23d1fca0e1da3760a5d1c88060",
     "liveUrl": "https://www.byteverse.fyi/blog/unexpected-token-html-not-valid-json",
-    "pushed": false,
-    "approvalRequired": false
+    "pushed": true,
+    "approvalRequired": false,
+    "releaseCommit": "813dd6e4e7516f9857d665a0374502e8d3c4c29e",
+    "deploymentId": "AdqsfZgitrktdSgFgMSkpatkTEPU",
+    "deploymentStatus": "success",
+    "deploymentCompletedAt": "2026-11-05T05:10:24Z",
+    "liveVerifiedAt": "2026-11-05T05:14:01.709Z",
+    "liveChecks": {
+      "canonicalTitleDescription": "passed",
+      "publicationTime": "exact match",
+      "codeBlocks": 8,
+      "tables": 3,
+      "faqSchemaParity": 5,
+      "images": 2,
+      "discovery": ["/", "/blog", "/category/tech-guides", "/author/ali-rehman", "/sitemap.xml", "/feed.xml"],
+      "liveBrowserLayouts": ["1440x1000 light", "375x812 light", "375x812 dark"],
+      "contentAndHeadingWithinViewport": true,
+      "mobileTableScroll": "passed",
+      "faqKeyboardInteraction": "passed after dismissing the existing newsletter popup",
+      "browserLimit": "Initial automated pointer clicks were blocked by the existing newsletter popup or reported outside the viewport; keyboard dismissal and FAQ toggle verified without subscribing."
+    },
+    "indexing": "Search Console Request Indexing not submitted; requires the owner's authenticated account.",
+    "receiptNote": "Final verification receipt retained locally after the release to avoid a second audit-only Vercel deployment."
   }
 }

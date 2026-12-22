@@ -1,0 +1,464 @@
+{
+  "checkedAt": "2026-11-11T09:46:35.681Z",
+  "query": "n8n wait node stuck",
+  "status": 200,
+  "results": [
+    {
+      "url": "https://community.n8n.io/t/help-with-wait-node-flows-stuck-in-waiting-status-after-time-passed/56644",
+      "title": "Help with Wait Node: Flows Stuck in \"Waiting\" Status After Time Passed",
+      "snippet": ""
+    },
+    {
+      "url": "https://community.n8n.io/t/how-to-fix-a-malfunctioning-wait-node-with-active-running-executions/32730",
+      "title": "How to fix a malfunctioning \"wait\" node with active, running executions ...",
+      "snippet": ""
+    },
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait",
+      "title": "Wait | Nodes | n8n Docs",
+      "snippet": ""
+    },
+    {
+      "url": "https://github.com/n8n-io/n8n/issues/28208",
+      "title": "[Critical Bug] Parent Workflow Stuck in \"Waiting\" State After Sub ...",
+      "snippet": ""
+    },
+    {
+      "url": "https://docs.n8n.io/build/flow-logic/wait",
+      "title": "Wait | Build | n8n Docs",
+      "snippet": ""
+    },
+    {
+      "url": "https://www.lune.dev/questions/7455/why-is-my-nn-workflow-stuck-in-waiting-mode-after-form-submission",
+      "title": "Why is my n8n workflow stuck in waiting mode after form submission?",
+      "snippet": ""
+    },
+    {
+      "url": "https://github.com/n8n-io/n8n/issues/12665",
+      "title": "Wait Nodes Not Waiting Correctly · Issue #12665 · n8n-io/n8n - GitHub",
+      "snippet": ""
+    },
+    {
+      "url": "https://www.reddit.com/r/n8n/comments/19bdcpy/wait_node_is_not_executing/",
+      "title": "wait node is not executing : r/n8n - Reddit",
+      "snippet": ""
+    },
+    {
+      "url": "https://n8nchronicles.blogspot.com/2025/11/when-n8n-nodes-get-stuck-troubleshoot.html",
+      "title": "The N8N Chronicles: When n8n Nodes Get Stuck: Troubleshoot, Redesign ...",
+      "snippet": ""
+    },
+    {
+      "url": "https://nordflux.de/en/guides/execution-hanging-finding-stuck-executions-configuring-timeouts",
+      "title": "Finding Stuck Executions in n8n and Configuring Timeouts",
+      "snippet": ""
+    }
+  ],
+  "limits": "DuckDuckGo HTML first page, us-en request parameter; not Google rank data."
+}
+{
+  "checkedAt": "2026-11-11T09:46:39.093Z",
+  "query": "n8n existing execution data is too large",
+  "status": 200,
+  "results": [
+    {
+      "url": "https://www.tva.sg/insights/solving-n8n-existing-execution-data-is-too-large-error-the-complete-fix-for-self-hosted-instances",
+      "title": "Solving the n8n \"Existing execution data is too large\" Error: The ...",
+      "snippet": ""
+    },
+    {
+      "url": "https://community.n8n.io/t/existing-execution-data-is-too-large/256344?tl=en",
+      "title": "Existing execution data is too large - Questions - n8n Community",
+      "snippet": ""
+    },
+    {
+      "url": "https://docs.n8n.io/deploy/host-n8n/configure-n8n/scaling/manage-execution-data",
+      "title": "Manage execution data | Deploy | n8n Docs",
+      "snippet": ""
+    },
+    {
+      "url": "https://community.n8n.io/t/error-on-partial-execution-too-large-data-for-it/52716",
+      "title": "Error on partial execution (too large data for it) - n8n Community",
+      "snippet": ""
+    },
+    {
+      "url": "https://support.n8n.io/article/optimizing-and-debugging-large-workflows-in-n8n-s4a4a93ogxsxtyta34z3br80",
+      "title": "Optimizing and Debugging Large Workflows in n8n",
+      "snippet": ""
+    },
+    {
+      "url": "https://blog.thesohailjafri.me/fix-the-existing-execution-data-is-too-large-error-in-n8n-self-hosted",
+      "title": "Fix n8n \"Existing execution data is too large\" Error | Increase Payloa",
+      "snippet": ""
+    },
+    {
+      "url": "https://blog.thesohailjafri.me/series/fix-n8n-errors",
+      "title": "fix n8n errors - blog.thesohailjafri.me",
+      "snippet": ""
+    },
+    {
+      "url": "https://www.tva.sg/insights/complete-n8n-self-hosted-troubleshooting-guide-2025-fixing-execution-data-size-webhook-problems-with-traefik",
+      "title": "Complete n8n Self-Hosted Troubleshooting Guide 2025: Fixing Execution ...",
+      "snippet": ""
+    },
+    {
+      "url": "https://www.lune.dev/questions/7138/how-can-i-optimize-nn-workflows-for-large-data-sets-to-avoid-memory-issues",
+      "title": "How can I optimize n8n workflows for large data sets to avoid memory ...",
+      "snippet": ""
+    },
+    {
+      "url": "https://github.com/n8n-io/n8n/issues/21746",
+      "title": "BUG: Large binary execution data results in too large a string ... - GitHub",
+      "snippet": ""
+    }
+  ],
+  "limits": "DuckDuckGo HTML first page, us-en request parameter; not Google rank data."
+}
+{
+  "checkedAt": "2026-11-11T09:46:42.477Z",
+  "query": "n8n split out node example",
+  "status": 200,
+  "results": [
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.splitout",
+      "title": "Split Out | Nodes | n8n Docs",
+      "snippet": ""
+    },
+    {
+      "url": "https://github.com/n8n-io/n8n-docs/blob/main/docs/integrations/builtin/core-nodes/n8n-nodes-base.splitout.md",
+      "title": "n8n-docs/docs/integrations/builtin/core-nodes/n8n-nodes-base ... - GitHub",
+      "snippet": ""
+    },
+    {
+      "url": "https://n8n.io/workflows/1621-split-out-binary-data/",
+      "title": "Split out binary data | n8n workflow template",
+      "snippet": ""
+    },
+    {
+      "url": "https://n8n.io/integrations/split-out/",
+      "title": "Split Out integrations | Workflow automation with n8n",
+      "snippet": ""
+    },
+    {
+      "url": "https://community.n8n.io/t/use-cases-for-the-merge-split-out-aggregate-and-summarize-nodes/137268",
+      "title": "Use cases for the Merge, Split Out, Aggregate, and Summarize nodes",
+      "snippet": ""
+    },
+    {
+      "url": "https://learn.ynteractive.com/content/glossary/split-out-node",
+      "title": "n8n Split Out Node: Meaning, Example and When to Use It",
+      "snippet": ""
+    },
+    {
+      "url": "https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/Transform/SplitOut/SplitOut.node.ts",
+      "title": "n8n/packages/nodes-base/nodes/Transform/SplitOut/SplitOut.node.ts at ...",
+      "snippet": ""
+    },
+    {
+      "url": "https://hackceleration.com/resources/integrations/n8n/split-out",
+      "title": "n8n Split Out node - Hack'celeration",
+      "snippet": ""
+    },
+    {
+      "url": "https://www.hesham.us/n8n-encyclopedia/split-a-single-item-into-multiple-items-using-the-split-out-node",
+      "title": "Split a Single Item into Multiple Items Using the Split Out Node",
+      "snippet": ""
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=xc7NTMwSG88",
+      "title": "Mastering The POWERFUL Split Out Node In n8n",
+      "snippet": ""
+    }
+  ],
+  "limits": "DuckDuckGo HTML first page, us-en request parameter; not Google rank data."
+}
+{
+  "checkedAt": "2026-11-11T09:46:46.159Z",
+  "query": "n8n edit fields array",
+  "status": 200,
+  "results": [
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.set",
+      "title": "Edit Fields (Set) | Nodes | n8n Docs",
+      "snippet": ""
+    },
+    {
+      "url": "https://docs.n8n.io/build/work-with-data/transform-data/expression-reference/array",
+      "title": "Array | Build | n8n Docs",
+      "snippet": ""
+    },
+    {
+      "url": "https://community.n8n.io/t/creating-a-list-from-array-with-selected-fields-only/56825",
+      "title": "Creating a list from array with selected fields only - Questions - n8n ...",
+      "snippet": ""
+    },
+    {
+      "url": "https://ryanandmattdatascience.com/n8n-edit-fields-set-node/",
+      "title": "n8n Edit Fields Node (Set Node): Examples & Guide 2026",
+      "snippet": ""
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=WLWwu7s8e4s",
+      "title": "n8n Edit Fields Set Node: Transform Data Like a Pro",
+      "snippet": ""
+    },
+    {
+      "url": "https://www.genaiunplugged.com/courses/n8n/lessons/how-to-use-set-node-in-n8n/",
+      "title": "n8n Edit Fields (Set) Node: Add, Edit, Clean Data",
+      "snippet": ""
+    },
+    {
+      "url": "https://n8n.io/integrations/set/",
+      "title": "Edit Fields (Set) integrations | Workflow automation with n8n",
+      "snippet": ""
+    },
+    {
+      "url": "https://community.n8n.io/t/use-array-to-change-field-name/101523",
+      "title": "Use array to change field name - Questions - n8n Community",
+      "snippet": ""
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=U0Be2kYsG7s",
+      "title": "Ultimate Guide to the Edit Fields Node in n8n - YouTube",
+      "snippet": ""
+    },
+    {
+      "url": "https://www.hesham.us/n8n-encyclopedia/edit-fields",
+      "title": "Edit Fields (Set) Node | n8n Encyclopedia - hesham.us",
+      "snippet": ""
+    }
+  ],
+  "limits": "DuckDuckGo HTML first page, us-en request parameter; not Google rank data."
+}
+{
+  "checkedAt": "2026-11-11T09:46:49.622Z",
+  "query": "n8n date format expression",
+  "status": 200,
+  "results": [
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.datetime",
+      "title": "Date & Time | Nodes | n8n Docs",
+      "snippet": ""
+    },
+    {
+      "url": "https://docs.n8n.io/build/work-with-data/transform-data/expression-reference/datetime",
+      "title": "Datetime | Build | n8n Docs",
+      "snippet": ""
+    },
+    {
+      "url": "https://agentforeverything.com/format-dates-in-n8n/",
+      "title": "Format Dates in n8n Without Errors (Complete Guide)",
+      "snippet": ""
+    },
+    {
+      "url": "https://growwstacks.com/blog/how-to-format-dates-in-n8n-expressions",
+      "title": "How to Format Dates in n8n Expressions Like a Pro",
+      "snippet": ""
+    },
+    {
+      "url": "https://community.n8n.io/t/how-to-format-date-like-this/14345",
+      "title": "How to format date like this? - Questions - n8n Community",
+      "snippet": ""
+    },
+    {
+      "url": "https://n8n.io/workflows/1744-working-with-dates-and-times/",
+      "title": "Working with dates and times | n8n workflow template",
+      "snippet": ""
+    },
+    {
+      "url": "https://medium.com/@shamalchathuranga2/mastering-time-a-guide-to-manipulating-dates-and-times-in-n8n-3e13a50e4a5e",
+      "title": "Mastering Time: A Guide to Manipulating Dates and Times in n8n",
+      "snippet": ""
+    },
+    {
+      "url": "https://community.n8n.io/t/working-with-time-and-dates-in-n8n/46247",
+      "title": "Working with time and dates in n8n",
+      "snippet": ""
+    },
+    {
+      "url": "https://wotai.co/blog/n8n-expression-cheatsheet",
+      "title": "n8n Expression Cheat Sheet 2026 | Complete Reference | WotAI",
+      "snippet": ""
+    },
+    {
+      "url": "https://n8n.io/workflows/575-convert-a-date-from-one-format-to-another/",
+      "title": "Convert a date from one format to another - n8n",
+      "snippet": ""
+    }
+  ],
+  "limits": "DuckDuckGo HTML first page, us-en request parameter; not Google rank data."
+}
+{
+  "checkedAt": "2026-11-11T09:46:52.943Z",
+  "query": "n8n if node not working",
+  "status": 200,
+  "results": [
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.if",
+      "title": "If | Nodes | n8n Docs",
+      "snippet": ""
+    },
+    {
+      "url": "https://www.rapidevelopers.com/n8n-tutorial/how-to-use-if-node-in-n8n",
+      "title": "Use the IF Node in n8n | Conditional Logic | RapidDev",
+      "snippet": ""
+    },
+    {
+      "url": "https://community.n8n.io/t/if-node-not-filtering-items-correctly-based-on-condition/280389",
+      "title": "IF Node Not Filtering Items Correctly Based on Condition",
+      "snippet": ""
+    },
+    {
+      "url": "https://community.n8n.io/t/switch-and-if-node-seem-not-properly-working/28100",
+      "title": "Switch and If node seem not properly working - community.n8n.io",
+      "snippet": ""
+    },
+    {
+      "url": "https://theowllogic.com/conditional-logic-in-n8n",
+      "title": "How to Build Conditional Logic in n8n (IF, Switch + Examples)",
+      "snippet": ""
+    },
+    {
+      "url": "https://ryanandmattdatascience.com/n8n-if-node/",
+      "title": "n8n IF Node: Complete Guide with 11 Examples (2026)",
+      "snippet": ""
+    },
+    {
+      "url": "https://workflowfixes.com/wiki/n8n-if-node/",
+      "title": "n8n IF Node: Branching Patterns, Common Mistakes, and Expression Errors",
+      "snippet": ""
+    },
+    {
+      "url": "https://github.com/n8n-io/n8n/issues/16570",
+      "title": "If node broken · Issue #16570 · n8n-io/n8n - GitHub",
+      "snippet": ""
+    },
+    {
+      "url": "https://learn.ynteractive.com/content/n8n-if-and-switch-node-tutorial",
+      "title": "n8n If and Switch Node Tutorial: Route Items by Rules (Free)",
+      "snippet": ""
+    },
+    {
+      "url": "https://dev.to/mishita23/using-if-nodes-for-conditional-logic-4m96",
+      "title": "Using IF nodes for conditional logic - DEV Community",
+      "snippet": ""
+    }
+  ],
+  "limits": "DuckDuckGo HTML first page, us-en request parameter; not Google rank data."
+}
+{
+  "checkedAt": "2026-11-11T09:46:56.546Z",
+  "query": "n8n switch node multiple conditions",
+  "status": 200,
+  "results": [
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.switch",
+      "title": "Switch | Nodes | n8n Docs",
+      "snippet": ""
+    },
+    {
+      "url": "https://community.n8n.io/t/swtich-node-with-multiple-conditions/70928",
+      "title": "Swtich node with multiple conditions - Questions - n8n Community",
+      "snippet": ""
+    },
+    {
+      "url": "https://community.n8n.io/t/match-multiple-rules-in-switch/48898",
+      "title": "Match multiple rules in Switch? - Questions - n8n Community",
+      "snippet": ""
+    },
+    {
+      "url": "https://theowllogic.com/conditional-logic-in-n8n",
+      "title": "How to Build Conditional Logic in n8n (IF, Switch + Examples)",
+      "snippet": ""
+    },
+    {
+      "url": "https://learn.ynteractive.com/content/n8n-if-and-switch-node-tutorial",
+      "title": "n8n If and Switch Node Tutorial: Route Items by Rules (Free)",
+      "snippet": ""
+    },
+    {
+      "url": "https://agentforeverything.com/n8n-switch-node-guide/",
+      "title": "Using the n8n Switch Node the Correct Way: Practical Examples",
+      "snippet": ""
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Jh0fFuPC-YA",
+      "title": "Switch Node Explained — Multiple Condition Routing | N8n Series Part 12",
+      "snippet": ""
+    },
+    {
+      "url": "https://docs.n8n.io/build/flow-logic",
+      "title": "Flow logic | Build | n8n Docs",
+      "snippet": ""
+    },
+    {
+      "url": "https://generactorai.com/blog/n8n/19812/n8n-switch-node-documentation-conditional-logic/",
+      "title": "n8n Switch Node Documentation: Master Conditional Logic & Data Routing",
+      "snippet": ""
+    },
+    {
+      "url": "https://n8nautomation.cloud/blog/n8n-automation-logic-if-switch-filter-nodes",
+      "title": "n8n Automation Logic: Routing Data with If & Switch Nodes",
+      "snippet": ""
+    }
+  ],
+  "limits": "DuckDuckGo HTML first page, us-en request parameter; not Google rank data."
+}
+{
+  "checkedAt": "2026-11-11T09:47:00.210Z",
+  "query": "n8n execution data prune",
+  "status": 200,
+  "results": [
+    {
+      "url": "https://docs.n8n.io/deploy/host-n8n/configure-n8n/scaling/manage-execution-data",
+      "title": "Manage execution data | Deploy | n8n Docs",
+      "snippet": ""
+    },
+    {
+      "url": "https://lumadock.com/tutorials/n8n-prune-executions",
+      "title": "Prune n8n executions: EXECUTIONS_DATA_MAX_AGE and friends",
+      "snippet": ""
+    },
+    {
+      "url": "https://n8n-docs.teamlab.info/hosting/scaling/execution-data/",
+      "title": "Execution data | n8n Docs",
+      "snippet": ""
+    },
+    {
+      "url": "https://generactorai.com/blog/n8n/19716/n8n-workflow-execution-maintenance/",
+      "title": "Prune n8n Execution Data: Optimize Performance & Storage",
+      "snippet": ""
+    },
+    {
+      "url": "https://n8n.io/workflows/2646-automatically-prune-n8n-execution-history/",
+      "title": "Automatically prune n8n execution history | n8n workflow template",
+      "snippet": ""
+    },
+    {
+      "url": "https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/executions",
+      "title": "Executions | Deploy | n8n Docs",
+      "snippet": ""
+    },
+    {
+      "url": "https://deepwiki.com/n8n-io/n8n-docs/3.7-execution-data-management-and-pruning",
+      "title": "Execution Data Management and Pruning | n8n-io/n8n-docs | DeepWiki",
+      "snippet": ""
+    },
+    {
+      "url": "https://www.n8ndevelopers.com/blogs/n8n-postgresql-bloat-execution-data-pruning-and-cleanup",
+      "title": "n8n PostgreSQL Bloat: Execution Data Pruning and Cleanup",
+      "snippet": ""
+    },
+    {
+      "url": "https://community.n8n.io/t/execution-logs-data-pruning/107460",
+      "title": "Execution logs - data pruning - Questions - n8n Community",
+      "snippet": ""
+    },
+    {
+      "url": "https://bilalvirk.com/blog/n8n-execution-data-cleanup",
+      "title": "n8n Execution Data Cleanup: Pruning Guide",
+      "snippet": ""
+    }
+  ],
+  "limits": "DuckDuckGo HTML first page, us-en request parameter; not Google rank data."
+}

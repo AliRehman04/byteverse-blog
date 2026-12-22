@@ -507,7 +507,7 @@
     "limits": "Not executed inside n8n's execution engine, Cloud or the editor; parameter names, defaults and messages are quoted from the 2.47.4 sources and documentation. The time zone note reports a difference between the documentation and the source without an instance test."
   },
   "publication": {
-    "status": "published",
+    "status": "published-live-verified",
     "postId": 251,
     "publishedAt": "2026-11-11T11:17:12.092Z",
     "databaseWrites": 1,
@@ -516,6 +516,15 @@
     "liveUrl": "https://www.byteverse.fyi/blog/n8n-wait-node-guide",
     "approvalRequired": false,
     "approvedBy": "owner message 'live push' 2026-11-11",
-    "pushed": false
+    "pushed": true,
+    "releaseCommit": "acc6550b47207210197940e969fa8612621cb44f",
+    "deploymentStatus": "success",
+    "deploymentCompletedAt": "2026-11-11T11:21:18Z",
+    "liveVerification": {
+      "checkedAt": "2026-11-11T11:22:03Z",
+      "command": "node scripts/test-n8n-wait-node-post.mjs --live",
+      "result": "12/12 passed: title, H1, meta description, canonical, article:published_time, BlogPosting author and date, FAQPage 5, 5 details, 8 code blocks, 4 tables, 5 internal links",
+      "discovery": "/sitemap.xml, /feed.xml, /blog and /category/tech-guides list the post"
+    }
   }
 }

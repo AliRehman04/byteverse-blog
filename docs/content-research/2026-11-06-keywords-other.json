@@ -1,0 +1,452 @@
+{
+  "checkedAt": "2026-11-06T11:54:31.927Z",
+  "source": "Google public autocomplete",
+  "requestedContext": "English / gl=us; not measured US demand",
+  "observations": [
+    {
+      "seed": "ollama context length",
+      "suggestions": [
+        "ollama context length",
+        "ollama context length settings",
+        "ollama context length environment variable",
+        "ollama context length 128k",
+        "ollama context length memory usage",
+        "ollama context length recommended",
+        "ollama context length 256k",
+        "ollama context length change",
+        "ollama context length default",
+        "ollama context length parameter"
+      ],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "ollama num_ctx",
+      "suggestions": [
+        "ollama num_ctx",
+        "ollama num_ctx default",
+        "ollama num_ctx environment variables",
+        "ollama num_ctx max",
+        "ollama num_ctx parameter",
+        "ollama num_ctx example",
+        "ollama num_ctx=32768",
+        "ollama num_ctx=8192",
+        "ollama num_ctx api",
+        "ollama num_ctx meaning"
+      ],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "ollama slow",
+      "suggestions": [
+        "ollama slow",
+        "ollama slow response",
+        "ollama slow on mac",
+        "ollama slow download",
+        "ollama slow download speed",
+        "ollama slower than lm studio",
+        "ollama slower than llama cpp",
+        "ollama slow reddit",
+        "ollama slow pull",
+        "ollama slow on windows"
+      ],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "ollama model keeps unloading",
+      "suggestions": [
+        "ollama keeps unloading model",
+        "how to turn off auto unload apps"
+      ],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "ollama keep alive",
+      "suggestions": [
+        "ollama keep alive",
+        "ollama keep alive environment variable",
+        "ollama keep alive forever",
+        "ollama keep alive windows",
+        "ollama keep alive not working",
+        "ollama_keep_alive =- 1",
+        "ollama_keep_alive 0",
+        "ollama keep alive parameter",
+        "ollama keep alive model",
+        "ollama_keep_alive 24h"
+      ],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "ollama openai compatible api",
+      "suggestions": [
+        "ollama openai compatible api url",
+        "ollama openai compatible api endpoint",
+        "ollama openai compatible api key",
+        "ollama openai compatible api cloud",
+        "ollama local openai compatible api",
+        "does ollama use openai compatible api",
+        "does ollama have an openai compatible api",
+        "openai api cost",
+        "openai api pricing",
+        "openai examples"
+      ],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "ollama embeddings",
+      "suggestions": [
+        "ollama embeddings",
+        "ollama embeddings models",
+        "ollama embeddings api",
+        "ollama embeddings langchain",
+        "ollama embeddings python",
+        "ollama embeddings gemma",
+        "ollama embeddings endpoint",
+        "ollama embeddings example",
+        "ollama embeddings url",
+        "ollama embeddings llamaindex"
+      ],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "ollama docker gpu",
+      "suggestions": [
+        "ollama docker gpu",
+        "ollama docker gpu windows",
+        "ollama docker gpu passthrough",
+        "ollama docker gpu support",
+        "ollama docker gpu compose",
+        "ollama docker gpu mac",
+        "ollama docker gpu linux",
+        "ollama docker gpu amd",
+        "ollama docker gpu ubuntu",
+        "ollama docker gpu usage"
+      ],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "ollama vision model",
+      "suggestions": [
+        "ollama vision models",
+        "ollama vision models for ocr",
+        "ollama vision models list",
+        "ollama vision models api",
+        "ollama vision model example",
+        "ollama vision model python",
+        "ollama vision model download",
+        "ollama vision models how to use",
+        "ollama vision models comfyui",
+        "ollama vision model cloud"
+      ],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "ollama modelfile",
+      "suggestions": [
+        "ollama modelfile",
+        "ollama modelfile parameters",
+        "ollama modelfile example",
+        "ollama modelfile template",
+        "ollama modelfile location",
+        "ollama modelfile system prompt",
+        "ollama modelfile mmproj",
+        "ollama modelfile github",
+        "ollama modelfile format",
+        "ollama modelfile reference"
+      ],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "claude code context window",
+      "suggestions": [
+        "claude code context window",
+        "claude code context window size",
+        "claude code context window limit",
+        "claude code context window full",
+        "claude code context window status bar",
+        "claude code context window reset",
+        "claude code context window management",
+        "claude code context window meaning",
+        "claude code context window usage",
+        "claude code context window setting"
+      ],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "claude code memory",
+      "suggestions": [
+        "claude code memory",
+        "claude code memory plugin",
+        "claude code memory files",
+        "claude code memory system",
+        "claude code memory.md",
+        "claude code memory management",
+        "claude code memory leak",
+        "claude code memory location",
+        "claude code memory usage",
+        "claude code memory skill"
+      ],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "claude code hooks",
+      "suggestions": [
+        "claude code hooks",
+        "claude code hooks examples",
+        "claude code hooks documentation",
+        "claude code hooks reference",
+        "claude code hooks docs",
+        "claude code hooks vs skills",
+        "claude code hooks github",
+        "claude code hooks explained",
+        "claude code hooks list",
+        "claude code hooks lifecycle"
+      ],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "claude code mcp server",
+      "suggestions": [
+        "claude code mcp servers",
+        "claude code mcp server config",
+        "claude code mcp server config file",
+        "claude code mcp server setup",
+        "claude code mcp servers list",
+        "claude code mcp server github",
+        "claude code mcp server add",
+        "claude code mcp server authentication",
+        "what is mcp server"
+      ],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "claude code usage limit",
+      "suggestions": [
+        "claude code usage limits",
+        "claude code usage limit reset",
+        "claude code usage limits reddit",
+        "claude code usage limits pro plan",
+        "claude code usage limits vs codex",
+        "claude code usage limit reached",
+        "claude code usage limit hack",
+        "claude code usage limit removed",
+        "claude code usage limit increase",
+        "claude code usage limits per plan"
+      ],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "claude code slow",
+      "suggestions": [
+        "claude code slow",
+        "claude code slow today",
+        "claude code slow reddit",
+        "claude code slower",
+        "claude code slowing down",
+        "claude code slowing down computer",
+        "claude code slower than cursor",
+        "claude code slow mode",
+        "claude code slower than copilot",
+        "claude code slower than codex"
+      ],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "cursor rules file",
+      "suggestions": [
+        "cursor rules files",
+        "cursor rules file location",
+        "cursor rules file example",
+        "cursor rules file format",
+        "cursor rules file name",
+        "cursor rules file extension",
+        "cursor rules file best practices",
+        "cursor rules file for python",
+        "cursor rules file structure",
+        "cursor rules file github"
+      ],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "cursor mcp",
+      "suggestions": [
+        "cursor mcp",
+        "cursor mcp servers",
+        "cursor mcp settings",
+        "cursor mcp marketplace",
+        "cursor mcp.json",
+        "cursor mcp configuration",
+        "cursor mcp list",
+        "cursor mcp setup",
+        "cursor mcp directory",
+        "cursor mcp tools"
+      ],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "copilot agent mode not working",
+      "suggestions": [
+        "copilot agent mode not working",
+        "copilot agent mode not available",
+        "copilot agent mode not showing",
+        "copilot agent mode not showing vscode",
+        "vscode copilot agent mode not working",
+        "github copilot agent mode not working",
+        "intellij copilot agent mode not working",
+        "intellij copilot agent mode not showing",
+        "github copilot agent mode not showing",
+        "github copilot agent mode not showing intellij"
+      ],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "github copilot chat not responding",
+      "suggestions": [
+        "github copilot chat not responding",
+        "github copilot chat not working",
+        "github copilot chat not working in vscode",
+        "github copilot chat not working in visual studio 2022",
+        "github copilot chat not working in intellij",
+        "github copilot chat not working in visual studio 2026",
+        "github copilot chat not working in visual studio",
+        "github copilot chat not working in wsl",
+        "github copilot chat stopped working",
+        "github copilot inline chat not working"
+      ],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "codex cli",
+      "suggestions": [
+        "codex cli",
+        "codex cli install",
+        "codex cli remote control",
+        "codex cli windows",
+        "codex cli update",
+        "codex cli github",
+        "codex cli vs codex app",
+        "codex cli linux",
+        "codex cli commands",
+        "codex cli auto mode"
+      ],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "excel date format changes automatically csv",
+      "suggestions": [],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "excel scientific notation csv",
+      "suggestions": [
+        "excel stop scientific notation csv",
+        "excel prevent scientific notation csv",
+        "excel disable scientific notation csv",
+        "excel csv scientific notation",
+        "excel csv remove scientific notation",
+        "excel converting csv scientific notation",
+        "excel import csv scientific notation",
+        "excel csv number scientific notation",
+        "excel csv no scientific notation",
+        "prevent excel from converting to scientific notation csv"
+      ],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "excel power query csv encoding",
+      "suggestions": [],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "google sheets import csv leading zeros",
+      "suggestions": [],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "excel 15 digit limit",
+      "suggestions": [
+        "excel 15 digit limit",
+        "excel 15 digit limit solution",
+        "excel 15 digit number limit issue",
+        "excel 15-digit precision limit",
+        "in excel after 15 digit number limit issue"
+      ],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "excel text import wizard missing",
+      "suggestions": [
+        "excel text import wizard missing",
+        "excel paste text import wizard missing",
+        "text import wizard excel not showing"
+      ],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "csv to excel without losing data",
+      "suggestions": [
+        "csv to excel without losing data",
+        "excel data lost csv",
+        "how to import csv file into excel without losing data",
+        "how to open csv file in excel without losing data",
+        "how to save excel as csv without losing data",
+        "how to open large csv files in excel without losing data",
+        "csv to excel rows",
+        "how to open csv file in excel without losing formatting",
+        "how to convert csv to excel without changing format"
+      ],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "vscode remote ssh not working",
+      "suggestions": [
+        "vscode remote ssh not working",
+        "vs code remote ssh not working after update",
+        "vscode remote ssh stopped working",
+        "vscode remote ssh not showing up",
+        "vscode remote ssh copilot not working",
+        "vscode remote ssh terminal not working",
+        "vs code remote ssh connection not working",
+        "vscode remote ssh intellisense not working",
+        "vscode remote ssh extension not working",
+        "vscode remote ssh password not working"
+      ],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    },
+    {
+      "seed": "docker desktop wsl2 slow",
+      "suggestions": [],
+      "monthlyVolume": null,
+      "keywordDifficulty": null
+    }
+  ],
+  "limits": "Wording evidence only, not volumes, difficulty, trends, rank or traffic predictions."
+}

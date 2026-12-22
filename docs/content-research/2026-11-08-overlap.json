@@ -1,0 +1,157 @@
+{
+ "checkedAt": "2026-11-08T06:34:28.257Z",
+ "terms": [
+  "respond to webhook",
+  "webhook response",
+  "merge node",
+  "sub-workflow",
+  "out of memory",
+  "agent memory"
+ ],
+ "rows": [
+  {
+   "id": 231,
+   "title": "n8n Webhook Not Working? Fix 404 and Production URL Errors",
+   "slug": "n8n-webhook-not-working-2026",
+   "published": true,
+   "headings": [
+    "Start with the response, not another restart",
+    "1. Separate the test URL from the production URL",
+    "2. Check the published version, not only the saved draft",
+    "3. Match the path and HTTP method exactly",
+    "Send one small, safe diagnostic request",
+    "4. Distinguish an n8n 404 from a routing or access failure",
+    "5. Check execution history and response mode",
+    "6. Check self-hosted public URLs and reverse proxies",
+    "7. Handle timeouts without creating duplicate work",
+    "Keep a short verification record",
+    "Frequently Asked Questions",
+    "Why does my n8n webhook work in test but not in production?",
+    "What does the requested webhook is not registered mean?",
+    "Why does a POST webhook fail when I open it in my browser?",
+    "Do I need to keep the n8n editor open?",
+    "Why did saving my changes not fix the production webhook?",
+    "Can an external service call my n8n localhost URL?",
+    "Does WEBHOOK_URL stop working in n8n 2.35.0?",
+    "Why does n8n return 200 without my expected JSON?",
+    "Sources and Image Credits"
+   ],
+   "mentions": [
+    " executed node according to the configured response options. **Using 'Respond to Webhook' Node** delegates the reply to that node, which must be part of the intended execution path.\n\nThere is an easy-to-miss detail in the [Respond to Webhook docume",
+    "e start, and a workflow that finishes without reaching its configured Respond to Webhook node returns a standard 200 message. Where available, a false Only Run If condition can also acknowledge a request without creating an execution.\n\n## Sources a",
+    "understand-executions/view-executions-for-a-single-workflow.md), and [Respond to Webhook behavior](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.respondtowebhook.md). Interface labels and available options can differ by install"
+   ]
+  },
+  {
+   "id": 244,
+   "title": "n8n Can't Determine Which Item to Use? Fix Item Linking",
+   "slug": "n8n-cant-determine-which-item-to-use",
+   "published": true,
+   "headings": [
+    "Start with the exact error, not a universal workaround",
+    "Understand the difference between .item, .first() and $json",
+    "Reproduce the wrong-customer problem with three records",
+    "Create three fictional customers",
+    "Filter without losing the input positions",
+    "Compare linked and positional results",
+    "Fix 1: carry the required fields forward and use $json",
+    "Fix 2: preserve pairedItem when your Code node creates new items",
+    "Preserve pairing in a one-to-one transformation",
+    "The indexing mistake to avoid",
+    "Fix 3: use itemMatching correctly inside an all-items Code node",
+    "Retrieve upstream fields inside a Code node",
+    "Fix 4: distinguish splitting from aggregation",
+    "Split a customer's tickets into separate items",
+    "Represent a genuinely combined result",
+    "Fix 5: configure Merge around identity, not coincidental order",
+    "Check branches, loops and pinned data before blaming the code",
+    "Verify the repair before reconnecting external actions",
+    "Frequently Asked Questions",
+    "Why does first() fix the error but repeat the same customer?",
+    "Where should pairedItem go in an n8n Code node?",
+    "What is the difference between item and itemMatching?",
+    "Should I use first() after a Merge or Aggregate node?",
+    "Why does the workflow work with one item but fail with several?",
+    "Sources and Further Reading"
+   ],
+   "mentions": [
+    "rent array index is not a universal index across loop iterations.\n- **Sub-workflow:** pass the fields and stable IDs the child needs as explicit input. A node name in the parent is not a substitute for a child-workflow input contract.\n- **Pin"
+   ]
+  },
+  {
+   "id": 247,
+   "title": "n8n Code Node Guide: Return Items Correctly and Fix Common Errors",
+   "slug": "n8n-code-node-guide",
+   "published": true,
+   "headings": [
+    "What the Code node receives and what it must return",
+    "Variables available in each mode",
+    "Run Once for All Items versus Run Once for Each Item",
+    "Filter and reshape in all items mode",
+    "Transform in each item mode",
+    "Split one item into many",
+    "Aggregate many items into one",
+    "Returning arrays, strings, numbers and lists of values",
+    "What each return value does",
+    "What each Code node error message means",
+    "Keeping item links intact with pairedItem",
+    "Multiple inputs and multiple outputs",
+    "Dates, Luxon and the modules you can and cannot load",
+    "HTTP requests, files and credentials",
+    "Timeouts, memory and large inputs on self hosted n8n",
+    "Python in the Code node after n8n 2.0",
+    "Debugging a Code node without guessing",
+    "A checklist before you leave the Code node",
+    "Frequently Asked Questions",
+    "Why does n8n say Code doesn't return items properly?",
+    "How do I return an array from the n8n Code node?",
+    "Can the n8n Code node take multiple inputs?",
+    "Why is my Code node slow or timing out?",
+    "Can I use Python packages in the n8n Code node?",
+    "Verification Notes",
+    "Sources and Further Reading"
+   ],
+   "mentions": [
+    "nce a different node that holds the same data and has a clean link. A Merge node in **Append** mode also breaks `.item` for items from the other branch, so after an Append use positional access or switch the Merge node to **Combine**.\n\n## M",
+    "erge them first.\n\n**Pattern 2: merge first.** Connect both nodes to a Merge node (Append, or Combine by matching fields), then connect the Merge node to the Code node. Append gives you all items in one array, and Combine gives you one item ",
+    "as both nodes already ran in the same execution. The alternative is a Merge node before the Code node, using Append to concatenate items or Combine to join them by a matching field.\n\n### Why is my Code node slow or timing out?\n\nIn n8n 2 the"
+   ]
+  },
+  {
+   "id": 248,
+   "title": "n8n Loop Over Items: Batch Size, Done Branch, Reset and Rate Limits",
+   "slug": "n8n-loop-over-items-guide",
+   "published": true,
+   "headings": [
+    "When you actually need Loop Over Items",
+    "How the node works, run by run",
+    "What the done output really contains",
+    "The loop-back connection",
+    "Batch size: what it changes and what it does not",
+    "Reading the index and detecting the last batch",
+    "Reset: when the node must forget its state",
+    "Rate limits: Loop and Wait versus HTTP Request batching",
+    "Pagination: use the HTTP Request node first",
+    "Nested loops and sub-workflows",
+    "Collecting results after the loop",
+    "Fixing the common failures",
+    "A checklist before you run a loop in production",
+    "Frequently Asked Questions",
+    "Why does my n8n Loop Over Items node only run once?",
+    "What does the done output of Loop Over Items contain?",
+    "How do I get the current index inside an n8n loop?",
+    "How do I handle API rate limits in n8n without a loop?",
+    "Can I nest Loop Over Items nodes in n8n?",
+    "Verification Notes",
+    "Sources and Further Reading"
+   ],
+   "mentions": [
+    "imit, to drive a node that only processes its first item, or to run a sub-workflow per batch.\n\nThis guide explains exactly how the node behaves in n8n 2.46, the current release at the time of writing, using the node's own source code rather t",
+    " that an Aggregate node, a Code node in all items mode, or an Execute Sub-workflow node receives 50 at a time instead of all 500.\n\nIf none of those apply, remove the node. A loop over 500 items with batch size 1 runs the body 500 times and st",
+    "he body node sees only that many items at a time |\n| Send chunks to a sub-workflow | The chunk size the sub-workflow expects | The Execute Sub-workflow node receives one chunk per run |\n\nIf your goal is only to slow down requests to an API, r",
+    "processing before the next request can be built.\n\n## Nested loops and sub-workflows\n\nn8n can run one Loop Over Items inside another, but the inner node's state persists across outer iterations and needs a conditional Reset, as described above"
+   ]
+  }
+ ],
+ "limits": "Keyword coverage only."
+}

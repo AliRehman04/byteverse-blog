@@ -713,7 +713,7 @@
     "limits": "Not executed inside n8n's task runner, n8n Cloud or the editor; environment variable defaults are quoted from the documentation for n8n 2.46."
   },
   "publication": {
-    "status": "published-deploy-pending",
+    "status": "published-live-verified",
     "postId": 247,
     "publishedAt": "2026-11-06T12:34:36.515Z",
     "databaseWrites": 1,
@@ -721,6 +721,16 @@
     "otherPostsHash": "26221e9f8a83cb84640383bfcad72e0f",
     "liveUrl": "https://www.byteverse.fyi/blog/n8n-code-node-guide",
     "approvalRequired": false,
-    "approvedBy": "owner message 'krdo' 2026-11-06"
+    "approvedBy": "owner message 'krdo' 2026-11-06",
+    "pushed": true,
+    "releaseCommit": "7dc5730c66d14d8f7f146148cabf886ca726ef93",
+    "deploymentStatus": "success",
+    "deploymentCompletedAt": "2026-11-06T12:36:41Z",
+    "liveVerifiedAt": "2026-11-06T12:37:08.122Z",
+    "liveChecks": {
+      "articleSuite": "16/16 (node scripts/test-n8n-code-node-post.mjs --live)",
+      "discovery": "sitemap, feed, blog index and category page list the article"
+    },
+    "indexing": "Search Console Request Indexing not submitted; owner action."
   }
 }

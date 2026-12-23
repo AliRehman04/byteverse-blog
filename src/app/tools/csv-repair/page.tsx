@@ -10,7 +10,7 @@ import styles from "./csv-repair-page.module.css";
 
 const toolConfig = {
   name: "CSV Repair Tool",
-  title: "CSV Repair Tool — Preserve IDs & Export Excel | ByteVerse",
+  title: "CSV Repair Tool: Preserve IDs & Export Excel | ByteVerse",
   description: "Fix broken CSV files free: detect delimiters and encodings, keep leading zeros and long IDs, preview every repair and export Excel-ready XLSX. No uploads.",
   slug: "csv-repair",
   keywords: [
@@ -45,8 +45,8 @@ const faqs = [
   { question: "Can I remove blank rows and duplicate rows from a CSV?", answer: "Yes. CSV Studio flags blank rows and duplicate rows separately, shows how many of each were found, and previews exactly which rows would be removed before you apply it. Duplicate headers are flagged too, with a one-click way to rename them so every column key stays unique." },
   { question: "Does this tool fix broken or unescaped quotes automatically?", answer: "It finds and locates unclosed quotes, malformed quote pairs and stray quote characters, with the affected row shown so you can see exactly what broke. Quote damage is often ambiguous about where a field actually ends, so CSV Studio surfaces it for your review rather than guessing and silently reshaping rows." },
   { question: "Can I search or filter the data I’ve loaded into the tool?", answer: "You can search and filter the issues list by column, severity and keyword, and use find-and-replace to locate or change values anywhere in the sheet. A live filter across the full data grid itself isn’t available yet; for that workflow, export the cleaned file and filter it in Excel or Sheets." },
-  { question: "Is there a free online CSV validator that also fixes the file?", answer: "Yes — that is what CSV Studio is built for. Many validators only produce an error report and leave the fixing to you in another app. This tool checks the same structural, encoding and formatting problems and then applies the repairs you approve, in the same browser tab, without a round trip through a separate converter." },
-  { question: "Are my saved repair recipes stored on a server?", answer: "No. A recipe is a small set of column rules — type, rename pattern, date format, which cleanups to run — saved in your browser’s local storage. It never contains your file’s cell values, and nothing is uploaded when you save, load or delete one." },
+  { question: "Is there a free online CSV validator that also fixes the file?", answer: "Yes, that is what CSV Studio is built for. Many validators only produce an error report and leave the fixing to you in another app. This tool checks the same structural, encoding and formatting problems and then applies the repairs you approve, in the same browser tab, without a round trip through a separate converter." },
+  { question: "Are my saved repair recipes stored on a server?", answer: "No. A recipe is a small set of column rules (type, rename pattern, date format, which cleanups to run) saved in your browser’s local storage. It never contains your file’s cell values, and nothing is uploaded when you save, load or delete one." },
 ];
 
 const guides = [
@@ -144,17 +144,17 @@ export default function CsvRepairPage() {
             <article className={styles.card}>
               <ListChecks size={20} aria-hidden="true" />
               <h3>Structure &amp; parsing</h3>
-              <p>Missing or duplicate headers, header whitespace, <Link href="/blog/fix-malformed-csv-files" prefetch={false}>unclosed or malformed quotes, ragged rows with too few or too many columns</Link>, blank rows, and a delimiter that can’t split rows consistently — the usual cause when a <Link href="/blog/csv-opens-in-one-column-excel" prefetch={false}>CSV opens in one column</Link>.</p>
+              <p>Missing or duplicate headers, header whitespace, <Link href="/blog/fix-malformed-csv-files" prefetch={false}>unclosed or malformed quotes, ragged rows with too few or too many columns</Link>, blank rows, and a delimiter that can’t split rows consistently. That last one is the usual cause when a <Link href="/blog/csv-opens-in-one-column-excel" prefetch={false}>CSV opens in one column</Link>.</p>
             </article>
             <article className={styles.card}>
               <Globe size={20} aria-hidden="true" />
               <h3>Encoding &amp; characters</h3>
-              <p>Byte-order marks, invalid UTF-8 sequences, replacement characters, mojibake and mixed line endings — the patterns behind <Link href="/blog/excel-csv-special-characters-utf8" prefetch={false}>broken special characters</Link> — plus stray whitespace and hidden control characters.</p>
+              <p>Byte-order marks, invalid UTF-8 sequences, replacement characters, mojibake and mixed line endings (the patterns behind <Link href="/blog/excel-csv-special-characters-utf8" prefetch={false}>broken special characters</Link>), plus stray whitespace and hidden control characters.</p>
             </article>
             <article className={styles.card}>
               <Fingerprint size={20} aria-hidden="true" />
               <h3>Identifiers &amp; types</h3>
-              <p><Link href="/blog/excel-csv-leading-zeros-2026" prefetch={false}>Leading zeros</Link>, long digit IDs headed for scientific notation, date-like text, numbers stored as text, and columns that mix types row to row — flagged by example before Excel gets a chance to re-guess them.</p>
+              <p><Link href="/blog/excel-csv-leading-zeros-2026" prefetch={false}>Leading zeros</Link>, long digit IDs headed for scientific notation, date-like text, numbers stored as text, and columns that mix types row to row. Each one is flagged by example before Excel gets a chance to re-guess it.</p>
             </article>
             <article className={styles.card}>
               <ShieldCheck size={20} aria-hidden="true" />
@@ -182,7 +182,7 @@ export default function CsvRepairPage() {
         <section className={styles.section} aria-labelledby="csv-repair-formats-title">
           <p className={styles.eyebrow}>CSV OR XLSX?</p>
           <h2 id="csv-repair-formats-title">CSV has no cell types. XLSX does.</h2>
-          <p className={styles.lead}>A CSV file is text, so every program that opens it — including Excel — has to guess each value’s type from scratch. An XLSX workbook stores the type CSV Studio assigned, so it doesn’t get re-guessed the next time someone opens it.</p>
+          <p className={styles.lead}>A CSV file is text, so every program that opens it, Excel included, has to guess each value’s type from scratch. An XLSX workbook stores the type CSV Studio assigned, so it doesn’t get re-guessed the next time someone opens it.</p>
           <div className={`${styles.split} ${styles.compare}`}>
             <section className={styles.guide} aria-labelledby="csv-repair-choose-csv-title">
               <FileSpreadsheet size={22} aria-hidden="true" />
@@ -227,7 +227,7 @@ export default function CsvRepairPage() {
             <article className={styles.card}>
               <Database size={20} aria-hidden="true" />
               <h3>Database administrators</h3>
-              <p>Validate a bulk import file — header names, column counts, duplicate keys — before it reaches a <code>LOAD DATA</code> or <code>COPY</code> statement.</p>
+              <p>Validate a bulk import file (header names, column counts, duplicate keys) before it reaches a <code>LOAD DATA</code> or <code>COPY</code> statement.</p>
             </article>
             <article className={styles.card}>
               <ShoppingCart size={20} aria-hidden="true" />
@@ -242,7 +242,7 @@ export default function CsvRepairPage() {
             <article className={styles.card}>
               <FlaskConical size={20} aria-hidden="true" />
               <h3>Researchers &amp; freelancers</h3>
-              <p>Clean a messy export from a survey tool or client — blank rows, inconsistent headers, stray characters — without installing anything.</p>
+              <p>Clean a messy export from a survey tool or client (blank rows, inconsistent headers, stray characters) without installing anything.</p>
             </article>
           </div>
         </section>

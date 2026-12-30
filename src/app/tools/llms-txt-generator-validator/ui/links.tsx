@@ -16,7 +16,7 @@ const cell = (value: string | number) => {
   return `"${(/^[=+\-@\t\r]/.test(text) ? `'${text}` : text).replace(/"/g, '""')}"`;
 };
 
-export function LinkCheck({ text, sourceUrl }: { text: string; sourceUrl: string }) {
+export function LinkCheck({ text, sourceUrl, from, onCreate }: { text: string; sourceUrl: string; from: string; onCreate: () => void }) {
   const links = useMemo(() => {
     const doc = parseLlmsTxt(text);
     const unique = new Map<string, { url: string; written: string; lines: number[] }>();
@@ -68,19 +68,29 @@ export function LinkCheck({ text, sourceUrl }: { text: string; sourceUrl: string
   };
 
   if (!links.length) {
-    return <Notice tone="gray">Add links in the Generate tab, or paste or fetch a file in the Validate tab, then check them here.</Notice>;
+    return (
+      <div className={`${panel} space-y-3 text-center`}>
+        <h3 className="text-base font-bold">No links to test yet</h3>
+        <p className="text-sm text-muted-foreground">Add pages in “Create a file”, or load your file in “Check a file”. Then come back here.</p>
+        <button type="button" className={primary} onClick={onCreate}>Create a file</button>
+      </div>
+    );
   }
 
   return (
     <div className="space-y-4">
       <div className={`${panel} space-y-3`}>
+        <div>
+          <h3 className="text-base font-bold">Find broken links</h3>
+          <p className="text-sm text-muted-foreground">Testing links from {from}. We open each page and tell you if it works.</p>
+        </div>
         <p className="text-sm">
-          {links.length} unique links{duplicates > 0 && `, plus ${duplicates} repeated`}. Checking sends these URLs to our server, which requests each one.
+          {links.length} unique links{duplicates > 0 && `, plus ${duplicates} repeated`}. Their addresses are sent to our server for the test.
           {links.length > MAX_LINKS && ` The first ${MAX_LINKS} are checked.`}
         </p>
         <div className="flex flex-wrap items-center gap-3">
           <button type="button" className={primary} onClick={run} disabled={!!progress || !checkable.length}>
-            {progress && <Loader2 size={15} className="animate-spin" aria-hidden />} Check links
+            {progress && <Loader2 size={15} className="animate-spin" aria-hidden />} Test all links
           </button>
           {progress && <button type="button" className={ghost} onClick={() => { stopped.current = true; }}>Stop</button>}
           <span role="status" className="text-xs text-muted-foreground">{progress}</span>
@@ -121,7 +131,7 @@ export function LinkCheck({ text, sourceUrl }: { text: string; sourceUrl: string
           </li>
         ))}
       </ul>
-      <p className="text-xs text-muted-foreground">Fix a link in the Validate tab (or the generator) and run the check again. Sites that block automated requests show as not verified, not broken.</p>
+      <p className="text-xs text-muted-foreground">Fix a link in “Check a file” or “Create a file”, then test again. Sites that block automated requests show as not verified, not broken.</p>
     </div>
   );
 }

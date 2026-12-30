@@ -11,6 +11,31 @@ export const ghost =
   "inline-flex items-center justify-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-40";
 export const panel = "rounded-xl border border-border bg-card p-4 sm:p-5";
 
+export function Step({ n, title, help, children }: { n: number; title: string; help: string; children: ReactNode }) {
+  return (
+    <section className={`${panel} space-y-4`}>
+      <div className="flex gap-3">
+        <span aria-hidden className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">{n}</span>
+        <div>
+          <h3 className="text-base font-bold">{title}</h3>
+          <p className="text-sm text-muted-foreground">{help}</p>
+        </div>
+      </div>
+      {children}
+    </section>
+  );
+}
+
+export function Field({ label, help, children }: { label: string; help?: string; children: ReactNode }) {
+  return (
+    <label className="block text-sm font-medium">
+      {label}
+      {help && <span className="block text-xs font-normal text-muted-foreground">{help}</span>}
+      <span className="mt-1 block">{children}</span>
+    </label>
+  );
+}
+
 export async function post<T>(url: string, body: unknown): Promise<T> {
   const response = await fetch(url, {
     method: "POST",
@@ -47,7 +72,7 @@ export function CopyDownload({ text, filename = "llms.txt" }: { text: string; fi
   };
   return (
     <div className="flex flex-wrap gap-2">
-      <button type="button" className={ghost} onClick={() => download(filename, text)} disabled={!text}>
+      <button type="button" className={`${primary} !px-3 !py-1.5 !text-xs`} onClick={() => download(filename, text)} disabled={!text}>
         <Download size={14} aria-hidden /> Download
       </button>
       <button type="button" className={ghost} onClick={copy} disabled={!text}>

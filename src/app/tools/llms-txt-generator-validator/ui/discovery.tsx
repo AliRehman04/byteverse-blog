@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Loader2, Search, Upload } from "lucide-react";
 import { newId, parseSitemap, selectedByDefault, suggestSection, titleFromUrl, type Draft } from "@/lib/llms-txt/build";
 import type { Discovery, PageInfo } from "@/lib/llms-txt/discover";
-import { Notice, chunks, ghost, input, panel, post, primary } from "./shared";
+import { Notice, chunks, ghost, input, post, primary } from "./shared";
 
 const MAX_IMPORT = 200;
 const VISIBLE = 300;
@@ -150,13 +150,12 @@ export function DiscoveryPanel({ draft, setDraft }: { draft: Draft; setDraft: (d
     if (results.length) {
       setDraft(merge(latestDraft.current, found?.siteName ?? "", found?.description ?? "", results));
     }
-    setReport([`${results.length} of ${batch.length} pages added to the file below.`, ...skipped]);
+    setReport([`${results.length} of ${batch.length} pages added. See them in step 3.`, ...skipped]);
     setBusy("");
   };
 
   return (
-    <section className={`${panel} space-y-3`} aria-labelledby="discovery-title">
-      <h3 id="discovery-title" className="text-sm font-semibold">Import pages from a website (optional)</h3>
+    <div className="space-y-3">
       <form
         className="flex flex-col gap-2 sm:flex-row"
         onSubmit={(e) => {
@@ -167,11 +166,11 @@ export function DiscoveryPanel({ draft, setDraft }: { draft: Draft; setDraft: (d
         <label className="sr-only" htmlFor="discover-url">Website address</label>
         <input id="discover-url" className={input} value={site} onChange={(e) => setSite(e.target.value)} placeholder="example.com" inputMode="url" />
         <button type="submit" className={`${primary} whitespace-nowrap`} disabled={!!busy || !site.trim()}>
-          {busy ? <Loader2 size={15} className="animate-spin" aria-hidden /> : <Search size={15} aria-hidden />} Find pages
+          {busy ? <Loader2 size={15} className="animate-spin" aria-hidden /> : <Search size={15} aria-hidden />} Find my pages
         </button>
       </form>
       <details className="text-sm">
-        <summary className="cursor-pointer text-xs text-muted-foreground">Sitemap URL, page limit or file upload</summary>
+        <summary className="cursor-pointer text-xs text-muted-foreground">More options: sitemap address, page limit or file upload</summary>
         <div className="mt-2 grid gap-3 sm:grid-cols-[1fr_8rem]">
           <label className="text-xs font-medium">
             Sitemap URL
@@ -214,7 +213,7 @@ export function DiscoveryPanel({ draft, setDraft }: { draft: Draft; setDraft: (d
             </label>
           </div>
           <p className="text-xs text-muted-foreground">
-            Groups are suggestions based on the URL path. A sitemap lists everything, so tick only the pages worth reading.
+            Tick the pages you want, then press the Add button below. Group names are suggestions and you can rename them.
             {visible.length > VISIBLE && ` Showing the first ${VISIBLE} of ${visible.length}; filter to see the rest.`}
           </p>
           <div className="max-h-96 space-y-3 overflow-y-auto rounded-lg border border-border p-3">
@@ -273,6 +272,6 @@ export function DiscoveryPanel({ draft, setDraft }: { draft: Draft; setDraft: (d
           )}
         </Notice>
       )}
-    </section>
+    </div>
   );
 }

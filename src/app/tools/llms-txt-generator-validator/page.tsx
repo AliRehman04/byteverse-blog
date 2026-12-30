@@ -91,8 +91,8 @@ export default function LlmsTxtPage() {
       <header className="mx-auto mb-8 max-w-3xl text-center">
         <h1 className="mb-3 text-3xl font-bold tracking-tight sm:text-4xl">Free LLMs.txt Generator &amp; Validator</h1>
         <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Build an llms.txt file by hand or from your sitemap, check an existing one against the v2.1 proposal line by line,
-          test the links it lists and see what your robots.txt tells AI crawlers. No sign-up.
+          llms.txt is a small text file on your website that tells AI assistants what your site is about and which pages matter.
+          Create one, check it against the v2.1 proposal and test its links here. Free, no sign-up.
         </p>
       </header>
 

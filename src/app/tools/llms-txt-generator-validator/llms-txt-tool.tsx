@@ -9,10 +9,10 @@ import { LinkCheck } from "./ui/links";
 import { Validator } from "./ui/validator";
 
 const TABS = [
-  { id: "generate", label: "Generate", icon: FileText },
-  { id: "validate", label: "Validate", icon: ShieldCheck },
-  { id: "links", label: "Check links", icon: Link2 },
-  { id: "crawlers", label: "AI crawlers", icon: Bot },
+  { id: "generate", label: "Create a file", hint: "Make a new llms.txt", icon: FileText },
+  { id: "validate", label: "Check a file", hint: "Find mistakes and fix them", icon: ShieldCheck },
+  { id: "links", label: "Test links", hint: "See if any link is broken", icon: Link2 },
+  { id: "crawlers", label: "AI bot access", hint: "Which AI bots can visit", icon: Bot },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
 
@@ -79,8 +79,8 @@ export function LlmsTxtTool() {
 
   return (
     <div className="space-y-5">
-      <div role="tablist" aria-label="llms.txt tools" onKeyDown={onKey} className="mx-auto grid max-w-2xl grid-cols-2 gap-1 rounded-xl bg-muted p-1 sm:grid-cols-4">
-        {TABS.map(({ id, label, icon: Icon }) => (
+      <div role="tablist" aria-label="llms.txt tools" onKeyDown={onKey} className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+        {TABS.map(({ id, label, hint, icon: Icon }) => (
           <button
             key={id}
             id={`llms-tab-${id}`}
@@ -90,9 +90,15 @@ export function LlmsTxtTool() {
             aria-controls={`llms-panel-${id}`}
             tabIndex={tab === id ? 0 : -1}
             onClick={() => setTab(id)}
-            className={`inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${tab === id ? "bg-background shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
+            className={`flex flex-col items-start gap-2 rounded-xl border-2 p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:flex-row sm:items-center sm:gap-3 sm:p-4 ${tab === id ? "border-primary bg-primary/5" : "border-border bg-card hover:border-primary/40"}`}
           >
-            <Icon size={15} aria-hidden /> {label}
+            <span className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${tab === id ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>
+              <Icon size={18} aria-hidden />
+            </span>
+            <span>
+              <span className="block text-sm font-bold">{label}</span>
+              <span className="block text-xs text-muted-foreground">{hint}</span>
+            </span>
           </button>
         ))}
       </div>
@@ -106,7 +112,12 @@ export function LlmsTxtTool() {
       </div>
       <div {...panelProps("links")}>
         {/* Checks the validator's file, or the generator's when the validator is empty. */}
-        <LinkCheck text={text.trim() ? text : buildLlmsTxt(draft)} sourceUrl={text.trim() ? sourceUrl : ""} />
+        <LinkCheck
+          text={text.trim() ? text : buildLlmsTxt(draft)}
+          sourceUrl={text.trim() ? sourceUrl : ""}
+          from={text.trim() ? "the file in “Check a file”" : "the file you are creating"}
+          onCreate={() => setTab("generate")}
+        />
       </div>
       <div {...panelProps("crawlers")}>
         <Crawlers />

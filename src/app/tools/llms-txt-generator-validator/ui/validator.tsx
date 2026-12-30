@@ -1,7 +1,7 @@
 "use client";
 
 import { useDeferredValue, useMemo, useRef, useState } from "react";
-import { Loader2, Search, Upload } from "lucide-react";
+import { CheckCircle2, Loader2, Search, Upload, XCircle } from "lucide-react";
 import { resolveLink } from "@/lib/llms-txt/parse";
 import { applyFix, reportMarkdown, validateLlmsTxt, type Finding, type Severity } from "@/lib/llms-txt/validate";
 import { Badge, CopyDownload, Notice, download, ghost, input, panel, post, primary, type Tone } from "./shared";
@@ -51,6 +51,7 @@ interface LiveFile {
 }
 
 const TONE: Record<Severity, Tone> = { error: "red", warning: "amber", info: "blue" };
+const LABEL: Record<Severity, string> = { error: "Must fix", warning: "Should fix", info: "Tip" };
 
 export function Validator({
   text,
@@ -124,6 +125,10 @@ export function Validator({
   return (
     <div className="space-y-5">
       <div className={`${panel} space-y-3`}>
+        <div>
+          <h3 className="text-base font-bold">Check an llms.txt file for mistakes</h3>
+          <p className="text-sm text-muted-foreground">Choose one way: enter your website, upload the file, or paste the text in the box below.</p>
+        </div>
         <form
           className="flex flex-col gap-2 sm:flex-row"
           onSubmit={(e) => {
@@ -134,7 +139,7 @@ export function Validator({
           <label className="sr-only" htmlFor="live-url">Website or llms.txt address</label>
           <input id="live-url" className={input} value={url} onChange={(e) => setUrl(e.target.value)} placeholder="example.com or https://example.com/docs/llms.txt" inputMode="url" />
           <button type="submit" className={`${primary} whitespace-nowrap`} disabled={busy || !url.trim()}>
-            {busy ? <Loader2 size={15} className="animate-spin" aria-hidden /> : <Search size={15} aria-hidden />} Check live file
+            {busy ? <Loader2 size={15} className="animate-spin" aria-hidden /> : <Search size={15} aria-hidden />} Check my website
           </button>
         </form>
         <div className="flex flex-wrap gap-2">
@@ -142,8 +147,8 @@ export function Validator({
             <Upload size={14} aria-hidden /> Upload .txt or .md
             <input type="file" accept=".txt,.md,text/plain,text/markdown" className="sr-only" onChange={(e) => { upload(e.target.files?.[0]); e.target.value = ""; }} />
           </label>
-          <button type="button" className={ghost} onClick={() => replace(SAMPLE)}>Load valid example</button>
-          <button type="button" className={ghost} onClick={() => replace(BROKEN)}>Load broken example</button>
+          <button type="button" className={ghost} onClick={() => replace(SAMPLE)}>Try a correct example</button>
+          <button type="button" className={ghost} onClick={() => replace(BROKEN)}>Try an example with mistakes</button>
           <button type="button" className={ghost} onClick={() => replace("")} disabled={!text}>Clear</button>
         </div>
         <p className="text-xs text-muted-foreground">Pasted and uploaded text is checked in your browser. A live check sends only the address to our server.</p>
@@ -167,10 +172,25 @@ export function Validator({
         </Notice>
       )}
 
+      {(text.trim() || live?.found) && (
+        <div aria-live="polite">
+          <Notice tone={result.valid ? (counts.warning ? "amber" : "green") : "red"}>
+            <strong className="flex items-center gap-2 text-base">
+              {result.valid ? <CheckCircle2 size={20} aria-hidden /> : <XCircle size={20} aria-hidden />}
+              {result.valid ? "Your file format is correct" : "Your file has mistakes"}
+            </strong>
+            <span className="block">
+              {counts.error} must fix · {counts.warning} should fix · {counts.info} tips.
+              {result.findings.length > 0 && " The details are below the file."} Links are tested separately in “Test links”.
+            </span>
+          </Notice>
+        </div>
+      )}
+
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="min-w-0 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <label htmlFor="llms-editor" className="text-sm font-medium">Editor</label>
+            <label htmlFor="llms-editor" className="text-sm font-bold">File text (you can edit it)</label>
             <CopyDownload text={text} />
           </div>
           <textarea
@@ -185,9 +205,9 @@ export function Validator({
           />
         </div>
         <div className="min-w-0 space-y-2">
-          <h3 className="text-sm font-medium">Preview: what a parser reads</h3>
+          <h3 className="text-sm font-bold">What an AI tool reads</h3>
           <div className="h-96 overflow-auto break-words rounded-lg border border-border bg-card p-4 text-sm">
-            {!doc.title && !doc.sections.length && <p className="text-muted-foreground">The title, summary and links appear here.</p>}
+            {!doc.title && !doc.sections.length && <p className="text-muted-foreground">Add a file and its title, description and links show up here.</p>}
             {doc.title && <p className="text-lg font-bold">{doc.title}</p>}
             {doc.summary && <p className="mt-1 border-l-2 border-primary/40 pl-3 text-muted-foreground">{doc.summary}</p>}
             {doc.details.length > 0 && <pre className="mt-3 whitespace-pre-wrap font-sans text-muted-foreground">{doc.details.join("\n")}</pre>}
@@ -214,28 +234,10 @@ export function Validator({
 
       {text.trim() || live?.found ? (
         <section className="space-y-4" aria-label="Validation results">
-          <div aria-live="polite">
-            <Notice tone={result.valid ? "green" : "red"}>
-              <strong>{result.valid ? "Valid llms.txt structure (v2.1)" : "Not a valid llms.txt structure"}</strong>
-              <span className="block">{counts.error} errors · {counts.warning} warnings · {counts.info} information. Link availability is checked separately.</span>
-            </Notice>
-          </div>
-          <dl className="grid grid-cols-2 gap-2 text-center sm:grid-cols-4 lg:grid-cols-8">
-            {[
-              ["Headings", stats.headings], ["Sections", stats.sections], ["Links", stats.links],
-              ["Relative / absolute", `${stats.relativeLinks} / ${stats.absoluteLinks}`], ["Duplicates", stats.duplicateLinks],
-              ["Words", stats.words], ["Bytes", stats.bytes], ["Tokens (estimate)", stats.estimatedTokens],
-            ].map(([label, value]) => (
-              <div key={label} className="rounded-lg border border-border bg-card p-2">
-                <dt className="text-xs text-muted-foreground">{label}</dt>
-                <dd className="font-bold">{value}</dd>
-              </div>
-            ))}
-          </dl>
           <div className="flex flex-wrap items-center gap-2">
             {(["all", "error", "warning", "info"] as const).map((value) => (
-              <button key={value} type="button" aria-pressed={filter === value} className={`${ghost} capitalize ${filter === value ? "bg-muted" : ""}`} onClick={() => setFilter(value)}>
-                {value} ({value === "all" ? result.findings.length : counts[value]})
+              <button key={value} type="button" aria-pressed={filter === value} className={`${ghost} ${filter === value ? "bg-muted" : ""}`} onClick={() => setFilter(value)}>
+                {value === "all" ? "All" : LABEL[value]} ({value === "all" ? result.findings.length : counts[value]})
               </button>
             ))}
             <span className="grow" />
@@ -250,19 +252,34 @@ export function Validator({
             {shown.map((finding, i) => (
               <li key={`${finding.code}-${finding.line}-${i}`} className={`${panel} space-y-1 text-sm`}>
                 <div className="flex flex-wrap items-center gap-2">
-                  <Badge tone={TONE[finding.severity]}>{finding.severity}</Badge>
-                  <Badge tone="gray">{finding.source === "spec" ? "Specification" : "ByteVerse advice"}</Badge>
+                  <Badge tone={TONE[finding.severity]}>{LABEL[finding.severity]}</Badge>
+                  <Badge tone="gray">{finding.source === "spec" ? "Required by the format" : "Our suggestion"}</Badge>
                   {finding.line > 0 && (
                     <button type="button" className="text-xs text-primary underline" onClick={() => jump(finding.line)}>Line {finding.line}</button>
                   )}
                 </div>
                 <p className="break-words font-medium">{finding.message}</p>
                 <p className="text-muted-foreground">{finding.why}</p>
-                <p><span className="font-medium">Fix:</span> {finding.fix}</p>
-                {finding.autoFix && <button type="button" className={ghost} onClick={() => fix(finding)}>Apply fix</button>}
+                <p><span className="font-medium">How to fix:</span> {finding.fix}</p>
+                {finding.autoFix && <button type="button" className={ghost} onClick={() => fix(finding)}>Fix it for me</button>}
               </li>
             ))}
           </ul>
+          <details>
+            <summary className="cursor-pointer text-sm text-muted-foreground">File details (size, links, tokens)</summary>
+          <dl className="mt-2 grid grid-cols-2 gap-2 text-center sm:grid-cols-4 lg:grid-cols-8">
+            {[
+              ["Headings", stats.headings], ["Sections", stats.sections], ["Links", stats.links],
+              ["Relative / absolute", `${stats.relativeLinks} / ${stats.absoluteLinks}`], ["Duplicates", stats.duplicateLinks],
+              ["Words", stats.words], ["Bytes", stats.bytes], ["Tokens (estimate)", stats.estimatedTokens],
+            ].map(([label, value]) => (
+              <div key={label} className="rounded-lg border border-border bg-card p-2">
+                <dt className="text-xs text-muted-foreground">{label}</dt>
+                <dd className="font-bold">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          </details>
         </section>
       ) : null}
     </div>

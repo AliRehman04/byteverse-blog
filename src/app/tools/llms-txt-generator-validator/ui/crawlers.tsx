@@ -14,10 +14,10 @@ interface RobotsResponse {
 }
 
 const GROUPS: [CrawlerPurpose, string][] = [
-  ["search", "Search indexing"],
-  ["user", "Fetches requested by a user"],
-  ["training", "Model training"],
-  ["control", "Control tokens (not separate crawlers)"],
+  ["search", "Bots that list you in AI search"],
+  ["user", "Bots that open a page when a person asks"],
+  ["training", "Bots that collect data to train AI models"],
+  ["control", "Opt-out names (not separate bots)"],
 ];
 
 export function Crawlers() {
@@ -45,8 +45,13 @@ export function Crawlers() {
 
   return (
     <div className="space-y-4">
+      <div className={`${panel} space-y-3`}>
+      <div>
+        <h3 className="text-base font-bold">Can AI bots visit your website?</h3>
+        <p className="text-sm text-muted-foreground">Your robots.txt file tells bots what they may open. Enter your website to see the answer for each AI bot.</p>
+      </div>
       <form
-        className={`${panel} flex flex-col gap-2 sm:flex-row`}
+        className="flex flex-col gap-2 sm:flex-row"
         onSubmit={(e) => {
           e.preventDefault();
           run();
@@ -55,9 +60,10 @@ export function Crawlers() {
         <label className="sr-only" htmlFor="robots-url">Website address</label>
         <input id="robots-url" className={input} value={url} onChange={(e) => setUrl(e.target.value)} placeholder="example.com" inputMode="url" />
         <button type="submit" className={`${primary} whitespace-nowrap`} disabled={busy || !url.trim()}>
-          {busy ? <Loader2 size={15} className="animate-spin" aria-hidden /> : <Search size={15} aria-hidden />} Read robots.txt
+          {busy ? <Loader2 size={15} className="animate-spin" aria-hidden /> : <Search size={15} aria-hidden />} Check bot access
         </button>
       </form>
+      </div>
       {error && <Notice tone="red">{error}</Notice>}
       {data && (
         <Notice tone={unknown ? "amber" : "blue"}>

@@ -155,7 +155,7 @@ export function Generator({
       <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start" aria-label="Your llms.txt file">
         <div className={`${panel} space-y-4`}>
           <div>
-            <h3 className="text-base font-bold">Your file is ready here</h3>
+            <h2 className="text-base font-bold">Your file is ready here</h2>
             <p className="text-sm text-muted-foreground">It updates as you type.</p>
           </div>
           <ul className="space-y-1.5 text-sm">

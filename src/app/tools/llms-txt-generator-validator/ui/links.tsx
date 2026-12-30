@@ -70,7 +70,7 @@ export function LinkCheck({ text, sourceUrl, from, onCreate }: { text: string; s
   if (!links.length) {
     return (
       <div className={`${panel} space-y-3 text-center`}>
-        <h3 className="text-base font-bold">No links to test yet</h3>
+        <h2 className="text-base font-bold">No links to test yet</h2>
         <p className="text-sm text-muted-foreground">Add pages in “Create a file”, or load your file in “Check a file”. Then come back here.</p>
         <button type="button" className={primary} onClick={onCreate}>Create a file</button>
       </div>
@@ -81,7 +81,7 @@ export function LinkCheck({ text, sourceUrl, from, onCreate }: { text: string; s
     <div className="space-y-4">
       <div className={`${panel} space-y-3`}>
         <div>
-          <h3 className="text-base font-bold">Find broken links</h3>
+          <h2 className="text-base font-bold">Find broken links</h2>
           <p className="text-sm text-muted-foreground">Testing links from {from}. We open each page and tell you if it works.</p>
         </div>
         <p className="text-sm">

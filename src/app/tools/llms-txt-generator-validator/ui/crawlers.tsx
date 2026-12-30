@@ -47,7 +47,7 @@ export function Crawlers() {
     <div className="space-y-4">
       <div className={`${panel} space-y-3`}>
       <div>
-        <h3 className="text-base font-bold">Can AI bots visit your website?</h3>
+        <h2 className="text-base font-bold">Can AI bots visit your website?</h2>
         <p className="text-sm text-muted-foreground">Your robots.txt file tells bots what they may open. Enter your website to see the answer for each AI bot.</p>
       </div>
       <form

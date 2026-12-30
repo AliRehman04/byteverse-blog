@@ -126,7 +126,7 @@ export function Validator({
     <div className="space-y-5">
       <div className={`${panel} space-y-3`}>
         <div>
-          <h3 className="text-base font-bold">Check an llms.txt file for mistakes</h3>
+          <h2 className="text-base font-bold">Check an llms.txt file for mistakes</h2>
           <p className="text-sm text-muted-foreground">Choose one way: enter your website, upload the file, or paste the text in the box below.</p>
         </div>
         <form
@@ -205,7 +205,7 @@ export function Validator({
           />
         </div>
         <div className="min-w-0 space-y-2">
-          <h3 className="text-sm font-bold">What an AI tool reads</h3>
+          <h2 className="text-sm font-bold">What an AI tool reads</h2>
           <div className="h-96 overflow-auto break-words rounded-lg border border-border bg-card p-4 text-sm">
             {!doc.title && !doc.sections.length && <p className="text-muted-foreground">Add a file and its title, description and links show up here.</p>}
             {doc.title && <p className="text-lg font-bold">{doc.title}</p>}

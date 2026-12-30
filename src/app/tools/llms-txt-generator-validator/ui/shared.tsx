@@ -17,7 +17,7 @@ export function Step({ n, title, help, children }: { n: number; title: string; h
       <div className="flex gap-3">
         <span aria-hidden className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">{n}</span>
         <div>
-          <h3 className="text-base font-bold">{title}</h3>
+          <h2 className="text-base font-bold">{title}</h2>
           <p className="text-sm text-muted-foreground">{help}</p>
         </div>
       </div>

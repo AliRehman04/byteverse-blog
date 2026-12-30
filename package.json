@@ -15,6 +15,7 @@
     "build:invoice": "node scripts/build-invoice-workspace.mjs",
     "build:images": "node scripts/build-image-studio.mjs",
     "test:images": "node scripts/test-image-studio-core.mjs",
+    "test:llms-txt": "node --test scripts/test-llms-txt-core.mjs",
     "test:invoice": "node scripts/build-invoice-workspace.mjs && node scripts/test-invoice-core.mjs && node scripts/test-invoice-export.mjs && node scripts/test-invoice-seo.mjs",
     "test:invoice:browser": "node scripts/test-invoice-browser.mjs",
     "test:similarity": "node scripts/test-similarity-core.mjs && node scripts/test-similarity-ui.mjs",

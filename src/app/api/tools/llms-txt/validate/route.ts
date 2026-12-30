@@ -1,98 +1,51 @@
-import { NextRequest, NextResponse } from "next/server";
+import { handle, requireString } from "@/lib/llms-txt/api";
+import { toSiteUrl } from "@/lib/llms-txt/discover";
+import { safeFetch, SafeFetchError } from "@/lib/llms-txt/safe-fetch";
 
-function isPrivateHost(hostname: string): boolean {
-  return /^(localhost|127\.|10\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.|0\.0\.0\.0|\[?::1\]?|0:0:0:0:0:0:0:1)/i.test(
-    hostname
-  );
-}
+const MAX_BYTES = 500_000;
 
-export async function POST(req: NextRequest) {
-  try {
-    const body = await req.json();
-    const raw = typeof body.domain === "string" ? body.domain.trim() : "";
+/** Fetches a live llms.txt. Validation itself happens in the browser. */
+export async function POST(request: Request) {
+  return handle(request, "validate", 20, async (body) => {
+    const input = toSiteUrl(requireString(body.url, "URL"));
+    const candidates = /\.(txt|md)$/i.test(input.pathname)
+      ? [input.href]
+      : [`${input.origin}${input.pathname.replace(/\/?$/, "/")}llms.txt`];
+    if (input.pathname !== "/" && candidates[0] !== input.href) candidates.push(`${input.origin}/llms.txt`);
+    if (!input.hostname.startsWith("www.") && input.pathname === "/") candidates.push(`https://www.${input.hostname}/llms.txt`);
 
-    if (!raw) {
-      return NextResponse.json({ error: "Domain is required" }, { status: 400 });
-    }
-
-    let baseUrl: URL;
-    try {
-      baseUrl = new URL(raw.startsWith("http") ? raw : `https://${raw}`);
-    } catch {
-      return NextResponse.json({ error: "Invalid domain format" }, { status: 400 });
-    }
-
-    if (isPrivateHost(baseUrl.hostname)) {
-      return NextResponse.json({ error: "Invalid domain" }, { status: 400 });
-    }
-
-    const origin = baseUrl.origin;
-    const candidates = [
-      `${origin}/llms.txt`,
-      `${origin}/.well-known/llms.txt`,
-    ];
-
-    if (!baseUrl.hostname.startsWith("www.")) {
-      candidates.push(`https://www.${baseUrl.hostname}/llms.txt`);
-    }
-
-    const tried: string[] = [];
-
+    const tried: { url: string; result: string }[] = [];
     for (const url of candidates) {
-      tried.push(url);
       try {
-        const res = await fetch(url, {
-          signal: AbortSignal.timeout(8000),
-          headers: { "User-Agent": "ByteVerse-LlmsTxt-Validator/1.0" },
-          redirect: "follow",
-        });
-
-        if (!res.ok) continue;
-
-        const contentType = res.headers.get("content-type") || "";
-        const body = await res.text();
-
-        const isText =
-          contentType.includes("text/") ||
-          contentType.includes("application/octet-stream") ||
-          /^[\x09\x0A\x0D\x20-\x7E]/.test(body.substring(0, 64));
-
-        if (!isText) {
-          return NextResponse.json({
-            found: true,
-            status: "invalid_content",
-            url,
-            tried,
-            contentType,
-            content: null,
-            error: "File found but content is not plain text",
-          });
+        const response = await safeFetch(url, { maxBytes: MAX_BYTES });
+        if (response.status !== 200) {
+          tried.push({ url, result: `HTTP ${response.status}` });
+          continue;
         }
-
-        return NextResponse.json({
+        let utf8 = true;
+        try {
+          new TextDecoder("utf-8", { fatal: true }).decode(response.bytes);
+        } catch {
+          utf8 = response.truncated;
+        }
+        tried.push({ url, result: "HTTP 200" });
+        return {
           found: true,
-          status: "present",
-          url,
+          url: response.url,
+          status: response.status,
+          redirects: response.redirects,
+          contentType: response.headers.get("content-type") ?? "",
+          bytes: response.bytes.length,
+          truncated: response.truncated,
+          utf8,
+          content: response.body,
           tried,
-          contentType,
-          content: body.substring(0, 200 * 1024),
-        });
-      } catch {
-        /* continue to next candidate */
+        };
+      } catch (error) {
+        if (!(error instanceof SafeFetchError)) throw error;
+        tried.push({ url, result: error.message });
       }
     }
-
-    return NextResponse.json({
-      found: false,
-      status: "not_found",
-      url: null,
-      tried,
-      content: null,
-    });
-  } catch {
-    return NextResponse.json(
-      { error: "Failed to check domain. Verify the URL and try again." },
-      { status: 500 }
-    );
-  }
+    return { found: false, tried };
+  });
 }
